@@ -1,0 +1,307 @@
+<template>
+  <div class="news-detail" v-if="news">
+    <el-row :gutter="20">
+      <el-col :span="18">
+        <el-card class="detail-card">
+          <div class="header">
+            <el-tag :type="getTagType(news.categoryName)">{{ news.categoryName }}</el-tag>
+            <h1>{{ news.title }}</h1>
+            <div class="meta">
+              <span><el-icon><User /></el-icon> {{ news.authorName || '匿名' }}</span>
+              <span><el-icon><Calendar /></el-icon> {{ formatDate(news.publishTime) }}</span>
+              <span><el-icon><View /></el-icon> {{ news.viewCount }} 阅读</span>
+            </div>
+          </div>
+          
+          <div class="cover" v-if="news.coverImage">
+            <el-image :src="news.coverImage" fit="cover" />
+          </div>
+          
+          <div class="content" v-html="news.content"></div>
+          
+          <div class="actions">
+            <el-button type="primary" :icon="Star" @click="handleLike" :loading="liking">
+              点赞 {{ news.likeCount }}
+            </el-button>
+            <el-button 
+              :type="isFavorite ? 'danger' : 'warning'" 
+              :icon="isFavorite ? StarFilled : Star" 
+              @click="handleFavorite" 
+              :loading="favoriteLoading"
+            >
+              {{ isFavorite ? '已收藏' : '收藏' }} {{ news.collectCount }}
+            </el-button>
+            <el-button type="success" :icon="Share" @click="handleShare">
+              分享 {{ news.shareCount }}
+            </el-button>
+          </div>
+
+          <!-- 评论区 -->
+          <CommentSection :newsId="route.params.id" />
+        </el-card>
+      </el-col>
+      
+      <el-col :span="6">
+        <el-card class="related-card">
+          <template #header>
+            <span>相关推荐</span>
+          </template>
+          <div v-for="item in relatedNews" :key="item.id" class="related-item" @click="goToDetail(item.id)">
+            <span class="title">{{ item.title }}</span>
+            <span class="views"><el-icon><View /></el-icon> {{ item.viewCount }}</span>
+          </div>
+          <el-empty v-if="relatedNews.length === 0" description="暂无相关推荐" />
+        </el-card>
+      </el-col>
+    </el-row>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getNewsById, likeNews, shareNews, getNewsByCategory } from '../api/news'
+import { addFavorite, removeFavorite, checkFavorite } from '../api/favorite'
+import { recordBehavior } from '../api/behavior'
+import { Star, StarFilled, Share } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
+import CommentSection from '../components/CommentSection.vue'
+
+const route = useRoute()
+const router = useRouter()
+const news = ref(null)
+const relatedNews = ref([])
+const liking = ref(false)
+const favoriteLoading = ref(false)
+const isFavorite = ref(false)
+const userId = ref(localStorage.getItem('userId'))
+
+const fetchNews = async () => {
+  try {
+    const res = await getNewsById(route.params.id)
+    news.value = res.data
+    fetchRelatedNews()
+    recordReadBehavior()
+    if (userId.value) {
+      checkFavoriteStatus()
+    }
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+const fetchRelatedNews = async () => {
+  if (news.value?.categoryId) {
+    try {
+      const res = await getNewsByCategory(news.value.categoryId)
+      relatedNews.value = res.data.filter(n => n.id !== news.value.id).slice(0, 5)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+}
+
+const recordReadBehavior = () => {
+  if (userId.value && news.value) {
+    recordBehavior(userId.value, news.value.id, 1, 60)
+  }
+}
+
+const checkFavoriteStatus = async () => {
+  try {
+    const res = await checkFavorite({
+      userId: userId.value,
+      newsId: route.params.id
+    })
+    isFavorite.value = res.data.isFavorite
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+const handleLike = async () => {
+  if (!userId.value) {
+    ElMessage.warning('请先登录')
+    return
+  }
+  liking.value = true
+  try {
+    await likeNews(news.value.id)
+    await recordBehavior(userId.value, news.value.id, 2)
+    news.value.likeCount++
+    ElMessage.success('点赞成功')
+  } catch (e) {
+    console.error(e)
+  } finally {
+    liking.value = false
+  }
+}
+
+const handleFavorite = async () => {
+  if (!userId.value) {
+    ElMessage.warning('请先登录')
+    return
+  }
+  favoriteLoading.value = true
+  try {
+    if (isFavorite.value) {
+      // 取消收藏
+      await removeFavorite({
+        userId: userId.value,
+        newsId: news.value.id
+      })
+      news.value.collectCount = Math.max(0, news.value.collectCount - 1)
+      isFavorite.value = false
+      ElMessage.success('已取消收藏')
+    } else {
+      // 添加收藏
+      await addFavorite({
+        userId: userId.value,
+        newsId: news.value.id
+      })
+      await recordBehavior(userId.value, news.value.id, 4)
+      news.value.collectCount++
+      isFavorite.value = true
+      ElMessage.success('收藏成功')
+    }
+  } catch (e) {
+    ElMessage.error(e.message || '操作失败')
+  } finally {
+    favoriteLoading.value = false
+  }
+}
+
+const handleShare = async () => {
+  try {
+    await shareNews(news.value.id)
+    news.value.shareCount++
+    ElMessage.success('分享链接已复制')
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+const goToDetail = (id) => {
+  router.push(`/news/${id}`)
+}
+
+const formatDate = (date) => {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  })
+}
+
+const getTagType = (name) => {
+  const types = {
+    '科技': 'primary',
+    '财经': 'warning',
+    '体育': 'success',
+    '娱乐': 'danger',
+    '国际': 'info'
+  }
+  return types[name] || ''
+}
+
+onMounted(() => {
+  fetchNews()
+})
+</script>
+
+<style scoped>
+.news-detail {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.detail-card {
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 15px 0;
+  color: #303133;
+}
+
+.header .meta {
+  display: flex;
+  gap: 20px;
+  color: #909399;
+  font-size: 14px;
+}
+
+.header .meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cover {
+  margin-bottom: 20px;
+}
+
+.cover .el-image {
+  width: 100%;
+  max-height: 400px;
+  border-radius: 8px;
+}
+
+.content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #303133;
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #ebeef5;
+}
+
+.related-card {
+  position: sticky;
+  top: 20px;
+}
+
+.related-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #ebeef5;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.related-item:hover {
+  background: #f5f7fa;
+}
+
+.related-item:last-child {
+  border-bottom: none;
+}
+
+.related-item .title {
+  display: block;
+  font-size: 14px;
+  color: #303133;
+  margin-bottom: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.related-item .views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #909399;
+}
+</style>

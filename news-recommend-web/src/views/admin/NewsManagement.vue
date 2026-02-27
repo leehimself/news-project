@@ -1,0 +1,417 @@
+<template>
+  <div class="news-management">
+    <el-card class="search-card">
+      <el-form :inline="true" :model="searchForm">
+        <el-form-item label="关键词">
+          <el-input v-model="searchForm.keyword" placeholder="请输入标题或内容" clearable />
+        </el-form-item>
+        <el-form-item label="分类">
+          <el-select v-model="searchForm.categoryId" placeholder="请选择分类" clearable>
+            <el-option
+              v-for="cat in categories"
+              :key="cat.id"
+              :label="cat.name"
+              :value="cat.id"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleSearch">搜索</el-button>
+          <el-button @click="handleReset">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+
+    <el-card class="table-card">
+      <template #header>
+        <div class="card-header">
+          <span>新闻列表</span>
+          <div class="header-actions">
+            <el-button type="danger" :disabled="selectedIds.length === 0" @click="handleBatchDelete">
+              批量删除
+            </el-button>
+          </div>
+        </div>
+      </template>
+
+      <el-table
+        :data="newsList"
+        v-loading="loading"
+        @selection-change="handleSelectionChange"
+        stripe
+      >
+        <el-table-column type="selection" width="55" />
+        <el-table-column prop="id" label="ID" width="80" />
+        <el-table-column prop="title" label="标题" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="categoryName" label="分类" width="100" />
+        <el-table-column prop="authorName" label="作者" width="120" />
+        <el-table-column prop="viewCount" label="浏览量" width="100" sortable />
+        <el-table-column prop="likeCount" label="点赞数" width="100" sortable />
+        <el-table-column prop="commentCount" label="评论数" width="100" sortable />
+        <el-table-column prop="collectCount" label="收藏数" width="100" sortable />
+        <el-table-column prop="shareCount" label="转发数" width="100" sortable />
+        <el-table-column prop="hotScore" label="热度" width="100" sortable />
+        <el-table-column label="操作" width="200" fixed="right">
+          <template #default="{ row }">
+            <el-button type="primary" size="small" @click="handleEdit(row)">编辑</el-button>
+            <el-button type="warning" size="small" @click="handleMetrics(row)">数据</el-button>
+            <el-button type="danger" size="small" @click="handleDelete(row)">删除</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <el-pagination
+        v-model:current-page="pagination.page"
+        v-model:page-size="pagination.pageSize"
+        :total="pagination.total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        class="pagination"
+      />
+    </el-card>
+
+    <el-dialog
+      v-model="editDialogVisible"
+      title="编辑新闻"
+      width="800px"
+      @close="handleEditClose"
+    >
+      <el-form :model="editForm" :rules="editRules" ref="editFormRef" label-width="100px">
+        <el-form-item label="标题" prop="title">
+          <el-input v-model="editForm.title" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item label="分类" prop="categoryId">
+          <el-select v-model="editForm.categoryId" placeholder="请选择分类">
+            <el-option
+              v-for="cat in categories"
+              :key="cat.id"
+              :label="cat.name"
+              :value="cat.id"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="摘要" prop="summary">
+          <el-input
+            v-model="editForm.summary"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入摘要"
+          />
+        </el-form-item>
+        <el-form-item label="内容" prop="content">
+          <el-input
+            v-model="editForm.content"
+            type="textarea"
+            :rows="10"
+            placeholder="请输入内容"
+          />
+        </el-form-item>
+        <el-form-item label="封面图片" prop="coverImage">
+          <el-input v-model="editForm.coverImage" placeholder="请输入封面图片URL" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="editDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleEditSubmit" :loading="editLoading">确定</el-button>
+      </template>
+    </el-dialog>
+
+    <el-dialog
+      v-model="metricsDialogVisible"
+      title="数据管理"
+      width="600px"
+      @close="handleMetricsClose"
+    >
+      <el-form :model="metricsForm" label-width="120px">
+        <el-form-item label="浏览量">
+          <el-input-number v-model="metricsForm.viewCount" :min="0" />
+        </el-form-item>
+        <el-form-item label="点赞数">
+          <el-input-number v-model="metricsForm.likeCount" :min="0" />
+        </el-form-item>
+        <el-form-item label="评论数">
+          <el-input-number v-model="metricsForm.commentCount" :min="0" />
+        </el-form-item>
+        <el-form-item label="收藏数">
+          <el-input-number v-model="metricsForm.collectCount" :min="0" />
+        </el-form-item>
+        <el-form-item label="转发数">
+          <el-input-number v-model="metricsForm.shareCount" :min="0" />
+        </el-form-item>
+        <el-form-item label="热度值">
+          <el-input-number v-model="metricsForm.hotScore" :min="0" :precision="2" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="metricsDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleMetricsSubmit" :loading="metricsLoading">确定</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getAdminNewsList, deleteAdminNews, batchDeleteNews, updateAdminNews, updateNewsMetrics } from '../../api/admin'
+import { getCategoryList } from '../../api/category'
+
+const loading = ref(false)
+const newsList = ref([])
+const categories = ref([])
+const selectedIds = ref([])
+
+const searchForm = ref({
+  keyword: '',
+  categoryId: null
+})
+
+const pagination = ref({
+  page: 1,
+  pageSize: 10,
+  total: 0
+})
+
+const editDialogVisible = ref(false)
+const editLoading = ref(false)
+const editFormRef = ref(null)
+const editForm = ref({
+  id: null,
+  title: '',
+  categoryId: null,
+  summary: '',
+  content: '',
+  coverImage: ''
+})
+
+const editRules = {
+  title: [{ required: true, message: '请输入标题', trigger: 'blur' }],
+  categoryId: [{ required: true, message: '请选择分类', trigger: 'change' }],
+  summary: [{ required: true, message: '请输入摘要', trigger: 'blur' }],
+  content: [{ required: true, message: '请输入内容', trigger: 'blur' }]
+}
+
+const metricsDialogVisible = ref(false)
+const metricsLoading = ref(false)
+const metricsForm = ref({
+  id: null,
+  viewCount: 0,
+  likeCount: 0,
+  commentCount: 0,
+  collectCount: 0,
+  shareCount: 0,
+  hotScore: 0
+})
+
+const fetchNewsList = async () => {
+  loading.value = true
+  try {
+    const res = await getAdminNewsList({
+      page: pagination.value.page,
+      pageSize: pagination.value.pageSize,
+      keyword: searchForm.value.keyword,
+      categoryId: searchForm.value.categoryId
+    })
+    newsList.value = res.data.rows || []
+    pagination.value.total = res.data.total || 0
+  } catch (e) {
+    ElMessage.error('获取新闻列表失败')
+  } finally {
+    loading.value = false
+  }
+}
+
+const fetchCategories = async () => {
+  try {
+    const res = await getCategoryList()
+    categories.value = res.data
+  } catch (e) {
+    ElMessage.error('获取分类列表失败')
+  }
+}
+
+const handleSearch = () => {
+  pagination.value.page = 1
+  fetchNewsList()
+}
+
+const handleReset = () => {
+  searchForm.value = {
+    keyword: '',
+    categoryId: null
+  }
+  pagination.value.page = 1
+  fetchNewsList()
+}
+
+const handleSelectionChange = (selection) => {
+  selectedIds.value = selection.map(item => item.id)
+}
+
+const handleEdit = (row) => {
+  editForm.value = {
+    id: row.id,
+    title: row.title,
+    categoryId: row.categoryId,
+    summary: row.summary,
+    content: row.content,
+    coverImage: row.coverImage
+  }
+  editDialogVisible.value = true
+}
+
+const handleEditSubmit = async () => {
+  if (!editFormRef.value) return
+  
+  try {
+    await editFormRef.value.validate()
+    editLoading.value = true
+    await updateAdminNews(editForm.value.id, editForm.value)
+    ElMessage.success('更新成功')
+    editDialogVisible.value = false
+    fetchNewsList()
+  } catch (e) {
+    if (e !== false) {
+      ElMessage.error('更新失败')
+    }
+  } finally {
+    editLoading.value = false
+  }
+}
+
+const handleEditClose = () => {
+  editFormRef.value?.resetFields()
+}
+
+const handleMetrics = (row) => {
+  metricsForm.value = {
+    id: row.id,
+    viewCount: row.viewCount,
+    likeCount: row.likeCount,
+    commentCount: row.commentCount,
+    collectCount: row.collectCount,
+    shareCount: row.shareCount,
+    hotScore: row.hotScore
+  }
+  metricsDialogVisible.value = true
+}
+
+const handleMetricsSubmit = async () => {
+  metricsLoading.value = true
+  try {
+    await updateNewsMetrics(metricsForm.value.id, metricsForm.value)
+    ElMessage.success('更新成功')
+    metricsDialogVisible.value = false
+    fetchNewsList()
+  } catch (e) {
+    ElMessage.error('更新失败')
+  } finally {
+    metricsLoading.value = false
+  }
+}
+
+const handleMetricsClose = () => {
+  metricsForm.value = {
+    id: null,
+    viewCount: 0,
+    likeCount: 0,
+    commentCount: 0,
+    collectCount: 0,
+    shareCount: 0,
+    hotScore: 0
+  }
+}
+
+const handleDelete = (row) => {
+  ElMessageBox.confirm('确定要删除这条新闻吗？此操作不可恢复。', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(async () => {
+    try {
+      await deleteAdminNews(row.id)
+      ElMessage.success('删除成功')
+      fetchNewsList()
+    } catch (e) {
+      ElMessage.error('删除失败')
+    }
+  }).catch(() => {})
+}
+
+const handleBatchDelete = () => {
+  ElMessageBox.confirm(`确定要删除选中的 ${selectedIds.value.length} 条新闻吗？此操作不可恢复。`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(async () => {
+    try {
+      await batchDeleteNews(selectedIds.value)
+      ElMessage.success('批量删除成功')
+      selectedIds.value = []
+      fetchNewsList()
+    } catch (e) {
+      ElMessage.error('批量删除失败')
+    }
+  }).catch(() => {})
+}
+
+const handleSizeChange = (size) => {
+  pagination.value.pageSize = size
+  pagination.value.page = 1
+  fetchNewsList()
+}
+
+const handleCurrentChange = (page) => {
+  pagination.value.page = page
+  fetchNewsList()
+}
+
+onMounted(() => {
+  fetchCategories()
+  fetchNewsList()
+})
+</script>
+
+<style scoped>
+.news-management {
+  padding: 0;
+}
+
+.search-card {
+  margin-bottom: 20px;
+}
+
+.table-card {
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .el-form--inline .el-form-item {
+    display: block;
+    margin-right: 0;
+  }
+
+  .header-actions {
+    flex-direction: column;
+  }
+}
+</style>

@@ -1,0 +1,194 @@
+package com.news.recommend.service.impl;
+
+import com.news.recommend.mapper.NewsMapper;
+import com.news.recommend.mapper.UserBehaviorMapper;
+import com.news.recommend.pojo.News;
+import com.news.recommend.pojo.UserBehavior;
+import com.news.recommend.service.RecommendService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+
+@Service
+public class RecommendServiceImpl implements RecommendService {
+
+    private static final String HOT_NEWS_KEY = "hot:news:list";
+    private static final String USER_PREFERENCES_KEY = "user:preferences:";
+    private static final String NEWS_CATEGORY_KEY = "news:category:";
+    private static final long HOT_CACHE_EXPIRE_MINUTES = 30;
+
+    private static final double VIEW_WEIGHT = 1.0;
+    private static final double LIKE_WEIGHT = 3.0;
+    private static final double COMMENT_WEIGHT = 5.0;
+    private static final double COLLECT_WEIGHT = 4.0;
+    private static final double SHARE_WEIGHT = 2.0;
+    private static final double TIME_DECAY_FACTOR = 0.1;
+
+    @Autowired
+    private NewsMapper newsMapper;
+
+    @Autowired
+    private UserBehaviorMapper userBehaviorMapper;
+
+    @Autowired
+    private RedisTemplate<String, Object> redisTemplate;
+
+    @Override
+    public List<News> getHotRecommend(Integer limit) {
+        Set<Object> cachedIds = redisTemplate.opsForZSet().reverseRange(HOT_NEWS_KEY, 0, limit - 1);
+        if (cachedIds != null && !cachedIds.isEmpty()) {
+            List<Long> ids = cachedIds.stream()
+                    .map(obj -> Long.parseLong(obj.toString()))
+                    .collect(Collectors.toList());
+            List<News> newsList = newsMapper.findByIds(ids);
+            Map<Long, News> newsMap = newsList.stream()
+                    .collect(Collectors.toMap(News::getId, n -> n));
+            return ids.stream()
+                    .map(newsMap::get)
+                    .filter(Objects::nonNull)
+                    .collect(Collectors.toList());
+        }
+        List<News> hotNews = newsMapper.findHotNews(limit);
+        refreshHotNewsCache();
+        return hotNews;
+    }
+
+    @Override
+    public List<News> getPersonalizedRecommend(Long userId, Integer limit) {
+        String key = USER_PREFERENCES_KEY + userId;
+        Set<Object> preferredNewsIds = redisTemplate.opsForZSet().reverseRange(key, 0, limit - 1);
+        
+        if (preferredNewsIds != null && !preferredNewsIds.isEmpty()) {
+            List<Long> ids = preferredNewsIds.stream()
+                    .map(obj -> Long.parseLong(obj.toString()))
+                    .collect(Collectors.toList());
+            List<News> newsList = newsMapper.findByIds(ids);
+            if (newsList.size() >= limit) {
+                return newsList.subList(0, limit);
+            }
+        }
+
+        List<UserBehavior> behaviors = userBehaviorMapper.findByUserId(userId);
+        if (behaviors.isEmpty()) {
+            return getHotRecommend(limit);
+        }
+
+        Map<Long, Integer> categoryPreferences = new HashMap<>();
+        for (UserBehavior behavior : behaviors) {
+            News news = newsMapper.findById(behavior.getNewsId());
+            if (news != null && news.getCategoryId() != null) {
+                int weight = getBehaviorWeight(behavior.getBehaviorType());
+                categoryPreferences.merge(news.getCategoryId(), weight, Integer::sum);
+            }
+        }
+
+        List<Map.Entry<Long, Integer>> sortedCategories = categoryPreferences.entrySet().stream()
+                .sorted(Map.Entry.<Long, Integer>comparingByValue().reversed())
+                .collect(Collectors.toList());
+
+        List<News> recommendations = new ArrayList<>();
+        Set<Long> addedIds = new HashSet<>();
+        
+        for (Map.Entry<Long, Integer> entry : sortedCategories) {
+            if (recommendations.size() >= limit) break;
+            List<News> categoryNews = newsMapper.findByCategoryId(entry.getKey());
+            for (News news : categoryNews) {
+                if (!addedIds.contains(news.getId())) {
+                    recommendations.add(news);
+                    addedIds.add(news.getId());
+                    if (recommendations.size() >= limit) break;
+                }
+            }
+        }
+
+        if (recommendations.size() < limit) {
+            List<News> hotNews = getHotRecommend(limit - recommendations.size());
+            for (News news : hotNews) {
+                if (!addedIds.contains(news.getId())) {
+                    recommendations.add(news);
+                    addedIds.add(news.getId());
+                }
+            }
+        }
+
+        return recommendations;
+    }
+
+    @Override
+    public List<News> getCategoryRecommend(Long categoryId, Integer limit) {
+        String key = NEWS_CATEGORY_KEY + categoryId;
+        Set<Object> cachedIds = redisTemplate.opsForZSet().reverseRange(key, 0, limit - 1);
+        
+        if (cachedIds != null && !cachedIds.isEmpty()) {
+            List<Long> ids = cachedIds.stream()
+                    .map(obj -> Long.parseLong(obj.toString()))
+                    .collect(Collectors.toList());
+            return newsMapper.findByIds(ids);
+        }
+        
+        return newsMapper.findByCategoryId(categoryId);
+    }
+
+    @Override
+    public void updateHotScore(Long newsId) {
+        News news = newsMapper.findById(newsId);
+        if (news == null) return;
+
+        double hotScore = calculateHotScore(news);
+        newsMapper.updateHotScore(newsId, hotScore);
+        
+        redisTemplate.opsForZSet().add(HOT_NEWS_KEY, newsId.toString(), hotScore);
+        
+        if (news.getCategoryId() != null) {
+            String categoryKey = NEWS_CATEGORY_KEY + news.getCategoryId();
+            redisTemplate.opsForZSet().add(categoryKey, newsId.toString(), hotScore);
+        }
+    }
+
+    @Override
+    public void refreshHotNewsCache() {
+        List<News> allNews = newsMapper.findAll();
+        for (News news : allNews) {
+            double hotScore = calculateHotScore(news);
+            redisTemplate.opsForZSet().add(HOT_NEWS_KEY, news.getId().toString(), hotScore);
+            
+            if (news.getCategoryId() != null) {
+                String categoryKey = NEWS_CATEGORY_KEY + news.getCategoryId();
+                redisTemplate.opsForZSet().add(categoryKey, news.getId().toString(), hotScore);
+            }
+        }
+        redisTemplate.expire(HOT_NEWS_KEY, HOT_CACHE_EXPIRE_MINUTES, TimeUnit.MINUTES);
+    }
+
+    private double calculateHotScore(News news) {
+        double baseScore = news.getViewCount() * VIEW_WEIGHT
+                + news.getLikeCount() * LIKE_WEIGHT
+                + news.getCommentCount() * COMMENT_WEIGHT
+                + news.getCollectCount() * COLLECT_WEIGHT
+                + news.getShareCount() * SHARE_WEIGHT;
+
+        long hoursSincePublish = java.time.Duration.between(
+                news.getPublishTime(), 
+                java.time.LocalDateTime.now()
+        ).toHours();
+        
+        double timeDecay = Math.exp(-TIME_DECAY_FACTOR * hoursSincePublish / 24.0);
+        
+        return baseScore * timeDecay;
+    }
+
+    private int getBehaviorWeight(Integer behaviorType) {
+        return switch (behaviorType) {
+            case 1 -> 1;
+            case 2 -> 3;
+            case 3 -> 5;
+            case 4 -> 4;
+            case 5 -> 2;
+            default -> 0;
+        };
+    }
+}
