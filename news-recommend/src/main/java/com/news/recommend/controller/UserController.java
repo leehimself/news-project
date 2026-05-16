@@ -64,9 +64,6 @@ public class UserController {
             logger.info("查询管理员结果: {}", admin != null ? "找到管理员" : "未找到管理员");
             
             if (admin != null) {
-                logger.info("管理员登录 - 用户名: {}, 数据库密码: {}, 输入密码MD5: {}", 
-                    username, admin.getPassword(), jwtUtil.encryptPassword(password));
-                
                 Admin loginAdmin = adminService.login(username, password, clientIp);
                 String token = jwtUtil.generateToken(loginAdmin.getId(), loginAdmin.getUsername());
                 

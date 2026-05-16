@@ -1,28 +1,36 @@
 package com.news.recommend.exception;
 
 import com.news.recommend.pojo.Result;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.sql.SQLException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(RuntimeException.class)
-    public Result<String> handleRuntimeException(RuntimeException e) {
-        return Result.error(e.getMessage());
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(BusinessException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<String> handleBusinessException(BusinessException e) {
+        logger.warn("业务异常: {}", e.getMessage());
+        return Result.error(e.getCode(), e.getMessage());
     }
 
-    @ExceptionHandler(SQLException.class)
-    public Result<String> handleSQLException(SQLException e) {
-        e.printStackTrace();
-        return Result.error("数据库操作失败：" + e.getMessage());
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<String> handleIllegalArgument(IllegalArgumentException e) {
+        logger.warn("参数校验失败: {}", e.getMessage());
+        return Result.error(400, e.getMessage());
     }
 
     @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public Result<String> handleException(Exception e) {
-        e.printStackTrace();
-        return Result.error("服务器内部错误：" + e.getClass().getSimpleName() + " - " + e.getMessage());
+        logger.error("服务器内部错误", e);
+        return Result.error(500, "服务器内部错误，请稍后重试");
     }
 }

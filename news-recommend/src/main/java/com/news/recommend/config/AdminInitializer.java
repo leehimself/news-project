@@ -6,6 +6,7 @@ import com.news.recommend.utils.JwtUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -22,6 +23,12 @@ public class AdminInitializer implements CommandLineRunner {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Value("${admin.default-username:admin}")
+    private String defaultUsername;
+
+    @Value("${admin.default-password:admin123}")
+    private String defaultPassword;
+
     @Override
     public void run(String... args) {
         initDefaultAdmin();
@@ -29,18 +36,16 @@ public class AdminInitializer implements CommandLineRunner {
 
     private void initDefaultAdmin() {
         try {
-            String username = "admin";
-            String password = "admin123";
             String realName = "管理员";
             String phone = "13800000001";
             String email = "admin@example.com";
-            
-            Admin existingAdmin = adminMapper.findByUsername(username);
-            String encryptedPassword = jwtUtil.encryptPassword(password);
-            
+
+            Admin existingAdmin = adminMapper.findByUsername(defaultUsername);
+
             if (existingAdmin == null) {
+                String encryptedPassword = jwtUtil.encryptPassword(defaultPassword);
                 Admin admin = new Admin();
-                admin.setUsername(username);
+                admin.setUsername(defaultUsername);
                 admin.setPassword(encryptedPassword);
                 admin.setRealName(realName);
                 admin.setPhone(phone);
@@ -50,16 +55,12 @@ public class AdminInitializer implements CommandLineRunner {
                 admin.setCreateTime(LocalDateTime.now());
                 admin.setUpdateTime(LocalDateTime.now());
                 adminMapper.insert(admin);
-                logger.info("创建管理员账号成功 - 用户名: {}, 密码: {}", username, password);
+                logger.info("默认管理员账号已创建 - 用户名: {}", defaultUsername);
+                logger.warn("请立即修改默认管理员密码！");
             } else {
-                if (!encryptedPassword.equals(existingAdmin.getPassword())) {
-                    adminMapper.updatePassword(existingAdmin.getId(), encryptedPassword);
-                    logger.info("更新管理员密码 - 用户名: {}, 新密码: {}", username, password);
-                } else {
-                    logger.info("管理员账号已存在且密码正确 - 用户名: {}", username);
-                }
+                logger.info("管理员账号已存在 - 用户名: {}", defaultUsername);
             }
-            
+
             logger.info("管理员账号初始化检查完成");
         } catch (Exception e) {
             logger.warn("管理员表可能不存在，请先执行数据库迁移脚本: {}", e.getMessage());

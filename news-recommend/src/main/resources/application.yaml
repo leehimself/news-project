@@ -44,11 +44,14 @@ mybatis:
   type-aliases-package: com.news.recommend.pojo
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 jwt:
   secret: news-recommend-secret-key-2024
   expiration: 86400000
+
+admin:
+  default-username: admin
+  default-password: ${ADMIN_DEFAULT_PASSWORD:admin123}
 
 logging:
   level:
