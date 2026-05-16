@@ -139,6 +139,10 @@ public class NewsServiceImpl implements NewsService {
     public void recordShare(Long newsId) {
         newsMapper.incrementShareCount(newsId);
         recommendService.updateHotScore(newsId);
-        redisTemplate.delete(NEWS_CACHE_KEY + newsId);
+    }
+
+    @Override
+    public Long count() {
+        return newsMapper.count();
     }
 }

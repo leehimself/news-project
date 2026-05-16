@@ -32,6 +32,8 @@ public interface NewsMapper {
     
     void incrementCommentCount(@Param("id") Long id);
     
+    void updateCommentCountDelta(@Param("id") Long id, @Param("delta") Integer delta);
+
     void updateCommentCount(@Param("id") Long id, @Param("count") Integer count);
     
     void incrementCollectCount(@Param("id") Long id);

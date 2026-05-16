@@ -25,42 +25,35 @@ public class FavoriteServiceImpl implements FavoriteService {
     @Override
     @Transactional
     public void addFavorite(Long userId, Long newsId) {
-        // 检查新闻是否存在
         News news = newsMapper.findById(newsId);
         if (news == null) {
             throw new RuntimeException("新闻不存在");
         }
-        
-        // 检查是否已经收藏
-        Favorite existFavorite = favoriteMapper.findByUserIdAndNewsId(userId, newsId);
-        if (existFavorite != null) {
-            throw new RuntimeException("已经收藏过了");
+        if (news.getStatus() != 1) {
+            throw new RuntimeException("新闻已被下架");
         }
-        
-        // 添加收藏
+
         Favorite favorite = new Favorite();
         favorite.setUserId(userId);
         favorite.setNewsId(newsId);
         favorite.setCreateTime(LocalDateTime.now());
-        favoriteMapper.insert(favorite);
-        
-        // 更新新闻收藏数
+        try {
+            favoriteMapper.insert(favorite);
+        } catch (org.springframework.dao.DuplicateKeyException e) {
+            throw new RuntimeException("已经收藏过了");
+        }
+
         newsMapper.updateCollectCount(newsId, 1);
     }
 
     @Override
     @Transactional
     public void removeFavorite(Long userId, Long newsId) {
-        // 检查是否已收藏
-        Favorite existFavorite = favoriteMapper.findByUserIdAndNewsId(userId, newsId);
-        if (existFavorite == null) {
+        int deleted = favoriteMapper.deleteByUserIdAndNewsId(userId, newsId);
+        if (deleted == 0) {
             throw new RuntimeException("未收藏该新闻");
         }
-        
-        // 取消收藏
-        favoriteMapper.deleteByUserIdAndNewsId(userId, newsId);
-        
-        // 更新新闻收藏数
+
         newsMapper.updateCollectCount(newsId, -1);
     }
 

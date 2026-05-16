@@ -34,10 +34,10 @@ public class AdminServiceImpl implements AdminService {
     public Admin login(String username, String password, String ip) {
         Admin admin = adminMapper.findByUsername(username);
         if (admin == null) {
-            throw new RuntimeException("管理员账号不存在");
+            throw new RuntimeException("用户名或密码错误");
         }
         if (!jwtUtil.checkPassword(password, admin.getPassword())) {
-            throw new RuntimeException("密码错误");
+            throw new RuntimeException("用户名或密码错误");
         }
         if (admin.getStatus() != 1) {
             throw new RuntimeException("账号已被禁用");
@@ -56,7 +56,8 @@ public class AdminServiceImpl implements AdminService {
         if (!jwtUtil.checkPassword(oldPassword, admin.getPassword())) {
             throw new RuntimeException("原密码错误");
         }
-        adminMapper.updatePassword(id, jwtUtil.encryptPassword(newPassword));
+        String newHash = jwtUtil.encryptPassword(newPassword);
+        adminMapper.updatePassword(id, newHash);
     }
 
     @Override

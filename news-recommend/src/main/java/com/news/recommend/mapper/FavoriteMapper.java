@@ -13,8 +13,8 @@ public interface FavoriteMapper {
     // 添加收藏
     void insert(Favorite favorite);
     
-    // 取消收藏
-    void deleteByUserIdAndNewsId(@Param("userId") Long userId, @Param("newsId") Long newsId);
+    // 取消收藏，返回受影响行数
+    int deleteByUserIdAndNewsId(@Param("userId") Long userId, @Param("newsId") Long newsId);
     
     // 查询用户是否已收藏
     Favorite findByUserIdAndNewsId(@Param("userId") Long userId, @Param("newsId") Long newsId);

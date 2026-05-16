@@ -10,6 +10,7 @@ import com.news.recommend.pojo.Result;
 import com.news.recommend.pojo.User;
 import com.news.recommend.service.RecommendService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/api/data-update")
+@Profile("dev")
 public class DataUpdateController {
 
     @Autowired

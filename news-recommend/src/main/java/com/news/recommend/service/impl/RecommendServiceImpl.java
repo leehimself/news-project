@@ -77,9 +77,17 @@ public class RecommendServiceImpl implements RecommendService {
             return getHotRecommend(limit);
         }
 
+        List<Long> behaviorNewsIds = behaviors.stream()
+                .map(UserBehavior::getNewsId)
+                .distinct()
+                .collect(Collectors.toList());
+        List<News> behaviorNews = newsMapper.findByIds(behaviorNewsIds);
+        Map<Long, News> newsMap = behaviorNews.stream()
+                .collect(Collectors.toMap(News::getId, n -> n));
+
         Map<Long, Integer> categoryPreferences = new HashMap<>();
         for (UserBehavior behavior : behaviors) {
-            News news = newsMapper.findById(behavior.getNewsId());
+            News news = newsMap.get(behavior.getNewsId());
             if (news != null && news.getCategoryId() != null) {
                 int weight = getBehaviorWeight(behavior.getBehaviorType());
                 categoryPreferences.merge(news.getCategoryId(), weight, Integer::sum);
@@ -151,11 +159,12 @@ public class RecommendServiceImpl implements RecommendService {
 
     @Override
     public void refreshHotNewsCache() {
-        List<News> allNews = newsMapper.findAll();
-        for (News news : allNews) {
+        List<News> hotNews = newsMapper.findHotNews(500);
+        redisTemplate.delete(HOT_NEWS_KEY);
+        for (News news : hotNews) {
             double hotScore = calculateHotScore(news);
             redisTemplate.opsForZSet().add(HOT_NEWS_KEY, news.getId().toString(), hotScore);
-            
+
             if (news.getCategoryId() != null) {
                 String categoryKey = NEWS_CATEGORY_KEY + news.getCategoryId();
                 redisTemplate.opsForZSet().add(categoryKey, news.getId().toString(), hotScore);
@@ -165,19 +174,29 @@ public class RecommendServiceImpl implements RecommendService {
     }
 
     private double calculateHotScore(News news) {
-        double baseScore = news.getViewCount() * VIEW_WEIGHT
-                + news.getLikeCount() * LIKE_WEIGHT
-                + news.getCommentCount() * COMMENT_WEIGHT
-                + news.getCollectCount() * COLLECT_WEIGHT
-                + news.getShareCount() * SHARE_WEIGHT;
+        double viewCount = news.getViewCount() != null ? news.getViewCount() : 0;
+        double likeCount = news.getLikeCount() != null ? news.getLikeCount() : 0;
+        double commentCount = news.getCommentCount() != null ? news.getCommentCount() : 0;
+        double collectCount = news.getCollectCount() != null ? news.getCollectCount() : 0;
+        double shareCount = news.getShareCount() != null ? news.getShareCount() : 0;
+
+        double baseScore = viewCount * VIEW_WEIGHT
+                + likeCount * LIKE_WEIGHT
+                + commentCount * COMMENT_WEIGHT
+                + collectCount * COLLECT_WEIGHT
+                + shareCount * SHARE_WEIGHT;
+
+        if (news.getPublishTime() == null) {
+            return baseScore;
+        }
 
         long hoursSincePublish = java.time.Duration.between(
-                news.getPublishTime(), 
+                news.getPublishTime(),
                 java.time.LocalDateTime.now()
         ).toHours();
-        
+
         double timeDecay = Math.exp(-TIME_DECAY_FACTOR * hoursSincePublish / 24.0);
-        
+
         return baseScore * timeDecay;
     }
 

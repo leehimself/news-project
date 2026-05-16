@@ -1,5 +1,6 @@
 package com.news.recommend.service.impl;
 
+import com.news.recommend.exception.BusinessException;
 import com.news.recommend.mapper.CommentMapper;
 import com.news.recommend.mapper.NewsMapper;
 import com.news.recommend.pojo.Comment;
@@ -65,54 +66,67 @@ public class CommentServiceImpl implements CommentService {
     public void deleteComment(Long commentId, Long userId) {
         Comment comment = commentMapper.findById(commentId);
         if (comment == null) {
-            throw new RuntimeException("评论不存在");
+            throw new BusinessException(404, "评论不存在");
         }
 
-        // 检查是否是评论作者
         if (!comment.getUserId().equals(userId)) {
-            throw new RuntimeException("无权删除此评论");
+            throw new BusinessException(403, "无权删除此评论");
         }
 
         commentMapper.deleteById(commentId);
+        newsMapper.updateCommentCountDelta(comment.getNewsId(), -1);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCommentAdmin(Long commentId) {
+        Comment comment = commentMapper.findById(commentId);
+        if (comment == null) {
+            throw new BusinessException(404, "评论不存在");
+        }
+        commentMapper.deleteById(commentId);
+        if (comment.getNewsId() != null) {
+            newsMapper.updateCommentCountDelta(comment.getNewsId(), -1);
+        }
     }
 
     @Override
     public PageBean<Comment> getNewsComments(Long newsId, Long currentUserId, Integer page, Integer pageSize) {
-        // 计算偏移量
         int offset = (page - 1) * pageSize;
 
-        // 查询一级评论
         List<Comment> comments = commentMapper.findByNewsId(newsId, offset, pageSize);
 
-        // 为每条评论查询回复和点赞状态
-        for (Comment comment : comments) {
-            // 查询回复列表
-            List<Comment> replies = commentMapper.findRepliesByParentId(comment.getId());
-            comment.setReplies(replies);
+        if (!comments.isEmpty()) {
+            List<Long> parentIds = comments.stream().map(Comment::getId).collect(java.util.stream.Collectors.toList());
+            List<Comment> allReplies = commentMapper.findRepliesByParentIds(parentIds);
 
-            // 检查当前用户是否点赞
-            if (currentUserId != null) {
-                Integer likeCount = commentMapper.checkUserLike(comment.getId(), currentUserId);
-                comment.setIsLiked(likeCount != null && likeCount > 0);
-            } else {
-                comment.setIsLiked(false);
+            java.util.Map<Long, List<Comment>> replyMap = allReplies.stream()
+                    .collect(java.util.stream.Collectors.groupingBy(Comment::getParentId));
+
+            List<Long> allCommentIds = new java.util.ArrayList<>(parentIds);
+            for (Comment reply : allReplies) {
+                allCommentIds.add(reply.getId());
             }
 
-            // 为回复也检查点赞状态
-            for (Comment reply : replies) {
-                if (currentUserId != null) {
-                    Integer replyLikeCount = commentMapper.checkUserLike(reply.getId(), currentUserId);
-                    reply.setIsLiked(replyLikeCount != null && replyLikeCount > 0);
-                } else {
-                    reply.setIsLiked(false);
+            java.util.Set<Long> likedIds = java.util.Collections.emptySet();
+            if (currentUserId != null) {
+                List<Long> likedList = commentMapper.findLikedCommentIds(allCommentIds, currentUserId);
+                likedIds = likedList != null ? new java.util.HashSet<>(likedList) : java.util.Collections.emptySet();
+            }
+
+            for (Comment comment : comments) {
+                List<Comment> replies = replyMap.getOrDefault(comment.getId(), java.util.Collections.emptyList());
+                comment.setReplies(replies);
+                comment.setIsLiked(likedIds.contains(comment.getId()));
+
+                for (Comment reply : replies) {
+                    reply.setIsLiked(likedIds.contains(reply.getId()));
                 }
             }
         }
 
-        // 查询总数
         Long total = commentMapper.countRootByNewsId(newsId);
 
-        // 封装分页结果
         PageBean<Comment> pageBean = new PageBean<>();
         pageBean.setTotal(total);
         pageBean.setRows(comments);
@@ -123,38 +137,28 @@ public class CommentServiceImpl implements CommentService {
     @Override
     @Transactional
     public void likeComment(Long commentId, Long userId) {
-        // 检查评论是否存在
         Comment comment = commentMapper.findById(commentId);
         if (comment == null) {
             throw new RuntimeException("评论不存在");
         }
 
-        // 检查是否已经点赞
-        Integer count = commentMapper.checkUserLike(commentId, userId);
-        if (count != null && count > 0) {
+        try {
+            commentMapper.insertCommentLike(commentId, userId);
+        } catch (org.springframework.dao.DuplicateKeyException e) {
             throw new RuntimeException("已经点赞过了");
         }
 
-        // 添加点赞记录
-        commentMapper.insertCommentLike(commentId, userId);
-
-        // 更新评论点赞数
         commentMapper.updateLikeCount(commentId, 1);
     }
 
     @Override
     @Transactional
     public void unlikeComment(Long commentId, Long userId) {
-        // 检查是否已经点赞
-        Integer count = commentMapper.checkUserLike(commentId, userId);
-        if (count == null || count == 0) {
+        int deleted = commentMapper.deleteCommentLike(commentId, userId);
+        if (deleted == 0) {
             throw new RuntimeException("未点赞此评论");
         }
 
-        // 删除点赞记录
-        commentMapper.deleteCommentLike(commentId, userId);
-
-        // 更新评论点赞数
         commentMapper.updateLikeCount(commentId, -1);
     }
 
@@ -163,20 +167,23 @@ public class CommentServiceImpl implements CommentService {
         return commentMapper.countByNewsId(newsId);
     }
 
-    /**
-     * 内容安全处理，防止XSS攻击
-     */
+    @Override
+    public List<Comment> findByUserId(Long userId) {
+        return commentMapper.findByUserId(userId);
+    }
+
     private String sanitizeContent(String content) {
         if (content == null) {
             return null;
         }
-        // 转义HTML特殊字符
+        if (content.length() > 2000) {
+            throw new RuntimeException("评论内容过长，最多2000个字符");
+        }
         return content
                 .replace("&", "&amp;")
                 .replace("<", "&lt;")
                 .replace(">", "&gt;")
                 .replace("\"", "&quot;")
-                .replace("'", "&#x27;")
-                .replace("/", "&#x2F;");
+                .replace("'", "&#x27;");
     }
 }

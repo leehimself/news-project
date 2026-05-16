@@ -24,6 +24,12 @@ public interface CommentMapper {
     // 查询评论的回复列表
     List<Comment> findRepliesByParentId(@Param("parentId") Long parentId);
     
+    // 批量查询评论的回复列表
+    List<Comment> findRepliesByParentIds(@Param("parentIds") List<Long> parentIds);
+
+    // 批量查询用户点赞的评论ID集合
+    List<Long> findLikedCommentIds(@Param("commentIds") List<Long> commentIds, @Param("userId") Long userId);
+
     // 统计新闻的评论数量
     Long countByNewsId(@Param("newsId") Long newsId);
     
@@ -42,7 +48,7 @@ public interface CommentMapper {
     // 添加评论点赞
     void insertCommentLike(@Param("commentId") Long commentId, @Param("userId") Long userId);
     
-    // 取消评论点赞
-    void deleteCommentLike(@Param("commentId") Long commentId, @Param("userId") Long userId);
+    // 取消评论点赞，返回受影响行数
+    int deleteCommentLike(@Param("commentId") Long commentId, @Param("userId") Long userId);
     
 }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -18,6 +19,11 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private JwtUtil jwtUtil;
+
+    @Override
+    public List<User> findAll() {
+        return userMapper.findAll();
+    }
 
     @Override
     public User findById(Long id) {
@@ -32,25 +38,25 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void register(User user) {
-        User existUser = userMapper.findByUsername(user.getUsername());
-        if (existUser != null) {
-            throw new RuntimeException("用户名已存在");
-        }
         user.setPassword(jwtUtil.encryptPassword(user.getPassword()));
         user.setStatus(1);
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());
-        userMapper.insert(user);
+        try {
+            userMapper.insert(user);
+        } catch (org.springframework.dao.DuplicateKeyException e) {
+            throw new RuntimeException("用户名已存在");
+        }
     }
 
     @Override
     public User login(String username, String password) {
         User user = userMapper.findByUsername(username);
         if (user == null) {
-            throw new RuntimeException("用户不存在");
+            throw new RuntimeException("用户名或密码错误");
         }
         if (!jwtUtil.checkPassword(password, user.getPassword())) {
-            throw new RuntimeException("密码错误");
+            throw new RuntimeException("用户名或密码错误");
         }
         if (user.getStatus() != 1) {
             throw new RuntimeException("账号已被禁用");
@@ -61,6 +67,10 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void updateUserInfo(User user) {
+        User existUser = userMapper.findById(user.getId());
+        if (existUser == null) {
+            throw new RuntimeException("用户不存在");
+        }
         user.setUpdateTime(LocalDateTime.now());
         userMapper.update(user);
     }
@@ -81,7 +91,8 @@ public class UserServiceImpl implements UserService {
         if (!jwtUtil.checkPassword(oldPassword, user.getPassword())) {
             throw new RuntimeException("原密码错误");
         }
-        userMapper.updatePassword(id, jwtUtil.encryptPassword(newPassword));
+        String newHash = jwtUtil.encryptPassword(newPassword);
+        userMapper.updatePassword(id, newHash);
     }
 
     @Override

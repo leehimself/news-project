@@ -32,4 +32,6 @@ public interface NewsService {
     void recordCollect(Long newsId);
     
     void recordShare(Long newsId);
+
+    Long count();
 }
