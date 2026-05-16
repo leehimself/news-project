@@ -17,7 +17,7 @@
             <el-image :src="news.coverImage" fit="cover" />
           </div>
           
-          <div class="content" v-html="news.content"></div>
+          <div class="content" v-html="sanitizedContent"></div>
           
           <div class="actions">
             <el-button type="primary" :icon="Star" @click="handleLike" :loading="liking">
@@ -58,7 +58,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getNewsById, likeNews, shareNews, getNewsByCategory } from '../api/news'
 import { addFavorite, removeFavorite, checkFavorite } from '../api/favorite'
@@ -75,6 +75,13 @@ const liking = ref(false)
 const favoriteLoading = ref(false)
 const isFavorite = ref(false)
 const userId = ref(localStorage.getItem('userId'))
+
+const sanitizedContent = computed(() => {
+  if (!news.value?.content) return ''
+  const div = document.createElement('div')
+  div.textContent = news.value.content
+  return div.innerHTML
+})
 
 const fetchNews = async () => {
   try {
@@ -125,13 +132,15 @@ const handleLike = async () => {
     return
   }
   liking.value = true
+  const prevCount = news.value.likeCount
+  news.value.likeCount++
   try {
     await likeNews(news.value.id)
     await recordBehavior(userId.value, news.value.id, 2)
-    news.value.likeCount++
     ElMessage.success('点赞成功')
   } catch (e) {
-    console.error(e)
+    news.value.likeCount = prevCount
+    ElMessage.error(e.message || '点赞失败')
   } finally {
     liking.value = false
   }
@@ -143,28 +152,30 @@ const handleFavorite = async () => {
     return
   }
   favoriteLoading.value = true
+  const prevCollectCount = news.value.collectCount
+  const prevIsFavorite = isFavorite.value
   try {
     if (isFavorite.value) {
-      // 取消收藏
+      isFavorite.value = false
+      news.value.collectCount = Math.max(0, news.value.collectCount - 1)
       await removeFavorite({
         userId: userId.value,
         newsId: news.value.id
       })
-      news.value.collectCount = Math.max(0, news.value.collectCount - 1)
-      isFavorite.value = false
       ElMessage.success('已取消收藏')
     } else {
-      // 添加收藏
+      isFavorite.value = true
+      news.value.collectCount++
       await addFavorite({
         userId: userId.value,
         newsId: news.value.id
       })
       await recordBehavior(userId.value, news.value.id, 4)
-      news.value.collectCount++
-      isFavorite.value = true
       ElMessage.success('收藏成功')
     }
   } catch (e) {
+    news.value.collectCount = prevCollectCount
+    isFavorite.value = prevIsFavorite
     ElMessage.error(e.message || '操作失败')
   } finally {
     favoriteLoading.value = false
@@ -172,12 +183,14 @@ const handleFavorite = async () => {
 }
 
 const handleShare = async () => {
+  const prevCount = news.value.shareCount
+  news.value.shareCount++
   try {
     await shareNews(news.value.id)
-    news.value.shareCount++
     ElMessage.success('分享链接已复制')
   } catch (e) {
-    console.error(e)
+    news.value.shareCount = prevCount
+    ElMessage.error('分享失败')
   }
 }
 

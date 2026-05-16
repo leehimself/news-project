@@ -65,12 +65,14 @@
 <script setup>
 import { ref, computed, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 import { Setting, Document, User, List, HomeFilled, ArrowDown } from '@element-plus/icons-vue'
 import NewsManagement from './admin/NewsManagement.vue'
 import UserManagement from './admin/UserManagement.vue'
 import OperationLogs from './admin/OperationLogs.vue'
 
 const router = useRouter()
+const authStore = useAuthStore()
 const activeMenu = ref('news')
 const currentComponent = shallowRef(NewsManagement)
 
@@ -105,7 +107,7 @@ const handleMenuSelect = (index) => {
 
 const handleCommand = (command) => {
   if (command === 'logout') {
-    localStorage.removeItem('token')
+    authStore.clearAuth()
     router.push('/login')
   } else if (command === 'profile') {
     router.push('/profile')

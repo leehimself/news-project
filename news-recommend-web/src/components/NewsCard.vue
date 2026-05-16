@@ -1,8 +1,8 @@
 <template>
   <el-card class="news-card" shadow="hover" @click="$emit('click')">
-    <img :src="news.coverImage || defaultCover" class="cover" />
+    <img :src="news.coverImage || DEFAULT_COVER" class="cover" />
     <div class="content">
-      <el-tag size="small" :type="getTagType(news.categoryName)">{{ news.categoryName }}</el-tag>
+      <el-tag size="small" :type="getCategoryTagType(news.categoryName)">{{ news.categoryName }}</el-tag>
       <h3 class="title">{{ news.title }}</h3>
       <p class="summary">{{ news.summary }}</p>
       <div class="meta">
@@ -21,6 +21,9 @@
 <script setup>
 import { User, View, ChatDotRound, TrendCharts } from '@element-plus/icons-vue'
 
+import { getCategoryTagType, formatCount, formatScore } from '../utils/formatters'
+import { DEFAULT_COVER } from '../constants/categories'
+
 defineProps({
   news: {
     type: Object,
@@ -29,27 +32,6 @@ defineProps({
 })
 
 defineEmits(['click'])
-
-const defaultCover = 'https://picsum.photos/400/200?random=' + Math.random()
-
-const getTagType = (name) => {
-  const types = {
-    '科技': 'primary',
-    '财经': 'warning',
-    '体育': 'success',
-    '娱乐': 'danger',
-    '国际': 'info'
-  }
-  return types[name] || ''
-}
-
-const formatScore = (score) => {
-  if (!score) return '0'
-  if (score >= 1000) {
-    return (score / 1000).toFixed(1) + 'k'
-  }
-  return Math.round(score).toString()
-}
 </script>
 
 <style scoped>

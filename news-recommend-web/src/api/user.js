@@ -25,9 +25,5 @@ export function updateUsername(data) {
 }
 
 export function uploadAvatar(formData) {
-  return request.post('/user/avatar', formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data'
-    }
-  })
+  return request.post('/user/avatar', formData)
 }

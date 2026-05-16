@@ -101,7 +101,7 @@ const formatScore = (score) => {
 }
 
 const handleClick = (news) => {
-  emit('click', news)
+  emit('click', news.id)
 }
 </script>
 
