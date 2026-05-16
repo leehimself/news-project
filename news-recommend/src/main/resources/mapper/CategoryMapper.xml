@@ -31,8 +31,8 @@
         WHERE id = #{id}
     </update>
 
-    <delete id="deleteById">
-        DELETE FROM category WHERE id = #{id}
-    </delete>
+    <update id="deleteById">
+        UPDATE category SET status = 0, update_time = NOW() WHERE id = #{id}
+    </update>
 
 </mapper>

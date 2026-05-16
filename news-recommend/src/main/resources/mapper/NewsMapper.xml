@@ -31,6 +31,7 @@
         LEFT JOIN user u ON n.author_id = u.id
         WHERE n.status = 1
         ORDER BY n.publish_time DESC
+        LIMIT 1000
     </select>
 
     <select id="findById" resultMap="NewsResultMap">
@@ -48,6 +49,7 @@
         LEFT JOIN user u ON n.author_id = u.id
         WHERE n.category_id = #{categoryId} AND n.status = 1
         ORDER BY n.publish_time DESC
+        LIMIT 500
     </select>
 
     <select id="findHotNews" resultMap="NewsResultMap">
@@ -67,6 +69,7 @@
         LEFT JOIN user u ON n.author_id = u.id
         WHERE n.status = 1 AND (n.title LIKE CONCAT('%', #{keyword}, '%') OR n.content LIKE CONCAT('%', #{keyword}, '%'))
         ORDER BY n.publish_time DESC
+        LIMIT 200
     </select>
 
     <select id="findByIds" resultMap="NewsResultMap">
@@ -106,6 +109,10 @@
 
     <update id="incrementCommentCount">
         UPDATE news SET comment_count = comment_count + 1 WHERE id = #{id}
+    </update>
+
+    <update id="updateCommentCountDelta">
+        UPDATE news SET comment_count = GREATEST(0, comment_count + #{delta}) WHERE id = #{id}
     </update>
 
     <update id="updateCommentCount">

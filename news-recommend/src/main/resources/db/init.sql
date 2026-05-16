@@ -4,11 +4,10 @@ CREATE DATABASE IF NOT EXISTS news_recommend DEFAULT CHARACTER SET utf8mb4 COLLA
 USE news_recommend;
 
 -- 用户表
-DROP TABLE IF EXISTS `user`;
-CREATE TABLE `user` (
+CREATE TABLE IF NOT EXISTS `user` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '用户ID',
     `username` VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
-    `password` VARCHAR(100) NOT NULL COMMENT '密码',
+    `password` VARCHAR(100) NOT NULL COMMENT '密码(BCrypt加密)',
     `nickname` VARCHAR(50) COMMENT '昵称',
     `avatar` VARCHAR(255) COMMENT '头像URL',
     `email` VARCHAR(100) COMMENT '邮箱',
@@ -19,8 +18,7 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
 
 -- 新闻分类表
-DROP TABLE IF EXISTS `category`;
-CREATE TABLE `category` (
+CREATE TABLE IF NOT EXISTS `category` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '分类ID',
     `name` VARCHAR(50) NOT NULL COMMENT '分类名称',
     `description` VARCHAR(255) COMMENT '分类描述',
@@ -31,8 +29,7 @@ CREATE TABLE `category` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='新闻分类表';
 
 -- 新闻表
-DROP TABLE IF EXISTS `news`;
-CREATE TABLE `news` (
+CREATE TABLE IF NOT EXISTS `news` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '新闻ID',
     `title` VARCHAR(200) NOT NULL COMMENT '标题',
     `content` TEXT COMMENT '内容',
@@ -53,12 +50,14 @@ CREATE TABLE `news` (
     INDEX `idx_category_id` (`category_id`),
     INDEX `idx_author_id` (`author_id`),
     INDEX `idx_hot_score` (`hot_score`),
-    INDEX `idx_publish_time` (`publish_time`)
+    INDEX `idx_publish_time` (`publish_time`),
+    INDEX `idx_status` (`status`),
+    INDEX `idx_status_hot_score` (`status`, `hot_score`),
+    INDEX `idx_category_status_time` (`category_id`, `status`, `publish_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='新闻表';
 
 -- 用户行为表
-DROP TABLE IF EXISTS `user_behavior`;
-CREATE TABLE `user_behavior` (
+CREATE TABLE IF NOT EXISTS `user_behavior` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '行为ID',
     `user_id` BIGINT NOT NULL COMMENT '用户ID',
     `news_id` BIGINT NOT NULL COMMENT '新闻ID',
@@ -67,12 +66,12 @@ CREATE TABLE `user_behavior` (
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     INDEX `idx_user_id` (`user_id`),
     INDEX `idx_news_id` (`news_id`),
-    INDEX `idx_behavior_type` (`behavior_type`)
+    INDEX `idx_behavior_type` (`behavior_type`),
+    INDEX `idx_user_behavior_time` (`user_id`, `behavior_type`, `create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户行为表';
 
--- 收藏表（独立表，便于管理和查询）
-DROP TABLE IF EXISTS `favorite`;
-CREATE TABLE `favorite` (
+-- 收藏表
+CREATE TABLE IF NOT EXISTS `favorite` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '收藏ID',
     `user_id` BIGINT NOT NULL COMMENT '用户ID',
     `news_id` BIGINT NOT NULL COMMENT '新闻ID',
@@ -84,8 +83,7 @@ CREATE TABLE `favorite` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='收藏表';
 
 -- 评论表
-DROP TABLE IF EXISTS `comment`;
-CREATE TABLE `comment` (
+CREATE TABLE IF NOT EXISTS `comment` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '评论ID',
     `news_id` BIGINT NOT NULL COMMENT '新闻ID',
     `user_id` BIGINT NOT NULL COMMENT '用户ID',
@@ -98,12 +96,12 @@ CREATE TABLE `comment` (
     INDEX `idx_news_id` (`news_id`),
     INDEX `idx_user_id` (`user_id`),
     INDEX `idx_parent_id` (`parent_id`),
-    INDEX `idx_create_time` (`create_time`)
+    INDEX `idx_create_time` (`create_time`),
+    INDEX `idx_news_status_parent_time` (`news_id`, `status`, `parent_id`, `create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='评论表';
 
 -- 评论点赞表
-DROP TABLE IF EXISTS `comment_like`;
-CREATE TABLE `comment_like` (
+CREATE TABLE IF NOT EXISTS `comment_like` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '点赞ID',
     `comment_id` BIGINT NOT NULL COMMENT '评论ID',
     `user_id` BIGINT NOT NULL COMMENT '用户ID',
@@ -114,11 +112,10 @@ CREATE TABLE `comment_like` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='评论点赞表';
 
 -- 管理员表
-DROP TABLE IF EXISTS `admin`;
-CREATE TABLE `admin` (
+CREATE TABLE IF NOT EXISTS `admin` (
     `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '管理员ID',
     `username` VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
-    `password` VARCHAR(100) NOT NULL COMMENT '密码(MD5加密)',
+    `password` VARCHAR(100) NOT NULL COMMENT '密码(BCrypt加密)',
     `real_name` VARCHAR(50) COMMENT '真实姓名',
     `phone` VARCHAR(20) COMMENT '联系电话',
     `email` VARCHAR(100) COMMENT '邮箱',
@@ -134,21 +131,21 @@ CREATE TABLE `admin` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='管理员表';
 
 -- 插入测试数据 - 分类
-INSERT INTO `category` (`name`, `description`, `sort`) VALUES
+INSERT IGNORE INTO `category` (`name`, `description`, `sort`) VALUES
 ('科技', '科技新闻资讯', 1),
 ('财经', '财经新闻资讯', 2),
 ('体育', '体育新闻资讯', 3),
 ('娱乐', '娱乐新闻资讯', 4),
 ('国际', '国际新闻资讯', 5);
 
--- 插入测试数据 - 用户
-INSERT INTO `user` (`username`, `password`, `nickname`, `email`, `phone`) VALUES
-('admin', '21232f297a57a5a743894a0e4a801fc3', '管理员', 'admin@example.com', '13800138000'),
-('user1', 'e10adc3949ba59abbe56e057f20f883e', '用户1', 'user1@example.com', '13800138001'),
-('user2', 'e10adc3949ba59abbe56e057f20f883e', '用户2', 'user2@example.com', '13800138002');
+-- 插入测试数据 - 用户 (密码由应用启动时BCrypt加密，此处为占位)
+INSERT IGNORE INTO `user` (`username`, `password`, `nickname`, `email`, `phone`) VALUES
+('admin', 'IGNORE_LEGACY_MD5_MIGRATION', '管理员', 'admin@example.com', '13800138000'),
+('user1', 'IGNORE_LEGACY_MD5_MIGRATION', '用户1', 'user1@example.com', '13800138001'),
+('user2', 'IGNORE_LEGACY_MD5_MIGRATION', '用户2', 'user2@example.com', '13800138002');
 
 -- 插入测试数据 - 新闻
-INSERT INTO `news` (`title`, `content`, `summary`, `category_id`, `author_id`, `view_count`, `like_count`, `comment_count`, `collect_count`, `share_count`, `hot_score`, `status`, `publish_time`) VALUES
+INSERT IGNORE INTO `news` (`title`, `content`, `summary`, `category_id`, `author_id`, `view_count`, `like_count`, `comment_count`, `collect_count`, `share_count`, `hot_score`, `status`, `publish_time`) VALUES
 ('人工智能技术突破：GPT-5即将发布', '人工智能领域迎来重大突破，OpenAI宣布GPT-5即将发布，这将彻底改变人机交互方式...', 'AI技术重大突破，GPT-5即将震撼发布', 1, 1, 15000, 800, 200, 500, 300, 100.0, 1, NOW()),
 ('2024年全球经济增长预期上调', '国际货币基金组织发布最新报告，上调2024年全球经济增长预期至3.2%...', 'IMF上调全球经济增长预期', 2, 1, 12000, 600, 150, 400, 250, 85.0, 1, NOW()),
 ('世界杯预选赛：中国队3-0大胜', '在昨晚进行的世界杯预选赛中，中国队以3-0大胜对手，晋级形势大好...', '国足世预赛大胜，晋级在望', 3, 2, 20000, 1200, 400, 600, 500, 150.0, 1, NOW()),
@@ -161,7 +158,7 @@ INSERT INTO `news` (`title`, `content`, `summary`, `category_id`, `author_id`, `
 ('气候变化大会达成新协议', '联合国气候变化大会达成重要协议，各国承诺加大减排力度...', '气候大会达成重要协议', 5, 1, 9000, 450, 120, 280, 180, 60.0, 1, NOW());
 
 -- 插入测试数据 - 用户行为
-INSERT INTO `user_behavior` (`user_id`, `news_id`, `behavior_type`, `duration`) VALUES
+INSERT IGNORE INTO `user_behavior` (`user_id`, `news_id`, `behavior_type`, `duration`) VALUES
 (2, 1, 1, 120),
 (2, 1, 2, 0),
 (2, 1, 4, 0),

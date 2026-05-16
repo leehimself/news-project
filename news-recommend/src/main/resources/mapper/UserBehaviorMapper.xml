@@ -23,10 +23,12 @@
 
     <select id="findByUserId" resultMap="UserBehaviorResultMap">
         SELECT * FROM user_behavior WHERE user_id = #{userId} ORDER BY create_time DESC
+        LIMIT 500
     </select>
 
     <select id="findByUserIdAndType" resultMap="UserBehaviorResultMap">
         SELECT * FROM user_behavior WHERE user_id = #{userId} AND behavior_type = #{behaviorType} ORDER BY create_time DESC
+        LIMIT 500
     </select>
 
     <select id="countByNewsIdAndType" resultType="java.lang.Long">
