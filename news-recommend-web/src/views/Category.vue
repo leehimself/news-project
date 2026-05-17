@@ -106,6 +106,9 @@ onMounted(() => {
   font-size: 22px;
   font-weight: 600;
   color: var(--text-primary);
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .page-desc {

@@ -5,6 +5,7 @@
         <el-card class="detail-card">
           <div class="header">
             <el-tag :type="getTagType(news.categoryName)">{{ news.categoryName }}</el-tag>
+            <div class="title-accent-line"></div>
             <h1>{{ news.title }}</h1>
             <div class="meta">
               <span><el-icon><User /></el-icon> {{ news.authorName || '匿名' }}</span>
@@ -257,12 +258,18 @@ onMounted(() => {
   padding: 24px;
 }
 
+.title-accent-line {
+  width: 32px;
+  height: 2px;
+  background: var(--accent-primary);
+  margin-bottom: var(--space-md);
+}
+
 .detail-card {
-  background: var(--bg-elevated);
+  background: transparent;
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition: box-shadow var(--transition-base);
+  border-radius: 0;
+  box-shadow: none;
   padding: 32px;
 }
 
@@ -275,7 +282,7 @@ onMounted(() => {
 }
 
 .header :deep(.el-tag) {
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   font-weight: 500;
   letter-spacing: 0.5px;
   border: none;
@@ -310,9 +317,8 @@ onMounted(() => {
 .cover .el-image {
   width: 100%;
   max-height: 420px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .content {
@@ -323,22 +329,31 @@ onMounted(() => {
   overflow: hidden;
 }
 
+.content :first-child:first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  margin-right: 8px;
+  margin-top: 4px;
+  color: var(--accent-primary);
+}
+
 .content :deep(img) {
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   margin: 16px 0;
-  box-shadow: var(--shadow-sm);
 }
 
 .content :deep(iframe) {
   max-width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 .content :deep(video) {
   max-width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 .actions {
@@ -350,31 +365,11 @@ onMounted(() => {
 
 .actions :deep(.el-button) {
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: 0;
+  background: var(--text-primary);
+  color: white;
   padding: 10px 24px;
   font-weight: 600;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.actions :deep(.el-button:hover) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.actions :deep(.el-button--primary) {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
-}
-
-.actions :deep(.el-button--warning) {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
-}
-
-.actions :deep(.el-button--danger) {
-  background: linear-gradient(135deg, #dc2626, #ef4444);
-}
-
-.actions :deep(.el-button--success) {
-  background: linear-gradient(135deg, #16a34a, #22c55e);
 }
 
 .source-bar {
@@ -406,15 +401,10 @@ onMounted(() => {
 .related-card {
   position: sticky;
   top: 24px;
-  background: var(--bg-elevated);
+  background: transparent;
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition: box-shadow var(--transition-base);
-}
-
-.related-card:hover {
-  box-shadow: var(--shadow-lg);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .related-card :deep(.el-card__header) {
@@ -434,13 +424,11 @@ onMounted(() => {
   padding: 14px 0;
   border-bottom: 1px solid var(--border-light);
   cursor: pointer;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .related-item:hover {
   background: var(--bg-secondary);
-  transform: translateX(4px);
 }
 
 .related-item:last-child {

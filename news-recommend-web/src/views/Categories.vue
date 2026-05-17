@@ -95,6 +95,9 @@ onMounted(async () => {
   font-size: 28px;
   color: var(--text-primary);
   margin: 0 0 var(--space-xs);
+  display: inline-flex;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .page-hero p {
@@ -109,7 +112,7 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 0;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   color: #fff;
   flex-shrink: 0;
@@ -126,11 +129,12 @@ onMounted(async () => {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-lg);
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--border-light);
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.3s ease;
-  border: 1px solid var(--border-light);
 }
 
 .category-card:hover {
@@ -151,7 +155,7 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   flex-shrink: 0;
   transition: all 0.3s ease;
 }

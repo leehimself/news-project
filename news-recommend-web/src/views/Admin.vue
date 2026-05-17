@@ -125,7 +125,7 @@ const handleCommand = (command) => {
   background: var(--bg-elevated);
   border-right: 1px solid var(--border-light);
   overflow-x: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .sidebar-header {
@@ -158,7 +158,7 @@ const handleCommand = (command) => {
 
 .sidebar-menu :deep(.el-menu-item) {
   color: var(--text-secondary);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   margin: var(--space-xs) var(--space-sm);
   height: 48px;
   line-height: 48px;
@@ -174,6 +174,7 @@ const handleCommand = (command) => {
   background: var(--accent-bg);
   color: var(--accent-primary);
   font-weight: 600;
+  border-left: 2px solid var(--accent-primary);
 }
 
 .sidebar-menu :deep(.el-menu-item .el-icon) {
@@ -187,7 +188,7 @@ const handleCommand = (command) => {
   justify-content: space-between;
   align-items: center;
   padding: 0 var(--space-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .header-left {
@@ -210,7 +211,7 @@ const handleCommand = (command) => {
   gap: var(--space-sm);
   cursor: pointer;
   padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   transition: all 0.3s ease;
   color: var(--text-secondary);
   font-weight: 500;

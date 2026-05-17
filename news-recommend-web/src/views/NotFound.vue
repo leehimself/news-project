@@ -42,7 +42,6 @@
   width: 48px;
   height: 3px;
   background: linear-gradient(90deg, var(--accent-primary), var(--accent-light));
-  border-radius: 2px;
   margin: var(--space-md) 0;
 }
 
@@ -62,15 +61,15 @@
 }
 
 .not-found :deep(.el-button) {
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: 12px 32px;
   font-size: 15px;
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--text-primary);
+  border: none;
+  color: white;
 }
 
 .not-found :deep(.el-button:hover) {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  opacity: 0.85;
 }
 </style>

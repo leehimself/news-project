@@ -381,10 +381,10 @@ onMounted(() => {
 
 .search-card {
   margin-bottom: var(--space-lg);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  background: var(--bg-elevated);
+  box-shadow: none;
+  background: transparent;
 }
 
 .search-card :deep(.el-card__body) {
@@ -398,42 +398,43 @@ onMounted(() => {
 
 .search-card :deep(.el-input__wrapper),
 .search-card :deep(.el-select .el-input__wrapper) {
-  background: var(--bg-primary);
-  border-radius: var(--radius-md);
-  box-shadow: 0 0 0 1px var(--border-light) inset;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-medium);
+  box-shadow: none;
 }
 
 .search-card :deep(.el-button--primary) {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
 .search-card :deep(.el-button--primary:hover) {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  opacity: 0.85;
 }
 
 .search-card :deep(.el-button:not(.el-button--primary)) {
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border-color: var(--border-light);
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
 .search-card :deep(.el-button:not(.el-button--primary):hover) {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
   background: var(--accent-bg);
 }
 
 .table-card {
   margin-bottom: var(--space-lg);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  background: var(--bg-elevated);
+  box-shadow: none;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -459,7 +460,7 @@ onMounted(() => {
 }
 
 .header-actions :deep(.el-button--danger) {
-  border-radius: var(--radius-md);
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
@@ -468,8 +469,8 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table__header-wrapper th) {
-  background: var(--accent-bg);
-  color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--text-inverse);
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
@@ -492,24 +493,24 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-button--primary) {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  border-radius: var(--radius-sm);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
 .table-card :deep(.el-button--primary:hover) {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  opacity: 0.85;
 }
 
 .table-card :deep(.el-button--warning) {
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
 .table-card :deep(.el-button--danger) {
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
@@ -527,27 +528,28 @@ onMounted(() => {
 
 .pagination :deep(.el-pagination .el-input__wrapper) {
   background: var(--bg-primary);
-  box-shadow: 0 0 0 1px var(--border-light) inset;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-medium);
+  box-shadow: none;
 }
 
 .pagination :deep(.el-pager li) {
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
 .pagination :deep(.el-pager li:hover) {
-  color: var(--accent-primary);
+  color: var(--text-primary);
 }
 
 .pagination :deep(.el-pager li.is-active) {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 :deep(.el-dialog) {
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -576,18 +578,18 @@ onMounted(() => {
 }
 
 :deep(.el-dialog__footer .el-button) {
-  border-radius: var(--radius-md);
+  border-radius: 0;
   transition: all 0.3s ease;
 }
 
 :deep(.el-dialog__footer .el-button--primary) {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
 }
 
 :deep(.el-dialog__footer .el-button--primary:hover) {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  opacity: 0.85;
 }
 
 @media (max-width: 768px) {

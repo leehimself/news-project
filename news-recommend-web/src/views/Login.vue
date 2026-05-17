@@ -17,6 +17,9 @@
 
     <div class="login-right">
       <div class="login-card">
+        <div class="login-brand-line">
+          <span class="brand-text">LOG · IN</span>
+        </div>
         <div class="card-header">
           <h2>欢迎回来</h2>
           <p>登录您的账户以继续</p>
@@ -159,13 +162,13 @@ onMounted(() => {
 .brand-icon {
   width: 64px;
   height: 64px;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto var(--space-lg);
-  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.4);
+  box-shadow: none;
 }
 
 .brand-name {
@@ -227,10 +230,11 @@ onMounted(() => {
   width: 100%;
   max-width: 420px;
   padding: var(--space-2xl);
-  background: var(--bg-elevated);
-  border-radius: var(--radius-xl);
+  background: transparent;
+  border-radius: 0;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
+  position: relative;
 }
 
 .card-header {
@@ -244,15 +248,21 @@ onMounted(() => {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: var(--space-xs);
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .card-header p {
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .login-form :deep(.el-input__wrapper) {
-  border-radius: var(--radius-md);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border-medium);
+  border-radius: 0;
+  background: transparent;
   padding: 4px 12px;
 }
 
@@ -269,18 +279,16 @@ onMounted(() => {
 
 .login-btn {
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-size: 16px;
   height: 48px;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: var(--text-primary);
+  color: var(--text-inverse);
   border: none;
-  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.3);
-  transition: all var(--transition-fast);
 }
 .login-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
+  opacity: 0.9;
 }
 
 .register-link {
@@ -299,6 +307,10 @@ onMounted(() => {
 .register-link a:hover {
   text-decoration: underline;
 }
+
+.login-brand-line { position: absolute; right: -40px; top: 24px; display: none; }
+@media (min-width: 768px) { .login-brand-line { display: block; } }
+.brand-text { writing-mode: vertical-rl; font-size: 10px; letter-spacing: 0.3em; color: var(--text-muted); font-weight: 500; }
 
 @media (max-width: 768px) {
   .login-left {

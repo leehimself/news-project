@@ -255,14 +255,17 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-display);
+  display: inline-flex;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .upload-form {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
-  padding: var(--space-xl);
-  box-shadow: var(--shadow-md);
+  background: transparent;
+  box-shadow: none;
   border: 1px solid var(--border-light);
+  border-radius: 0;
+  padding: var(--space-xl);
 }
 
 .upload-form :deep(.el-form-item__label) {
@@ -274,21 +277,21 @@ onBeforeUnmount(() => {
 .upload-form :deep(.el-input__wrapper),
 .upload-form :deep(.el-textarea__inner),
 .upload-form :deep(.el-select .el-input__wrapper) {
-  background: var(--bg-primary);
-  border-radius: var(--radius-md);
-  box-shadow: 0 0 0 1px var(--border-light) inset;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 0 var(--border-medium) inset !important;
+  background: transparent !important;
 }
 
 .upload-form :deep(.el-input__wrapper:hover),
 .upload-form :deep(.el-textarea__inner:hover),
 .upload-form :deep(.el-select .el-input__wrapper:hover) {
-  box-shadow: 0 0 0 1px var(--accent-primary) inset;
+  box-shadow: 0 1px 0 0 var(--accent-primary) inset !important;
 }
 
 .upload-form :deep(.el-input__wrapper.is-focus),
 .upload-form :deep(.el-textarea__inner:focus),
 .upload-form :deep(.el-select .el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 1px var(--accent-primary) inset;
+  box-shadow: 0 1px 0 0 var(--accent-primary) inset !important;
 }
 
 .full-width {
@@ -297,9 +300,9 @@ onBeforeUnmount(() => {
 
 .editor-wrapper {
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
-  background: var(--bg-primary);
+  background: transparent;
 }
 
 .editor-toolbar {
@@ -319,7 +322,7 @@ onBeforeUnmount(() => {
 .preview-image {
   width: 100%;
   max-height: 200px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid var(--border-light);
 }
 
@@ -329,12 +332,13 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   height: 160px;
-  background: var(--bg-primary);
-  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--border-light);
+  border-radius: 0;
   color: var(--text-muted);
   gap: var(--space-sm);
   font-size: 14px;
-  border: 1px solid var(--border-light);
 }
 
 .form-actions {
@@ -344,33 +348,31 @@ onBeforeUnmount(() => {
 }
 
 .form-actions :deep(.el-button--primary) {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0;
   padding: var(--space-sm) var(--space-lg);
   font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .form-actions :deep(.el-button--primary:hover) {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  opacity: 0.9;
 }
 
 .form-actions :deep(.el-button:not(.el-button--primary)) {
-  border-radius: var(--radius-md);
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  border-radius: 0;
+  color: var(--text-primary);
   padding: var(--space-sm) var(--space-lg);
-  border-color: var(--border-light);
-  color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
 .form-actions :deep(.el-button:not(.el-button--primary):hover) {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background: var(--accent-bg);
+  background: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 @media (max-width: 768px) {

@@ -226,34 +226,33 @@ onMounted(() => {
 }
 
 .search-input-main :deep(.el-input__wrapper) {
-  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 0 var(--border-medium) inset !important;
+  background: transparent !important;
   border: none;
-  box-shadow: var(--shadow-md);
   padding: 6px 16px;
   height: 52px;
-  background: var(--bg-elevated);
 }
 
 .search-input-main :deep(.el-input-group__append) {
-  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  border-radius: 0;
   border: none;
-  background: var(--accent-primary);
-  box-shadow: var(--shadow-md);
+  background: var(--text-primary);
   padding: 0;
 }
 
 .search-input-main :deep(.el-input-group__append .el-button) {
   height: 52px;
   border: none;
-  background: var(--accent-primary);
-  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border-radius: 0;
   padding: 0 28px;
   font-size: 15px;
-  color: #fff;
 }
 
 .search-input-main :deep(.el-input-group__append .el-button:hover) {
-  background: var(--accent-light);
+  opacity: 0.9;
 }
 
 .search-body {
@@ -279,6 +278,9 @@ onMounted(() => {
   font-size: 20px;
   color: var(--text-primary);
   margin: 0;
+  display: inline-flex;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .icon-badge {
@@ -287,7 +289,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 0;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   color: #fff;
   flex-shrink: 0;
@@ -301,7 +303,7 @@ onMounted(() => {
 .keyword-badge {
   font-size: 14px;
   padding: 6px 12px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 .clear-icon {
@@ -345,6 +347,9 @@ onMounted(() => {
   font-size: 20px;
   color: var(--text-primary);
   margin: 0;
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .hot-tags {
@@ -358,11 +363,12 @@ onMounted(() => {
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-md) var(--space-lg);
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--border-light);
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.25s ease;
-  border: 1px solid var(--border-light);
 }
 
 .hot-tag:hover {
@@ -384,7 +390,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   font-size: 12px;
   font-weight: 700;
   color: #fff;

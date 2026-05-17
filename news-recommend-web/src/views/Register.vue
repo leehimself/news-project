@@ -17,6 +17,9 @@
 
     <div class="register-right">
       <div class="register-card">
+        <div class="login-brand-line">
+          <span class="brand-text">JOIN · US</span>
+        </div>
         <div class="card-header">
           <h2>创建账户</h2>
           <p>加入我们，开启个性化阅读之旅</p>
@@ -137,13 +140,13 @@ const handleRegister = async () => {
 .brand-icon {
   width: 64px;
   height: 64px;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto var(--space-lg);
-  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.4);
+  box-shadow: none;
 }
 
 .brand-name {
@@ -189,10 +192,11 @@ const handleRegister = async () => {
   width: 100%;
   max-width: 440px;
   padding: var(--space-2xl);
-  background: var(--bg-elevated);
-  border-radius: var(--radius-xl);
+  background: transparent;
+  border-radius: 0;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
+  position: relative;
 }
 
 .card-header {
@@ -206,15 +210,21 @@ const handleRegister = async () => {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: var(--space-xs);
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .card-header p {
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .register-form :deep(.el-input__wrapper) {
-  border-radius: var(--radius-md);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border-medium);
+  border-radius: 0;
+  background: transparent;
   padding: 4px 12px;
 }
 
@@ -224,18 +234,16 @@ const handleRegister = async () => {
 
 .register-btn {
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-size: 16px;
   height: 48px;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: var(--text-primary);
+  color: var(--text-inverse);
   border: none;
-  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.3);
-  transition: all var(--transition-fast);
 }
 .register-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
+  opacity: 0.9;
 }
 
 .login-link {
@@ -254,6 +262,10 @@ const handleRegister = async () => {
 .login-link a:hover {
   text-decoration: underline;
 }
+
+.login-brand-line { position: absolute; right: -40px; top: 24px; display: none; }
+@media (min-width: 768px) { .login-brand-line { display: block; } }
+.brand-text { writing-mode: vertical-rl; font-size: 10px; letter-spacing: 0.3em; color: var(--text-muted); font-weight: 500; }
 
 @media (max-width: 768px) {
   .register-left { display: none; }

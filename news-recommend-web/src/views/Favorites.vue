@@ -234,13 +234,12 @@ onMounted(() => {
 .header-badge {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--accent-primary);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
 }
 
 .favorites-header h2 {
@@ -249,6 +248,9 @@ onMounted(() => {
   font-size: 24px;
   font-family: var(--font-display);
   font-weight: 600;
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .favorites-header .count {
@@ -290,11 +292,10 @@ onMounted(() => {
 
 .favorite-card {
   cursor: pointer;
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  border-radius: 0;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -317,10 +318,12 @@ onMounted(() => {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
+  filter: grayscale(1);
 }
 
 .favorite-card:hover .cover {
   transform: scale(1.05);
+  filter: grayscale(0);
 }
 
 .image-overlay {
@@ -346,7 +349,7 @@ onMounted(() => {
 
 .badge-category {
   padding: 4px 10px;
-  border-radius: 9999px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 600;
   backdrop-filter: blur(8px);
@@ -442,16 +445,26 @@ onMounted(() => {
 }
 
 :deep(.el-button--primary) {
-  --el-button-bg-color: var(--accent-primary);
-  --el-button-border-color: var(--accent-primary);
-  --el-button-hover-bg-color: var(--accent-light);
-  --el-button-hover-border-color: var(--accent-light);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0;
 }
 
 :deep(.el-button--primary:hover) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  opacity: 0.9;
+}
+
+:deep(.el-button:not(.el-button--primary)) {
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  border-radius: 0;
+  color: var(--text-primary);
+}
+
+:deep(.el-button:not(.el-button--primary):hover) {
+  background: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 @media (max-width: 768px) {

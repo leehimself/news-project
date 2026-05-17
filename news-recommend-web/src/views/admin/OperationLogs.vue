@@ -104,10 +104,10 @@ onMounted(() => {
 
 .table-card {
   margin-bottom: var(--space-lg);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  background: var(--bg-elevated);
+  box-shadow: none;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -126,8 +126,8 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table__header-wrapper th) {
-  background: var(--accent-bg);
-  color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--text-inverse);
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
@@ -181,22 +181,23 @@ onMounted(() => {
 
 .pagination :deep(.el-pagination .el-input__wrapper) {
   background: var(--bg-primary);
-  box-shadow: 0 0 0 1px var(--border-light) inset;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-medium);
+  box-shadow: none;
 }
 
 .pagination :deep(.el-pager li) {
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
 .pagination :deep(.el-pager li:hover) {
-  color: var(--accent-primary);
+  color: var(--text-primary);
 }
 
 .pagination :deep(.el-pager li.is-active) {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-inverse);
 }
 </style>

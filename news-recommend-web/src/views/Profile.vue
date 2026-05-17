@@ -437,11 +437,11 @@ onMounted(() => {
 }
 
 .profile-card {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
   border: 1px solid var(--border-light);
+  border-radius: 0;
+  overflow: hidden;
 }
 
 .profile-header {
@@ -470,18 +470,18 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: var(--space-xl);
-  background: var(--accent-bg);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
   border: 1px solid var(--border-light);
+  border-radius: 0;
 }
 
 .avatar-wrapper {
   position: relative;
   cursor: pointer;
   padding: 4px;
-  border-radius: 50%;
+  border-radius: 0;
   background: conic-gradient(from 0deg, var(--accent-primary), var(--accent-light), var(--accent-primary));
-  box-shadow: var(--shadow-md);
   transition: transform 0.3s ease;
 }
 
@@ -490,15 +490,16 @@ onMounted(() => {
 }
 
 .avatar-wrapper :deep(.el-avatar) {
-  border: 3px solid var(--bg-elevated);
+  border: 3px solid transparent;
   box-sizing: border-box;
   display: block;
+  border-radius: 0;
 }
 
 .avatar-overlay {
   position: absolute;
   inset: 4px;
-  border-radius: 50%;
+  border-radius: 0;
   background: rgba(28, 25, 23, 0.5);
   display: flex;
   flex-direction: column;
@@ -524,9 +525,10 @@ onMounted(() => {
 .info-section,
 .password-section {
   padding: var(--space-xl);
-  background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
   border: 1px solid var(--border-light);
+  border-radius: 0;
 }
 
 .password-section h3 {
@@ -535,6 +537,9 @@ onMounted(() => {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .info-row {
@@ -567,21 +572,41 @@ onMounted(() => {
 .avatar-preview img {
   max-width: 100%;
   max-height: 300px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid var(--border-light);
 }
 
 :deep(.el-button--primary) {
-  --el-button-bg-color: var(--accent-primary);
-  --el-button-border-color: var(--accent-primary);
-  --el-button-hover-bg-color: var(--accent-light);
-  --el-button-hover-border-color: var(--accent-light);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0;
 }
 
 :deep(.el-button--primary:hover) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  opacity: 0.9;
+}
+
+:deep(.el-button:not(.el-button--primary)) {
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  border-radius: 0;
+  color: var(--text-primary);
+}
+
+:deep(.el-button:not(.el-button--primary):hover) {
+  background: var(--text-primary);
+  color: var(--text-inverse);
+}
+
+:deep(.el-input__wrapper) {
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 0 var(--border-medium) inset !important;
+  background: transparent !important;
+}
+
+:deep(.el-dialog) {
+  border-radius: 0;
 }
 
 :deep(.el-divider) {
