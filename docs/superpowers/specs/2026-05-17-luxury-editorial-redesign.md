@@ -26,7 +26,7 @@ Redesign the entire news-recommend frontend from the current warm-terracotta aes
 | `--text-secondary` | `#6C6863` | Secondary/metadata text (warm grey) |
 | `--text-muted` | `#A8A4A0` | Disabled/caption text |
 | `--text-inverse` | `#F9F8F6` | Text on dark backgrounds |
-| `--accent-primary` | `#D4AF37` | Gold accent — hover, focus, underlines |
+| `--accent-primary` | `#D4AF37` | Gold — **decorative only**: underlines, borders, hover accents. Never primary text (contrast ratio ~2.5:1, below WCAG AA) |
 | `--border-light` | `#1A1A1A` at 10% opacity | Subtle dividers |
 | `--border-medium` | `#1A1A1A` at 20% opacity | Medium separators |
 
@@ -34,7 +34,7 @@ Category colors preserved from current system: tech `#0ea5e9`, finance `#f59e0b`
 
 ### 2.2 Typography
 - **Headings**: Noto Serif SC — 600/700 weight, tight line-height (1.2-1.4)
-- **Body**: Inter (Latin) + system sans-serif (CJK) — 400/500 weight, relaxed line-height (1.625)
+- **Body**: Inter (Latin) + system sans-serif (CJK) — 400/500 weight, relaxed line-height (1.75) for comfortable Chinese reading
 - **Type scale**:
   - Hero: 32px (mobile) → 48px (desktop)
   - Section title: 24px
@@ -79,7 +79,7 @@ New magazine-layered layout:
 ```
 
 ### 3.2 Vertical Grid Lines
-4 fixed-position vertical lines spanning full viewport height, aligned with 24-column grid edges, at `bg-[#1A1A1A]/10` opacity. Pointer-events disabled, z-index behind content.
+4 vertical lines spanning full viewport height, implemented as CSS Grid `::before` pseudo-elements on the main content container (not fixed positioning) to avoid z-index conflicts on mobile. Lines aligned with grid column edges at `#1A1A1A` 10% opacity, 1px wide, pointer-events disabled. Hidden on screens <768px.
 
 ### 3.3 Asymmetry
 - Hero card: full-width (no offset)
@@ -101,7 +101,7 @@ Global SVG noise overlay at 2% opacity (`position: fixed`, `pointer-events: none
 
 ### 4.2 NewsCard
 - **Container**: Rectangle, `border-top: 1px solid var(--border-light)`, transparent bg
-- **Image**: `filter: grayscale(1)`, hover `grayscale(0)` with 1500ms transition, `scale(1.02)`
+- **Image**: `filter: grayscale(1)`, hover `grayscale(0)` with 1500ms transition, `scale(1.02)`. Container adds `will-change: filter` for GPU acceleration. Respect `prefers-reduced-motion`: skip grayscale transition, show color immediately.
 - **Category badge**: Rectangle outline (1px border), color from category palette
 - **Title**: Noto Serif SC 600, 16px, line-height 1.4, clamp 2 lines
 - **Summary**: Inter 400, 13px, `#6C6863`, clamp 2 lines, HTML-stripped
@@ -201,9 +201,11 @@ Files: `Login.vue`, `Register.vue`, `NewsDetail.vue`, `Profile.vue`,
 | Risk | Mitigation |
 |------|------------|
 | Element Plus deep overrides break | Test each component, use `!important` sparingly, prefer custom wrappers |
-| 0px radius feels too harsh for Chinese audience | Offset with warm color palette and generous whitespace |
-| Grayscale images may look broken | Add subtle inner border, keep loading state clear |
+| 0px radius feels too harsh for Chinese audience | Add micro-interactions: subtle border color transitions on hover (e.g. `#1A1A1A` → `#D4AF37`), 1-2px internal padding shifts on focus, warm alabaster background to soften perception |
+| Grayscale images may look broken | Add subtle inner border, keep loading state clear. Add `will-change: filter` for GPU acceleration. Respect `prefers-reduced-motion` |
+| Gold `#D4AF37` on `#F9F8F6` has low contrast (~2.5:1) | Gold used **exclusively** for decorative elements: borders, underlines, slide overlays. Never as primary text color |
 | 21 files is a large change set | Commit per-phase, build after each phase to catch errors |
+| Grayscale filter performance on low-end devices | `will-change: filter` on image containers; disable grayscale entirely when `prefers-reduced-motion` is active |
 
 ## 9. Success Criteria
 
