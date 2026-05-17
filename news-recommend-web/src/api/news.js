@@ -39,3 +39,7 @@ export function collectNews(id) {
 export function shareNews(id) {
   return request.post(`/news/${id}/share`)
 }
+
+export function createNews(data) {
+  return request.post('/news', data)
+}

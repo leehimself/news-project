@@ -16,7 +16,7 @@
           <a class="nav-link" :class="{ active: $route.path === '/search' }" @click="$router.push('/search')">搜索</a>
           <a class="nav-link" :class="{ active: $route.path === '/categories' }" @click="$router.push('/categories')">分类</a>
           <a class="nav-link" :class="{ active: $route.path === '/favorites' }" @click="$router.push('/favorites')">收藏</a>
-          <a v-if="authStore.isAdmin" class="nav-link admin" :class="{ active: $route.path === '/admin/news/upload' }" @click="$router.push('/admin/news/upload')">上传</a>
+          <a class="nav-link" :class="{ active: $route.path === '/publish' || $route.path === '/admin/news/upload' }" @click="$router.push(authStore.isAdmin ? '/admin/news/upload' : '/publish')">发布</a>
           <a v-if="authStore.isAdmin" class="nav-link admin" :class="{ active: $route.path === '/admin' }" @click="$router.push('/admin')">管理</a>
         </template>
       </div>
