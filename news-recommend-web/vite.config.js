@@ -25,9 +25,25 @@ const spaFallbackPlugin = () => ({
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  return {
-    plugins: [vue(), spaFallbackPlugin()],
-    server: {
+    return {
+      plugins: [vue(), spaFallbackPlugin()],
+      build: {
+        target: 'es2020',
+        cssCodeSplit: true,
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'vendor-vue': ['vue', 'vue-router', 'pinia'],
+              'vendor-element': ['element-plus', '@element-plus/icons-vue'],
+              'vendor-editor': ['@wangeditor/editor', '@wangeditor/editor-for-vue'],
+              'vendor-utils': ['axios']
+            }
+          }
+        },
+        chunkSizeWarningLimit: 1000,
+        sourcemap: false
+      },
+      server: {
       port: 5173,
       proxy: {
         '/api': {
