@@ -1,5 +1,37 @@
 <template>
   <div class="user-management">
+    <div class="section-header">
+      <div class="header-icon">
+        <el-icon :size="28"><User /></el-icon>
+      </div>
+      <div class="header-body">
+        <h2 class="header-title">用户管理</h2>
+        <p class="header-desc">管理平台注册用户，查看评论与账户状态</p>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number">{{ pagination.total }}</span>
+        <span class="stat-label">用户总数</span>
+      </div>
+      <div class="stat-divider" />
+      <div class="stat-item">
+        <span class="stat-number">{{ todayCount }}</span>
+        <span class="stat-label">今日新增</span>
+      </div>
+      <div class="stat-divider" />
+      <div class="stat-item">
+        <span class="stat-number">{{ activeCount }}</span>
+        <span class="stat-label">正常用户</span>
+      </div>
+      <div class="stat-divider" />
+      <div class="stat-item">
+        <span class="stat-number">{{ selectedIds.length }}</span>
+        <span class="stat-label">已选中</span>
+      </div>
+    </div>
+
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="用户名">
@@ -39,6 +71,7 @@
         v-loading="loading"
         @selection-change="handleSelectionChange"
         stripe
+        class="editorial-table"
       >
         <el-table-column type="selection" width="55" />
         <el-table-column prop="id" label="ID" width="80" />
@@ -46,11 +79,11 @@
         <el-table-column prop="nickname" label="昵称" width="120" />
         <el-table-column prop="email" label="邮箱" width="180" />
         <el-table-column prop="phone" label="手机号" width="120" />
-        <el-table-column prop="status" label="状态" width="80">
+        <el-table-column prop="status" label="状态" width="100">
           <template #default="{ row }">
-            <el-tag :type="row.status === 1 ? 'success' : 'danger'">
+            <span class="status-badge" :class="row.status === 1 ? 'status-active' : 'status-inactive'">
               {{ row.status === 1 ? '正常' : '禁用' }}
-            </el-tag>
+            </span>
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="注册时间" width="180" />
@@ -91,6 +124,7 @@
         @selection-change="handleCommentSelectionChange"
         stripe
         max-height="400"
+        class="editorial-table"
       >
         <el-table-column type="selection" width="55" />
         <el-table-column prop="id" label="ID" width="80" />
@@ -118,9 +152,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getAdminUserList, deleteAdminUser, batchDeleteUsers, getUserComments, deleteUserComment, batchDeleteComments } from '../../api/admin'
+import { User } from '@element-plus/icons-vue'
 
 const loading = ref(false)
 const userList = ref([])
@@ -135,6 +170,15 @@ const pagination = ref({
   page: 1,
   pageSize: 10,
   total: 0
+})
+
+const todayCount = computed(() => {
+  const today = new Date().toISOString().split('T')[0]
+  return userList.value.filter(u => u.createTime && u.createTime.startsWith(today)).length
+})
+
+const activeCount = computed(() => {
+  return userList.value.filter(u => u.status === 1).length
 })
 
 const commentsDialogVisible = ref(false)
@@ -322,6 +366,70 @@ onMounted(() => {
   padding: 0;
 }
 
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #E4F0E8, #C8D9CF);
+  color: #4A7A62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.header-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-light);
+}
+
 .search-card {
   margin-bottom: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -402,43 +510,49 @@ onMounted(() => {
   gap: var(--space-sm);
 }
 
-.table-card :deep(.el-table) {
+.editorial-table :deep(.el-table) {
   border-radius: var(--radius-lg);
 }
 
-.table-card :deep(.el-table__header-wrapper th) {
+.editorial-table :deep(.el-table__header-wrapper th) {
   background: var(--bg-secondary) !important;
   color: var(--text-primary) !important;
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
 
-.table-card :deep(.el-table__row) {
+.editorial-table :deep(.el-table__row) {
   transition: all 0.2s ease;
 }
 
-.table-card :deep(.el-table__row:hover > td) {
+.editorial-table :deep(.el-table__row:hover > td) {
   background: var(--bg-secondary) !important;
 }
 
-.table-card :deep(.el-table__cell) {
+.editorial-table :deep(.el-table__cell) {
   border-bottom: 1px solid var(--border-light);
   color: var(--text-secondary);
 }
 
-.table-card :deep(.el-table .cell) {
+.editorial-table :deep(.el-table .cell) {
   padding: var(--space-sm) var(--space-md);
 }
 
-.table-card :deep(.el-tag--success) {
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.status-badge.status-active {
   background: #dcfce7;
-  border-color: #bbf7d0;
   color: #166534;
 }
 
-.table-card :deep(.el-tag--danger) {
+.status-badge.status-inactive {
   background: #fee2e2;
-  border-color: #fecaca;
   color: #991b1b;
 }
 
@@ -554,6 +668,16 @@ onMounted(() => {
   .header-actions {
     flex-direction: column;
   }
+
+  .stats-bar {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
   .el-row { display: flex; flex-direction: column; }
   .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
   h1 { font-size: 1.75rem !important; }

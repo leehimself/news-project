@@ -1,5 +1,32 @@
 <template>
   <div class="news-management">
+    <div class="section-header">
+      <div class="header-icon">
+        <el-icon :size="28"><Document /></el-icon>
+      </div>
+      <div class="header-body">
+        <h2 class="header-title">新闻管理</h2>
+        <p class="header-desc">管理平台全部新闻内容，支持编辑、删除与数据统计</p>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number">{{ pagination.total }}</span>
+        <span class="stat-label">新闻总数</span>
+      </div>
+      <div class="stat-divider" />
+      <div class="stat-item">
+        <span class="stat-number">{{ todayCount }}</span>
+        <span class="stat-label">今日新增</span>
+      </div>
+      <div class="stat-divider" />
+      <div class="stat-item">
+        <span class="stat-number">{{ selectedIds.length }}</span>
+        <span class="stat-label">已选中</span>
+      </div>
+    </div>
+
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="关键词">
@@ -39,11 +66,18 @@
         v-loading="loading"
         @selection-change="handleSelectionChange"
         stripe
+        class="editorial-table"
       >
         <el-table-column type="selection" width="55" />
         <el-table-column prop="id" label="ID" width="80" />
         <el-table-column prop="title" label="标题" min-width="200" show-overflow-tooltip />
-        <el-table-column prop="categoryName" label="分类" width="100" />
+        <el-table-column prop="categoryName" label="分类" width="100">
+          <template #default="{ row }">
+            <span class="category-badge" :class="'cat-' + getCategoryClass(row.categoryName)">
+              {{ row.categoryName }}
+            </span>
+          </template>
+        </el-table-column>
         <el-table-column prop="authorName" label="作者" width="120" />
         <el-table-column prop="viewCount" label="浏览量" width="100" sortable />
         <el-table-column prop="likeCount" label="点赞数" width="100" sortable />
@@ -153,10 +187,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getAdminNewsList, deleteAdminNews, batchDeleteNews, updateAdminNews, updateNewsMetrics } from '../../api/admin'
 import { getCategoryList } from '../../api/category'
+import { Document } from '@element-plus/icons-vue'
 
 const loading = ref(false)
 const newsList = ref([])
@@ -173,6 +208,16 @@ const pagination = ref({
   pageSize: 10,
   total: 0
 })
+
+const todayCount = computed(() => {
+  const today = new Date().toISOString().split('T')[0]
+  return newsList.value.filter(n => n.createTime && n.createTime.startsWith(today)).length
+})
+
+const getCategoryClass = (name) => {
+  const map = { '科技': 'tech', '财经': 'finance', '体育': 'sports', '娱乐': 'entertainment', '国际': 'world' }
+  return map[name] || 'default'
+}
 
 const editDialogVisible = ref(false)
 const editLoading = ref(false)
@@ -379,6 +424,70 @@ onMounted(() => {
   padding: 0;
 }
 
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #E8F0E4, #D4E4CE);
+  color: #5A7A52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.header-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-light);
+}
+
 .search-card {
   margin-bottom: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -463,33 +572,48 @@ onMounted(() => {
   transition: all 0.3s ease;
 }
 
-.table-card :deep(.el-table) {
+.editorial-table :deep(.el-table) {
   border-radius: var(--radius-lg);
 }
 
-.table-card :deep(.el-table__header-wrapper th) {
+.editorial-table :deep(.el-table__header-wrapper th) {
   background: var(--bg-secondary) !important;
   color: var(--text-primary) !important;
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
 
-.table-card :deep(.el-table__row) {
+.editorial-table :deep(.el-table__row) {
   transition: all 0.2s ease;
 }
 
-.table-card :deep(.el-table__row:hover > td) {
+.editorial-table :deep(.el-table__row:hover > td) {
   background: var(--bg-secondary) !important;
 }
 
-.table-card :deep(.el-table__cell) {
+.editorial-table :deep(.el-table__cell) {
   border-bottom: 1px solid var(--border-light);
   color: var(--text-secondary);
 }
 
-.table-card :deep(.el-table .cell) {
+.editorial-table :deep(.el-table .cell) {
   padding: var(--space-sm) var(--space-md);
 }
+
+.category-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.category-badge.cat-tech { background: #E8F0E4; color: #5A7A52; }
+.category-badge.cat-finance { background: #F5E6E0; color: #A05E4A; }
+.category-badge.cat-sports { background: #E4F0E8; color: #4A7A62; }
+.category-badge.cat-entertainment { background: #F0E8E4; color: #8B6E5E; }
+.category-badge.cat-world { background: #E8E4E0; color: #8B7E6E; }
+.category-badge.cat-default { background: #F2F0EB; color: #8C9A84; }
 
 .table-card :deep(.el-button--primary) {
   background: var(--text-primary);
@@ -599,6 +723,16 @@ onMounted(() => {
   .header-actions {
     flex-direction: column;
   }
+
+  .stats-bar {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
   .el-row { display: flex; flex-direction: column; }
   .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
   h1 { font-size: 1.75rem !important; }
