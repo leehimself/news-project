@@ -136,6 +136,72 @@ body {
   color: var(--text-muted) !important;
 }
 
+/* === Message / Notification Overrides === */
+.el-message {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-light) !important;
+  padding: 14px 24px !important;
+  background: var(--bg-elevated) !important;
+  min-width: unset !important;
+}
+
+.el-message__content {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+}
+
+.el-message .el-message__icon {
+  font-size: 18px !important;
+  margin-right: 10px !important;
+}
+
+.el-message--success {
+  background: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
+}
+.el-message--success .el-message__content {
+  color: #166534 !important;
+}
+.el-message--success .el-message__icon {
+  color: #22c55e !important;
+}
+
+.el-message--error {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+.el-message--error .el-message__content {
+  color: #991b1b !important;
+}
+.el-message--error .el-message__icon {
+  color: #ef4444 !important;
+}
+
+.el-message--warning {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+.el-message--warning .el-message__content {
+  color: #92400e !important;
+}
+.el-message--warning .el-message__icon {
+  color: #f59e0b !important;
+}
+
+.el-message--info {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+.el-message--info .el-message__content {
+  color: #1e40af !important;
+}
+.el-message--info .el-message__icon {
+  color: #3b82f6 !important;
+}
+
 /* === Animations === */
 @keyframes fadeInUp {
   from {

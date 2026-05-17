@@ -159,7 +159,7 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
+import { message } from '../utils/message'
 import { getUserInfo, updateUserInfo, updatePassword, updateUsername, uploadAvatar } from '../api/user'
 import { getAvatarUrl } from '../utils/formatters'
 import { useAuthStore } from '../stores/auth'
@@ -250,7 +250,7 @@ const fetchUserInfo = async () => {
     const res = await getUserInfo(userId.value)
     userInfo.value = res.data
   } catch (e) {
-    ElMessage.error('获取用户信息失败')
+    message.error('获取用户信息失败')
   }
 }
 
@@ -263,12 +263,12 @@ const handleAvatarChange = (e) => {
   if (!file) return
   
   if (!['image/jpeg', 'image/png', 'image/jpg'].includes(file.type)) {
-    ElMessage.error('只支持JPG和PNG格式的图片')
+    message.error('只支持JPG和PNG格式的图片')
     return
   }
   
   if (file.size > 2 * 1024 * 1024) {
-    ElMessage.error('图片大小不能超过2MB')
+    message.error('图片大小不能超过2MB')
     return
   }
   
@@ -292,9 +292,9 @@ const uploadAvatarFile = async () => {
     authStore.updateUserInfo({ avatar: res.data.avatarUrl })
     localStorage.setItem('userInfo', JSON.stringify(userInfo.value))
     avatarDialogVisible.value = false
-    ElMessage.success('头像上传成功')
+    message.success('头像上传成功')
   } catch (e) {
-    ElMessage.error(e.message || '头像上传失败')
+    message.error(e.message || '头像上传失败')
   } finally {
     avatarLoading.value = false
   }
@@ -314,17 +314,17 @@ const saveUsername = async () => {
   const username = newUsername.value.trim()
   
   if (!username) {
-    ElMessage.error('用户名不能为空')
+    message.error('用户名不能为空')
     return
   }
   
   if (username.length < 3 || username.length > 20) {
-    ElMessage.error('用户名长度为3-20个字符')
+    message.error('用户名长度为3-20个字符')
     return
   }
   
   if (!/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(username)) {
-    ElMessage.error('用户名只能包含字母、数字、下划线和中文')
+    message.error('用户名只能包含字母、数字、下划线和中文')
     return
   }
   
@@ -342,9 +342,9 @@ const saveUsername = async () => {
     userInfo.value.username = username
     localStorage.setItem('username', username)
     editingUsername.value = false
-    ElMessage.success('用户名修改成功')
+    message.success('用户名修改成功')
   } catch (e) {
-    ElMessage.error(e.message || '用户名修改失败')
+    message.error(e.message || '用户名修改失败')
   } finally {
     usernameLoading.value = false
   }
@@ -364,12 +364,12 @@ const saveNickname = async () => {
   const nickname = newNickname.value.trim()
   
   if (nickname.length < 2 || nickname.length > 12) {
-    ElMessage.error('昵称长度为2-12个字符')
+    message.error('昵称长度为2-12个字符')
     return
   }
   
   if (/[<>\"\'\\\/]/.test(nickname)) {
-    ElMessage.error('昵称不能包含特殊字符')
+    message.error('昵称不能包含特殊字符')
     return
   }
   
@@ -382,9 +382,9 @@ const saveNickname = async () => {
     userInfo.value.nickname = nickname
     localStorage.setItem('nickname', nickname)
     editingNickname.value = false
-    ElMessage.success('昵称修改成功')
+    message.success('昵称修改成功')
   } catch (e) {
-    ElMessage.error(e.message || '昵称修改失败')
+    message.error(e.message || '昵称修改失败')
   } finally {
     nicknameLoading.value = false
   }
@@ -401,7 +401,7 @@ const changePassword = async () => {
       oldPassword: passwordForm.oldPassword,
       newPassword: passwordForm.newPassword
     })
-    ElMessage.success('密码修改成功，请重新登录')
+    message.success('密码修改成功，请重新登录')
     resetPasswordForm()
     
     setTimeout(() => {
@@ -409,7 +409,7 @@ const changePassword = async () => {
       window.location.href = '/login'
     }, 1500)
   } catch (e) {
-    ElMessage.error(e.message || '密码修改失败')
+    message.error(e.message || '密码修改失败')
   } finally {
     passwordLoading.value = false
   }

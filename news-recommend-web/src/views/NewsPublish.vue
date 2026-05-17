@@ -100,7 +100,7 @@
 <script setup>
 import { ref, reactive, shallowRef, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { message } from '../utils/message'
 import { Upload, Picture } from '@element-plus/icons-vue'
 import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 import '@wangeditor/editor/dist/css/style.css'
@@ -156,7 +156,7 @@ const editorConfig = {
           })
           insertFn(res.data.url, res.data.name, res.data.url)
         } catch (e) {
-          ElMessage.error('图片上传失败')
+          message.error('图片上传失败')
         }
       }
     },
@@ -170,7 +170,7 @@ const editorConfig = {
           })
           insertFn(res.data.url, res.data.name)
         } catch (e) {
-          ElMessage.error('视频上传失败')
+          message.error('视频上传失败')
         }
       }
     }
@@ -198,7 +198,7 @@ const handleSubmit = async () => {
       coverImage: form.coverImage || null,
       content: form.content
     })
-    ElMessage.success('新闻发布成功')
+    message.success('新闻发布成功')
     router.push('/home')
   } catch (e) {
     console.error(e)
