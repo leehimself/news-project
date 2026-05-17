@@ -3,26 +3,57 @@
     <!-- 1. Daily Briefing -->
     <DailyBriefing :items="hotNews.map(n => n.title)" />
 
-    <!-- 2. Hero Section — Asymmetric Magazine Cover -->
+    <!-- 2. Hero Section — Magazine Cover Story -->
     <div class="hero-section" ref="heroRef" v-if="hotNews.length > 0">
-      <div class="hero-grid">
-        <div class="hero-image-wrapper" @click="goToDetail(hotNews[0].id)">
-          <img :src="hotNews[0].coverImage || getDefaultCover(hotNews[0].id)" class="hero-image" />
+      <div class="hero-magazine">
+        <!-- 顶部标签栏 -->
+        <div class="hero-magazine-header">
+          <span class="hero-cover-label">封面故事</span>
+          <span class="hero-category-tag">{{ hotNews[0].categoryName }}</span>
         </div>
-        <div class="hero-content">
-          <div class="hero-tags">
-            <span class="hero-category">{{ hotNews[0].categoryName }}</span>
-          </div>
-          <h1 class="hero-title">{{ hotNews[0].title }}</h1>
-          <p class="hero-summary">{{ stripHtml(hotNews[0].summary) }}</p>
-          <div class="hero-meta">
-            <PostStamp :date="hotNews[0].publishTime || new Date()" />
+
+        <!-- 标题全宽 -->
+        <h1 class="hero-magazine-title">{{ hotNews[0].title }}</h1>
+
+        <!-- 内容区：左文右图 -->
+        <div class="hero-magazine-body">
+          <div class="hero-magazine-text">
+            <p class="hero-magazine-summary">{{ stripHtml(hotNews[0].summary) }}</p>
+
+            <div class="hero-magazine-meta">
+              <span class="meta-item author">
+                <el-icon><User /></el-icon>
+                {{ hotNews[0].authorName || '匿名' }}
+              </span>
+              <span class="meta-item">
+                <el-icon><Calendar /></el-icon>
+                {{ formatDate(hotNews[0].publishTime) }}
+              </span>
+              <span class="meta-item">
+                <el-icon><View /></el-icon>
+                {{ formatCount(hotNews[0].viewCount) }}
+              </span>
+              <span class="meta-item">
+                <el-icon><ChatDotRound /></el-icon>
+                {{ formatCount(hotNews[0].commentCount) }}
+              </span>
+            </div>
+
             <button class="hero-read-btn" @click="goToDetail(hotNews[0].id)">
               阅读全文
               <el-icon><ArrowRight /></el-icon>
             </button>
           </div>
+
+          <div class="hero-magazine-image" @click="goToDetail(hotNews[0].id)">
+            <div class="image-frame grain-filter">
+              <img :src="hotNews[0].coverImage || getDefaultCover(hotNews[0].id)" />
+            </div>
+            <div class="image-caption">{{ hotNews[0].categoryName }}</div>
+          </div>
         </div>
+
+        <WavyDivider class="hero-wave" />
       </div>
     </div>
 
@@ -150,8 +181,10 @@ import EditorPick from '../components/EditorPick.vue'
 import EditorNote from '../components/EditorNote.vue'
 import TagCloud from '../components/TagCloud.vue'
 import PostStamp from '../components/PostStamp.vue'
+import WavyDivider from '../components/WavyDivider.vue'
 import {
-  ArrowRight, Star, Document, Folder, PriceTag, Compass
+  ArrowRight, Star, Document, Folder, PriceTag, Compass,
+  User, Calendar, View, ChatDotRound
 } from '@element-plus/icons-vue'
 import { getDefaultCover } from '../constants/categories'
 import { stripHtml } from '../utils/formatters'
@@ -234,6 +267,16 @@ const goToDetail = (id) => { router.push(`/news/${id}`) }
 const goToCategory = (id) => { router.push(`/category/${id}`) }
 const onTagClick = (tag) => { router.push({ path: '/search', query: { q: tag } }) }
 
+const formatDate = (date) => {
+  if (!date) return ''
+  const d = new Date(date)
+  const now = new Date()
+  const diff = now - d
+  if (diff < 86400000) return '今天'
+  if (diff < 172800000) return '昨天'
+  return d.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })
+}
+
 onMounted(() => {
   fetchHotNews()
   fetchNewsList()
@@ -315,96 +358,156 @@ onMounted(() => {
   margin-top: 2px;
 }
 
-/* ===== Hero Section ===== */
+/* ===== Hero Section — Magazine Cover Story ===== */
 .hero-section {
   margin-bottom: var(--space-3xl);
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 60% 40%;
-  gap: 0;
+.hero-magazine {
   background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
   box-shadow: var(--shadow-md);
-  min-height: 480px;
 }
-.hero-image-wrapper {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
+
+/* Header */
+.hero-magazine-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
 }
-.hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s ease;
+.hero-cover-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  padding: 4px 10px;
+  border: 1px solid var(--accent-terracotta);
+  border-radius: var(--radius-sm);
 }
-.hero-image-wrapper:hover .hero-image {
-  transform: scale(1.03);
+.hero-category-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
 }
-.hero-content {
+
+/* Title */
+.hero-magazine-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 var(--space-xl);
+  color: var(--text-primary);
+  max-width: 720px;
+}
+
+/* Body: left text + right image */
+.hero-magazine-body {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* Text side */
+.hero-magazine-text {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--space-3xl);
-  border-left: 1px solid var(--border-light);
+  gap: var(--space-lg);
+  padding-top: var(--space-sm);
 }
-.hero-tags {
-  margin-bottom: var(--space-md);
-}
-.hero-category {
-  display: inline-block;
-  padding: 4px 12px;
-  background: transparent;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
+.hero-magazine-summary {
   color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.hero-title {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: var(--space-md);
-  color: var(--text-primary);
-}
-.hero-summary {
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.75;
-  margin-bottom: var(--space-xl);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.hero-meta {
+.hero-magazine-meta {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+.hero-magazine-meta .meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-magazine-meta .meta-item.author {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 .hero-read-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 12px 28px;
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: var(--radius-md);
-  font-family: var(--font-display);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+  letter-spacing: 0.05em;
 }
 .hero-read-btn:hover {
   background: var(--accent-terracotta);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Image side */
+.hero-magazine-image {
+  cursor: pointer;
+  position: relative;
+}
+.image-frame {
+  border-radius: var(--radius-editorial);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.hero-magazine-image:hover .image-frame {
+  transform: translateY(-4px) rotate(0.3deg);
+  box-shadow: var(--shadow-lg);
+}
+.hero-magazine-image:hover .image-frame img {
+  transform: scale(1.05);
+}
+.image-caption {
+  margin-top: var(--space-sm);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* Wave divider */
+.hero-wave {
+  margin-top: var(--space-xl);
+  opacity: 0.35;
 }
 
 /* ===== Category Section ===== */
@@ -471,18 +574,16 @@ onMounted(() => {
   .home {
     padding: var(--space-lg) var(--space-md);
   }
-  .hero-grid {
+  .hero-magazine { padding: var(--space-xl) var(--space-lg); }
+  .hero-magazine-title { font-size: 24px; }
+  .hero-magazine-body {
     grid-template-columns: 1fr;
-    min-height: auto;
+    gap: var(--space-lg);
   }
-  .hero-content {
-    padding: var(--space-xl) var(--space-lg);
-    border-left: none;
-    border-top: 1px solid var(--border-light);
-  }
-  .hero-title { font-size: 22px; }
-  .hero-summary { -webkit-line-clamp: 3; font-size: 14px; }
-  .hero-meta { flex-wrap: wrap; }
+  .hero-magazine-image { order: -1; }
+  .image-frame { aspect-ratio: 16 / 9; }
+  .hero-magazine-summary { font-size: 14px; -webkit-line-clamp: 3; }
+  .hero-magazine-meta { gap: var(--space-md); }
 
   .editor-pick-grid {
     grid-template-columns: 1fr;
