@@ -3,17 +3,11 @@
     <!-- Hero Section -->
     <div class="hot-section">
       <el-row :gutter="24">
-        <el-col :span="16" :xs="24">
+        <el-col :span="24" :xs="24">
           <div class="featured-news" v-if="hotNews.length > 0">
             <div class="featured-main" @click="goToDetail(hotNews[0].id)">
               <div class="featured-image-wrapper">
                 <img :src="hotNews[0].coverImage || getDefaultCover(hotNews[0].id)" class="featured-image" />
-                <div class="featured-overlay">
-                  <span class="featured-badge">
-                    <el-icon><TrendCharts /></el-icon>
-                    热度第一
-                  </span>
-                </div>
               </div>
               <div class="featured-content">
                 <div class="featured-tags">
@@ -39,32 +33,19 @@
             </div>
           </div>
         </el-col>
-        <el-col :span="8" :xs="24">
-          <HotRanking 
-            :news-list="hotNews" 
-            @click="goToDetail"
-            @refresh="fetchHotNews"
-          />
-        </el-col>
       </el-row>
     </div>
 
-    <!-- Recommend Section -->
-    <div class="recommend-section" v-if="itemRecommendList.length > 0">
-      <div class="section-header">
-        <div class="header-left">
-          <div class="header-icon">
-            <el-icon :size="22"><Star /></el-icon>
+    <!-- Two-Column Asymmetric Section -->
+    <div class="asymmetric-section" v-if="itemRecommendList.length >= 2">
+      <el-row :gutter="32">
+        <el-col :span="18" :xs="24">
+          <div class="featured-grid">
+            <NewsCard v-for="n in itemRecommendList.slice(0, 2)" :key="n.id" :news="n" @click="goToDetail(n.id)" />
           </div>
-          <div>
-            <h2 class="section-title">相关推荐</h2>
-            <p class="section-subtitle">基于您的阅读兴趣智能推荐</p>
-          </div>
-        </div>
-      </div>
-      <el-row :gutter="20">
-        <el-col :span="8" :xs="24" :sm="12" :md="8" v-for="news in itemRecommendList" :key="news.id">
-          <NewsCard :news="news" @click="goToDetail(news.id)" />
+        </el-col>
+        <el-col :span="6" :xs="24">
+          <HotRanking :news-list="hotNews" @click="goToDetail" @refresh="fetchHotNews" />
         </el-col>
       </el-row>
     </div>
@@ -83,7 +64,7 @@
         </div>
       </div>
       <el-row :gutter="20">
-        <el-col :span="8" :xs="24" :sm="12" :md="8" v-for="news in newsList" :key="news.id">
+        <el-col :span="6" :xs="24" :sm="12" :md="6" v-for="news in newsList" :key="news.id">
           <NewsCard :news="news" @click="goToDetail(news.id)" />
         </el-col>
       </el-row>
@@ -188,10 +169,6 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   margin-top: 2px;
 }
 
-.recommend-section {
-  margin-bottom: var(--space-3xl);
-}
-
 .hot-section {
   margin-bottom: var(--space-3xl);
 }
@@ -208,17 +185,14 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 
 .featured-main {
   cursor: pointer;
-  border-radius: var(--radius-xl);
   overflow: hidden;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: none;
 }
-
 .featured-main:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
+  transform: none;
 }
 
 .featured-image-wrapper {
@@ -231,35 +205,18 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-slow);
+  filter: grayscale(1);
+  will-change: filter;
+  transition: filter var(--transition-image), transform var(--transition-image);
 }
-
 .featured-main:hover .featured-image {
-  transform: scale(1.03);
-}
-
-.featured-overlay {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-}
-
-.featured-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
-  color: white;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.35);
-  backdrop-filter: blur(8px);
+  filter: grayscale(0);
+  transform: scale(1.02);
 }
 
 .featured-content {
-  padding: var(--space-xl);
+  padding: var(--space-xl) 0;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .featured-tags {
@@ -268,32 +225,31 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 
 .tag-category {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  background: var(--accent-bg);
-  color: var(--accent-primary);
-  font-size: 12px;
-  font-weight: 600;
+  padding: 2px 10px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .featured-title {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.4;
+  line-height: 1.3;
   margin-bottom: var(--space-md);
-  transition: color var(--transition-fast);
-}
-
-.featured-main:hover .featured-title {
-  color: var(--accent-primary);
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--accent-primary);
 }
 
 .featured-summary {
   color: var(--text-secondary);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
   margin-bottom: var(--space-lg);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -305,10 +261,9 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   display: flex;
   align-items: center;
   gap: var(--space-xl);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
 }
-
 .featured-meta .meta-item {
   display: flex;
   align-items: center;
@@ -320,15 +275,30 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   font-weight: 600;
 }
 
+/* Asymmetric section */
+.asymmetric-section {
+  margin-bottom: var(--space-3xl);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
 @media (max-width: 768px) {
   .home {
     padding: var(--space-lg) var(--space-md);
   }
-  .featured-title {
-    font-size: 20px;
-  }
+  .featured-title { font-size: 22px; }
+  .featured-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .asymmetric-section .el-col { margin-bottom: var(--space-lg); }
   .section-title {
     font-size: 20px;
   }
+}
+
+@media (prefers-reduced-motion) {
+  .featured-image { filter: none !important; }
 }
 </style>

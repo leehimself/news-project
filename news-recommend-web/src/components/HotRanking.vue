@@ -2,9 +2,7 @@
   <div class="hot-ranking">
     <div class="ranking-header">
       <div class="header-left">
-        <div class="fire-icon-wrapper">
-          <el-icon class="fire-icon"><TrendCharts /></el-icon>
-        </div>
+        <span class="gold-line"></span>
         <span class="title">热门榜单</span>
         <span class="live-badge">实时</span>
       </div>
@@ -90,20 +88,22 @@ const handleClick = (news) => { emit('click', news.id) }
 
 <style scoped>
 .hot-ranking {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border-light);
+  box-shadow: none;
+  overflow: visible;
+  padding-left: var(--space-lg);
 }
 
 .ranking-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-lg) var(--space-xl);
-  background: var(--bg-secondary);
+  padding: 0 0 var(--space-md) 0;
+  background: transparent;
   border-bottom: 1px solid var(--border-light);
+  margin-bottom: var(--space-md);
 }
 
 .header-left {
@@ -112,124 +112,99 @@ const handleClick = (news) => { emit('click', news.id) }
   gap: var(--space-sm);
 }
 
-.fire-icon-wrapper {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.4);
-}
-
-.fire-icon {
-  font-size: 20px;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.15); }
+.gold-line {
+  width: 16px;
+  height: 1px;
+  background: var(--accent-primary);
+  display: block;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
+  color: var(--text-primary);
 }
 
 .live-badge {
   padding: 2px 8px;
-  border-radius: var(--radius-full);
-  background: var(--accent-primary);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  animation: pulse 2s ease-in-out infinite;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  background: transparent;
 }
 
 .refresh-btn {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
-  background: var(--bg-elevated);
+  padding: 6px 12px;
+  border: 1px solid var(--border-medium);
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 .refresh-btn:hover {
-  background: var(--accent-bg);
+  border-color: var(--accent-primary);
   color: var(--accent-primary);
-  border-color: var(--accent-soft);
 }
 
 .ranking-list {
-  padding: var(--space-sm);
+  padding: 0;
 }
 
 .ranking-item {
   display: flex;
   align-items: center;
-  padding: var(--space-md) var(--space-lg);
-  border-radius: var(--radius-md);
+  padding: var(--space-sm) 0;
   cursor: pointer;
   transition: all var(--transition-fast);
-  gap: var(--space-md);
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--border-light);
 }
+.ranking-item:last-child { border-bottom: none; }
 
-.ranking-item:hover {
-  background: var(--bg-secondary);
-}
+.ranking-item:hover { background: transparent; }
+.ranking-item:hover .news-title { color: var(--accent-primary); }
 
 .ranking-item.top-three {
-  background: linear-gradient(90deg, var(--accent-bg), transparent);
+  background: transparent;
 }
 
 .rank-badge {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
-  background: var(--bg-secondary);
+  background: transparent;
   color: var(--text-muted);
   font-weight: 700;
   flex-shrink: 0;
-  position: relative;
-  font-size: 16px;
+  font-size: 13px;
+  border: 1px solid var(--border-medium);
 }
 
 .rank-badge.rank-first {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  color: white;
-  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
-  transform: scale(1.05);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
 }
 
-.rank-badge.rank-second {
-  background: linear-gradient(135deg, #e5e7eb, #9ca3af);
-  color: white;
-  box-shadow: 0 4px 12px rgba(156, 163, 175, 0.3);
-}
-
+.rank-badge.rank-second,
 .rank-badge.rank-third {
-  background: linear-gradient(135deg, #fdba74, #ea580c);
-  color: white;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+  border-color: var(--border-medium);
 }
 
 .crown-icon {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  font-size: 18px;
-  color: #fbbf24;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  display: none;
 }
 
 .news-info {
@@ -238,32 +213,28 @@ const handleClick = (news) => { emit('click', news.id) }
 }
 
 .news-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   line-height: 1.4;
-}
-
-.ranking-item:hover .news-title {
-  color: var(--accent-primary);
 }
 
 .news-meta {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
 .meta-item {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .meta-item.hot-score {
@@ -271,24 +242,18 @@ const handleClick = (news) => { emit('click', news.id) }
   font-weight: 600;
 }
 
-.trend-up {
-  color: #10b981;
-  font-size: 18px;
-  animation: bounce 1.2s ease infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
+.trend-indicator { display: none; }
 
 .empty-state {
-  padding: var(--space-3xl) 0;
+  padding: var(--space-2xl) 0;
 }
 
 @media (max-width: 768px) {
-  .ranking-header { padding: var(--space-md) var(--space-lg); }
-  .title { font-size: 16px; }
-  .ranking-item { padding: var(--space-sm) var(--space-md); }
+  .hot-ranking { border-left: none; padding-left: 0; }
+  .ranking-header { padding: var(--space-md) 0; }
+  .title { font-size: 14px; }
+  .ranking-item { padding: var(--space-xs) 0; }
 }
+
+/* Remove old animation keyframes if present */
 </style>

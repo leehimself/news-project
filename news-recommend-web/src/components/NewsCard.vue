@@ -51,20 +51,19 @@ const getCategoryClass = (name) => {
 <style scoped>
 .news-card {
   cursor: pointer;
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
+  background: transparent;
   overflow: hidden;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  border: none;
+  border-top: 1px solid var(--border-light);
+  box-shadow: none;
+  transition: background var(--transition-base);
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 
 .news-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
+  background: var(--bg-secondary);
 }
 
 .card-image-wrapper {
@@ -77,24 +76,17 @@ const getCategoryClass = (name) => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-slow);
+  filter: grayscale(1);
+  will-change: filter;
+  transition: filter var(--transition-image), transform var(--transition-image);
 }
 
 .news-card:hover .cover {
-  transform: scale(1.05);
+  filter: grayscale(0);
+  transform: scale(1.02);
 }
 
-.image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(28, 25, 23, 0.4) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity var(--transition-base);
-}
-
-.news-card:hover .image-overlay {
-  opacity: 1;
-}
+.image-overlay { display: none; }
 
 .card-badges {
   position: absolute;
@@ -106,42 +98,47 @@ const getCategoryClass = (name) => {
 }
 
 .badge-category {
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
 }
 
-.badge-category.cat-tech { background: rgba(14, 165, 233, 0.9); color: white; }
-.badge-category.cat-finance { background: rgba(245, 158, 11, 0.9); color: white; }
-.badge-category.cat-sports { background: rgba(16, 185, 129, 0.9); color: white; }
-.badge-category.cat-entertainment { background: rgba(236, 72, 153, 0.9); color: white; }
-.badge-category.cat-world { background: rgba(99, 102, 241, 0.9); color: white; }
-.badge-category.cat-default { background: rgba(120, 113, 108, 0.9); color: white; }
+.badge-category.cat-tech { border-color: var(--cat-tech); color: var(--cat-tech); }
+.badge-category.cat-finance { border-color: var(--cat-finance); color: var(--cat-finance); }
+.badge-category.cat-sports { border-color: var(--cat-sports); color: var(--cat-sports); }
+.badge-category.cat-entertainment { border-color: var(--cat-entertainment); color: var(--cat-entertainment); }
+.badge-category.cat-world { border-color: var(--cat-world); color: var(--cat-world); }
+.badge-category.cat-default { border-color: var(--text-muted); color: var(--text-muted); }
 
 .badge-rss {
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
+  padding: 2px 10px;
   font-size: 11px;
-  font-weight: 600;
-  background: rgba(194, 65, 12, 0.9);
-  color: white;
-  backdrop-filter: blur(8px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .content {
-  padding: var(--space-md);
+  padding: var(--space-md) 0;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .title {
+  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.4;
   margin-bottom: var(--space-sm);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -156,7 +153,7 @@ const getCategoryClass = (name) => {
 
 .summary {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -173,7 +170,6 @@ const getCategoryClass = (name) => {
   font-size: 12px;
   color: var(--text-muted);
   padding-top: var(--space-sm);
-  border-top: 1px solid var(--border-light);
 }
 
 .meta-item {
@@ -185,5 +181,9 @@ const getCategoryClass = (name) => {
 .meta-item.hot {
   color: var(--accent-primary);
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion) {
+  .cover { filter: none !important; }
 }
 </style>
