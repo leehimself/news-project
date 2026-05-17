@@ -5,6 +5,13 @@ import 'element-plus/dist/index.css'
 import App from './App.vue'
 import router from './router'
 
+// Initialize theme before app mount to prevent flash
+const savedTheme = localStorage.getItem('theme')
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+  document.documentElement.setAttribute('data-theme', 'dark')
+}
+
 const app = createApp(App)
 app.use(createPinia())
 app.use(ElementPlus)
