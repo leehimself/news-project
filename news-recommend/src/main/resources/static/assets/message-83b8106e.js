@@ -1,0 +1,1 @@
+import{E as r}from"./vendor-element-e0edb6eb.js";const n={duration:2e3,showClose:!1,grouping:!0},a={success(e,s={}){return r.success({message:e,...n,...s})},error(e,s={}){return r.error({message:e,...n,...s})},warning(e,s={}){return r.warning({message:e,...n,...s})},info(e,s={}){return r.info({message:e,...n,...s})}};export{a as m};
