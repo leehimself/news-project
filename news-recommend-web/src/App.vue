@@ -1,5 +1,6 @@
 <template>
   <div id="app">
+    <ReadingProgress v-if="isNewsDetail" />
     <NavBar v-if="showNavBar" />
     <div class="main-content" :class="{ 'with-nav': showNavBar }">
       <TransitionWrapper>
@@ -15,11 +16,16 @@ import { useRoute } from 'vue-router'
 import { onErrorCaptured } from 'vue'
 import NavBar from './components/NavBar.vue'
 import TransitionWrapper from './components/TransitionWrapper.vue'
+import ReadingProgress from './components/ReadingProgress.vue'
 
 const route = useRoute()
 
 const showNavBar = computed(() => {
   return route.path !== '/login' && route.path !== '/register'
+})
+
+const isNewsDetail = computed(() => {
+  return route.path.startsWith('/news/')
 })
 
 onErrorCaptured((err) => {

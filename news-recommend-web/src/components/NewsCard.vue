@@ -1,6 +1,6 @@
 <template>
   <div class="news-card" @click="$emit('click')">
-    <div class="card-image-wrapper">
+    <div class="card-image-wrapper grain-filter">
       <img :src="news.coverImage || getDefaultCover(news.id)" class="cover" loading="lazy" />
       <div class="image-overlay"></div>
       <div class="card-badges">
@@ -54,7 +54,7 @@ const getCategoryClass = (name) => {
   background: var(--bg-elevated);
   overflow: hidden;
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-editorial);
   box-shadow: var(--shadow-sm);
   transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease, background var(--transition-base);
   height: 100%;

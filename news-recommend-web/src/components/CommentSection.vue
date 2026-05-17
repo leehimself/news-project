@@ -388,6 +388,15 @@ onMounted(() => {
 .comment-main {
   display: flex;
   gap: 16px;
+  align-items: flex-start;
+}
+
+.comment-main .comment-content {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 16px 16px 16px 4px;
+  padding: 14px 18px;
+  position: relative;
 }
 
 .comment-content {
@@ -459,6 +468,14 @@ onMounted(() => {
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-light);
+  align-items: flex-start;
+}
+
+.reply-item .reply-content {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 12px 12px 12px 4px;
+  padding: 10px 14px;
 }
 
 .reply-item:last-child {
