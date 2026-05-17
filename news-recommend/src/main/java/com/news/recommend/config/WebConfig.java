@@ -53,7 +53,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String projectDir = System.getProperty("user.dir");
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:" + uploadPath + "/");
+                .addResourceLocations("file:" + projectDir + "/uploads/");
         registry.addResourceHandler("/upload/**")
                 .addResourceLocations("file:" + projectDir + "/upload/");
     }
