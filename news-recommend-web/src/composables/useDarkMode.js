@@ -7,12 +7,7 @@ export function useDarkMode() {
 
   const apply = (dark) => {
     isDark.value = dark
-    const html = document.documentElement
-    if (dark) {
-      html.classList.add('dark')
-    } else {
-      html.classList.remove('dark')
-    }
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
     localStorage.setItem(STORAGE_KEY, dark ? '1' : '0')
   }
 
