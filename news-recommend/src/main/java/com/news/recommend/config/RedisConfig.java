@@ -26,6 +26,8 @@ public class RedisConfig {
         PolymorphicTypeValidator ptv = BasicPolymorphicTypeValidator.builder()
                 .allowIfBaseType("com.news.recommend.pojo.")
                 .allowIfBaseType("java.util.")
+                .allowIfBaseType("java.lang.")
+                .allowIfBaseType(Object.class)
                 .build();
 
         ObjectMapper objectMapper = new ObjectMapper();

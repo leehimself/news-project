@@ -10,6 +10,7 @@ public class News {
     private String content;
     private String summary;
     private String coverImage;
+    private String sourceUrl;
     private Long categoryId;
     private String categoryName;
     private Long authorId;

@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import jakarta.annotation.PostConstruct;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -36,6 +37,11 @@ public class RecommendServiceImpl implements RecommendService {
 
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
+
+    @PostConstruct
+    public void init() {
+        refreshHotNewsCache();
+    }
 
     @Override
     public List<News> getHotRecommend(Integer limit) {
@@ -163,6 +169,7 @@ public class RecommendServiceImpl implements RecommendService {
         redisTemplate.delete(HOT_NEWS_KEY);
         for (News news : hotNews) {
             double hotScore = calculateHotScore(news);
+            newsMapper.updateHotScore(news.getId(), hotScore);
             redisTemplate.opsForZSet().add(HOT_NEWS_KEY, news.getId().toString(), hotScore);
 
             if (news.getCategoryId() != null) {
@@ -209,5 +216,103 @@ public class RecommendServiceImpl implements RecommendService {
             case 5 -> 2;
             default -> 0;
         };
+    }
+
+    @Override
+    public List<News> getItemBasedRecommend(Long userId, Integer limit) {
+        List<Long> userNewsIds = userBehaviorMapper.findDistinctNewsIdsByUserId(userId);
+        if (userNewsIds.isEmpty()) {
+            List<News> hotNews = getHotRecommend(limit);
+            for (News n : hotNews) {
+                if (n.getCategoryId() != null && n.getCategoryId() <= 5) {
+                    List<News> categoryNews = newsMapper.findByCategoryId(n.getCategoryId());
+                    Set<Long> seen = new HashSet<>();
+                    List<News> result = new ArrayList<>();
+                    for (News cn : categoryNews) {
+                        if (!seen.add(cn.getId())) continue;
+                        result.add(cn);
+                        if (result.size() >= limit) break;
+                    }
+                    return result;
+                }
+            }
+            return hotNews;
+        }
+
+        Map<Long, Double> itemScores = new HashMap<>();
+        Map<Long, Set<Long>> itemUsersCache = new HashMap<>();
+        int processedCount = 0;
+        int maxProcess = Math.min(userNewsIds.size(), 20);
+
+        for (Long interactedNewsId : userNewsIds) {
+            if (processedCount >= maxProcess) break;
+            processedCount++;
+
+            Set<Long> usersOfItem = itemUsersCache.computeIfAbsent(interactedNewsId, id -> {
+                List<Long> userIds = userBehaviorMapper.findDistinctUserIdsByNewsId(id);
+                return new HashSet<>(userIds);
+            });
+
+            if (usersOfItem.isEmpty()) continue;
+
+            for (Long similarUser : usersOfItem) {
+                if (similarUser.equals(userId)) continue;
+
+                List<Long> similarUserNewsIds = userBehaviorMapper.findDistinctNewsIdsByUserId(similarUser);
+                for (Long candidateNewsId : similarUserNewsIds) {
+                    if (userNewsIds.contains(candidateNewsId)) continue;
+
+                    double similarity = computeJaccardSimilarity(candidateNewsId, interactedNewsId, itemUsersCache, usersOfItem);
+                    double score = similarity * getBehaviorWeightForNews(interactedNewsId, userId);
+                    itemScores.merge(candidateNewsId, score, Double::sum);
+                }
+            }
+        }
+
+        List<Map.Entry<Long, Double>> sorted = itemScores.entrySet().stream()
+                .sorted(Map.Entry.<Long, Double>comparingByValue().reversed())
+                .limit(limit)
+                .collect(Collectors.toList());
+
+        if (sorted.isEmpty()) {
+            return getHotRecommend(limit);
+        }
+
+        List<Long> ids = sorted.stream().map(Map.Entry::getKey).collect(Collectors.toList());
+        List<News> newsList = newsMapper.findByIds(ids);
+        Map<Long, News> newsMap = newsList.stream().collect(Collectors.toMap(News::getId, n -> n));
+
+        return ids.stream()
+                .map(newsMap::get)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+    }
+
+    private double computeJaccardSimilarity(Long newsA, Long newsB, Map<Long, Set<Long>> cache, Set<Long> usersOfA) {
+        Set<Long> usersOfB = cache.computeIfAbsent(newsB, id -> {
+            List<Long> userIds = userBehaviorMapper.findDistinctUserIdsByNewsId(id);
+            return new HashSet<>(userIds);
+        });
+
+        if (usersOfA.isEmpty() || usersOfB.isEmpty()) return 0.0;
+
+        Set<Long> intersection = new HashSet<>(usersOfA);
+        intersection.retainAll(usersOfB);
+
+        Set<Long> union = new HashSet<>(usersOfA);
+        union.addAll(usersOfB);
+
+        return (double) intersection.size() / union.size();
+    }
+
+    private double getBehaviorWeightForNews(Long newsId, Long userId) {
+        List<UserBehavior> behaviors = userBehaviorMapper.findByUserId(userId);
+        double totalWeight = 0;
+        for (UserBehavior b : behaviors) {
+            if (b.getNewsId().equals(newsId)) {
+                totalWeight += getBehaviorWeight(b.getBehaviorType());
+            }
+        }
+        return totalWeight > 0 ? totalWeight : 1.0;
     }
 }

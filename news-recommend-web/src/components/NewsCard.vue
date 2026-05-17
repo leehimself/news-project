@@ -1,8 +1,9 @@
 <template>
   <el-card class="news-card" shadow="hover" @click="$emit('click')">
-    <img :src="news.coverImage || DEFAULT_COVER" class="cover" />
+    <img :src="news.coverImage || getDefaultCover(news.id)" class="cover" />
     <div class="content">
       <el-tag size="small" :type="getCategoryTagType(news.categoryName)">{{ news.categoryName }}</el-tag>
+      <el-tag v-if="news.sourceUrl" size="small" type="info" effect="plain" class="source-tag">RSS</el-tag>
       <h3 class="title">{{ news.title }}</h3>
       <p class="summary">{{ news.summary }}</p>
       <div class="meta">
@@ -22,7 +23,7 @@
 import { User, View, ChatDotRound, TrendCharts } from '@element-plus/icons-vue'
 
 import { getCategoryTagType, formatCount, formatScore } from '../utils/formatters'
-import { DEFAULT_COVER } from '../constants/categories'
+import { getDefaultCover } from '../constants/categories'
 
 defineProps({
   news: {
@@ -63,6 +64,10 @@ defineEmits(['click'])
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.source-tag {
+  margin-left: 6px;
 }
 
 .summary {

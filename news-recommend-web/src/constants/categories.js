@@ -6,4 +6,4 @@ export const CATEGORIES = {
   '国际': { tag: 'info', icon: 'Promotion' }
 }
 
-export const DEFAULT_COVER = 'https://picsum.photos/800/400?random=1'
+export const getDefaultCover = (id) => `https://picsum.photos/800/400?random=${id || 1}`

@@ -1,4 +1,4 @@
--- 创建数据库
+﻿-- 创建数据库
 CREATE DATABASE IF NOT EXISTS news_recommend DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE news_recommend;
@@ -145,17 +145,17 @@ INSERT IGNORE INTO `user` (`username`, `password`, `nickname`, `email`, `phone`)
 ('user2', 'IGNORE_LEGACY_MD5_MIGRATION', '用户2', 'user2@example.com', '13800138002');
 
 -- 插入测试数据 - 新闻
-INSERT IGNORE INTO `news` (`title`, `content`, `summary`, `category_id`, `author_id`, `view_count`, `like_count`, `comment_count`, `collect_count`, `share_count`, `hot_score`, `status`, `publish_time`) VALUES
-('人工智能技术突破：GPT-5即将发布', '人工智能领域迎来重大突破，OpenAI宣布GPT-5即将发布，这将彻底改变人机交互方式...', 'AI技术重大突破，GPT-5即将震撼发布', 1, 1, 15000, 800, 200, 500, 300, 100.0, 1, NOW()),
-('2024年全球经济增长预期上调', '国际货币基金组织发布最新报告，上调2024年全球经济增长预期至3.2%...', 'IMF上调全球经济增长预期', 2, 1, 12000, 600, 150, 400, 250, 85.0, 1, NOW()),
-('世界杯预选赛：中国队3-0大胜', '在昨晚进行的世界杯预选赛中，中国队以3-0大胜对手，晋级形势大好...', '国足世预赛大胜，晋级在望', 3, 2, 20000, 1200, 400, 600, 500, 150.0, 1, NOW()),
-('年度最佳电影榜单揭晓', '2024年度最佳电影榜单正式揭晓，多部国产电影入选...', '2024年度最佳电影榜单出炉', 4, 2, 18000, 900, 300, 550, 400, 120.0, 1, NOW()),
-('国际局势新变化：多国领导人会晤', '多国领导人在联合国总部举行会晤，就全球性问题进行深入讨论...', '多国领导人举行重要会晤', 5, 1, 10000, 500, 100, 300, 200, 70.0, 1, NOW()),
-('量子计算取得重大进展', '科学家在量子计算领域取得重大突破，实现了更稳定的量子比特...', '量子计算研究取得突破性进展', 1, 1, 8000, 400, 80, 250, 150, 55.0, 1, NOW()),
-('新能源汽车销量创新高', '2024年新能源汽车销量突破千万辆，市场渗透率超过40%...', '新能源汽车市场持续火热', 2, 2, 14000, 700, 180, 450, 350, 95.0, 1, NOW()),
-('NBA季后赛：湖人队晋级决赛', 'NBA季后赛激战正酣，湖人队成功晋级总决赛...', '湖人队晋级NBA总决赛', 3, 2, 25000, 1500, 500, 700, 600, 180.0, 1, NOW()),
-('热门综艺节目收视率破纪录', '最新一期热门综艺节目收视率突破历史记录，引发全民热议...', '热门综艺收视率创新高', 4, 2, 16000, 850, 280, 480, 380, 110.0, 1, NOW()),
-('气候变化大会达成新协议', '联合国气候变化大会达成重要协议，各国承诺加大减排力度...', '气候大会达成重要协议', 5, 1, 9000, 450, 120, 280, 180, 60.0, 1, NOW());
+INSERT IGNORE INTO `news` (`title`, `content`, `summary`, `cover_image`, `source_url`, `category_id`, `author_id`, `view_count`, `like_count`, `comment_count`, `collect_count`, `share_count`, `hot_score`, `status`, `publish_time`) VALUES
+('人工智能技术突破：GPT-5即将发布', '人工智能领域迎来重大突破，OpenAI宣布GPT-5即将发布，这将彻底改变人机交互方式...', 'AI技术重大突破，GPT-5即将震撼发布', NULL, NULL, 1, 1, 15000, 800, 200, 500, 300, 0.0, 1, NOW()),
+('2024年全球经济增长预期上调', '国际货币基金组织发布最新报告，上调2024年全球经济增长预期至3.2%...', 'IMF上调全球经济增长预期', NULL, NULL, 2, 1, 12000, 600, 150, 400, 250, 0.0, 1, NOW()),
+('世界杯预选赛：中国队3-0大胜', '在昨晚进行的世界杯预选赛中，中国队以3-0大胜对手，晋级形势大好...', '国足世预赛大胜，晋级在望', NULL, NULL, 3, 2, 20000, 1200, 400, 600, 500, 0.0, 1, NOW()),
+('年度最佳电影榜单揭晓', '2024年度最佳电影榜单正式揭晓，多部国产电影入选...', '2024年度最佳电影榜单出炉', NULL, NULL, 4, 2, 18000, 900, 300, 550, 400, 0.0, 1, NOW()),
+('国际局势新变化：多国领导人会晤', '多国领导人在联合国总部举行会晤，就全球性问题进行深入讨论...', '多国领导人举行重要会晤', NULL, NULL, 5, 1, 10000, 500, 100, 300, 200, 0.0, 1, NOW()),
+('量子计算取得重大进展', '科学家在量子计算领域取得重大突破，实现了更稳定的量子比特...', '量子计算研究取得突破性进展', NULL, NULL, 1, 1, 8000, 400, 80, 250, 150, 0.0, 1, NOW()),
+('新能源汽车销量创新高', '2024年新能源汽车销量突破千万辆，市场渗透率超过40%...', '新能源汽车市场持续火热', NULL, NULL, 2, 2, 14000, 700, 180, 450, 350, 0.0, 1, NOW()),
+('NBA季后赛：湖人队晋级决赛', 'NBA季后赛激战正酣，湖人队成功晋级总决赛...', '湖人队晋级NBA总决赛', NULL, NULL, 3, 2, 25000, 1500, 500, 700, 600, 0.0, 1, NOW()),
+('热门综艺节目收视率破纪录', '最新一期热门综艺节目收视率突破历史记录，引发全民热议...', '热门综艺收视率创新高', NULL, NULL, 4, 2, 16000, 850, 280, 480, 380, 0.0, 1, NOW()),
+('气候变化大会达成新协议', '联合国气候变化大会达成重要协议，各国承诺加大减排力度...', '气候大会达成重要协议', NULL, NULL, 5, 1, 9000, 450, 120, 280, 180, 0.0, 1, NOW());
 
 -- 插入测试数据 - 用户行为
 INSERT IGNORE INTO `user_behavior` (`user_id`, `news_id`, `behavior_type`, `duration`) VALUES
@@ -176,3 +176,20 @@ INSERT IGNORE INTO `user_behavior` (`user_id`, `news_id`, `behavior_type`, `dura
 (3, 7, 1, 100),
 (3, 9, 1, 250),
 (3, 9, 2, 0);
+
+-- RSS订阅源表
+CREATE TABLE IF NOT EXISTS `rss_feed` (
+    `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '订阅源ID',
+    `name` VARCHAR(100) NOT NULL COMMENT '订阅源名称',
+    `url` VARCHAR(500) NOT NULL COMMENT 'RSS源URL',
+    `category_id` BIGINT COMMENT '默认分类ID',
+    `status` TINYINT DEFAULT 1 COMMENT '1-启用 0-停用',
+    `fetch_interval` INT DEFAULT 30 COMMENT '抓取间隔(分钟)',
+    `last_fetch_time` DATETIME COMMENT '上次抓取时间',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='RSS订阅源表';
+
+-- 预置RSS源
+INSERT IGNORE INTO `rss_feed` (`name`, `url`, `category_id`, `status`, `fetch_interval`) VALUES
+('新闻联播', 'https://rss.injahow.cn/cctv/news', 5, 1, 30);

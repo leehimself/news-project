@@ -16,6 +16,10 @@ export function getRecommendNews(userId, limit = 10) {
   return request.get('/news/recommend', { params: { userId, limit } })
 }
 
+export function getItemBasedRecommend(userId, limit = 6) {
+  return request.get('/news/recommend/item-based', { params: { userId, limit } })
+}
+
 export function searchNews(keyword) {
   return request.get('/news/search', { params: { keyword } })
 }

@@ -9,46 +9,37 @@
         <el-icon :size="28"><TrendCharts /></el-icon>
         <span class="logo-text">热点推荐</span>
       </div>
-      <el-input
-        v-model="searchKeyword"
-        placeholder="搜索新闻..."
-        size="large"
-        class="search-input"
-        @keyup.enter="handleSearch"
-      >
-        <template #append>
-          <el-button @click="handleSearch">
-            <el-icon><Search /></el-icon>
-          </el-button>
-        </template>
-      </el-input>
     </div>
 
     <div class="navbar-right">
       <template v-if="authStore.isLoggedIn">
         <el-menu-item index="home" @click="$router.push('/home')">首页</el-menu-item>
+        <el-menu-item index="search" @click="$router.push('/search')">搜索</el-menu-item>
+        <el-menu-item index="categories" @click="$router.push('/categories')">分类</el-menu-item>
         <el-menu-item index="favorites" @click="$router.push('/favorites')">收藏</el-menu-item>
+        <el-menu-item index="news-upload" @click="$router.push('/admin/news/upload')">上传新闻</el-menu-item>
         <el-menu-item v-if="authStore.isAdmin" index="admin" @click="$router.push('/admin')">管理</el-menu-item>
 
-        <el-dropdown trigger="click">
-          <div class="user-area" role="button" tabindex="0">
-            <el-avatar :size="36" :src="avatarUrl">
-              <el-icon :size="20"><User /></el-icon>
-            </el-avatar>
-            <span class="username">{{ authStore.nickname || authStore.username }}</span>
-            <el-icon><ArrowDown /></el-icon>
-          </div>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item @click="$router.push('/profile')">
-                <el-icon><User /></el-icon> 个人中心
-              </el-dropdown-item>
-              <el-dropdown-item divided @click="handleLogout">
-                <el-icon><SwitchButton /></el-icon> 退出登录
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+        <el-menu-item index="user" class="user-menu-item">
+          <el-dropdown trigger="click" @command="handleCommand">
+            <div class="user-area">
+              <el-avatar v-if="avatarUrl" :size="32" :src="avatarUrl" />
+              <el-icon v-else :size="32" color="#c0c4cc"><User /></el-icon>
+              <span class="username">{{ authStore.nickname || authStore.username }}</span>
+              <el-icon class="arrow-icon"><ArrowDown /></el-icon>
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">
+                  <el-icon><User /></el-icon> 个人中心
+                </el-dropdown-item>
+                <el-dropdown-item command="logout" divided>
+                  <el-icon><SwitchButton /></el-icon> 退出登录
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </el-menu-item>
       </template>
 
       <template v-else>
@@ -60,26 +51,28 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { TrendCharts, User, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { useAuthStore } from '../stores/auth'
 import { getAvatarUrl } from '../utils/formatters'
 
 const router = useRouter()
 const authStore = useAuthStore()
-const searchKeyword = ref('')
 
 const avatarUrl = computed(() => getAvatarUrl(authStore.avatar))
-
-const handleSearch = () => {
-  if (searchKeyword.value.trim()) {
-    router.push('/search?keyword=' + encodeURIComponent(searchKeyword.value.trim()))
-  }
-}
 
 const handleLogout = () => {
   authStore.clearAuth()
   router.push('/login')
+}
+
+const handleCommand = (command) => {
+  if (command === 'profile') {
+    router.push('/profile')
+  } else if (command === 'logout') {
+    handleLogout()
+  }
 }
 </script>
 
@@ -118,10 +111,6 @@ const handleLogout = () => {
   white-space: nowrap;
 }
 
-.search-input {
-  width: 300px;
-}
-
 .navbar-right {
   display: flex;
   align-items: center;
@@ -140,10 +129,22 @@ const handleLogout = () => {
   color: #303133;
 }
 
+.arrow-icon {
+  font-size: 12px;
+  color: #909399;
+  transition: transform 0.2s;
+}
+
+.user-menu-item {
+  padding: 0 !important;
+  border-bottom: none !important;
+}
+
+.user-menu-item :deep(.el-menu-item) {
+  border-bottom: none;
+}
+
 @media (max-width: 768px) {
-  .search-input {
-    width: 150px;
-  }
   .logo-text {
     display: none;
   }

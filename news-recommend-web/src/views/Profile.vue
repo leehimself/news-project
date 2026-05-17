@@ -161,10 +161,13 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getUserInfo, updateUserInfo, updatePassword, updateUsername, uploadAvatar } from '../api/user'
+import { getAvatarUrl } from '../utils/formatters'
+import { useAuthStore } from '../stores/auth'
 
 const userId = ref(localStorage.getItem('userId'))
 const userInfo = ref({})
 const fileInput = ref(null)
+const authStore = useAuthStore()
 const avatarDialogVisible = ref(false)
 const previewAvatar = ref('')
 const selectedFile = ref(null)
@@ -239,12 +242,7 @@ const passwordStrength = computed(() => {
   return { percentage: Math.min(score, 100), color: '#67c23a', text: '强' }
 })
 
-const avatarUrl = computed(() => {
-  if (userInfo.value.avatar) {
-    return `http://localhost:8080${userInfo.value.avatar}`
-  }
-  return ''
-})
+const avatarUrl = computed(() => getAvatarUrl(userInfo.value.avatar))
 
 const fetchUserInfo = async () => {
   try {
@@ -290,6 +288,8 @@ const uploadAvatarFile = async () => {
     
     const res = await uploadAvatar(formData)
     userInfo.value.avatar = res.data.avatarUrl
+    authStore.updateUserInfo({ avatar: res.data.avatarUrl })
+    localStorage.setItem('userInfo', JSON.stringify(userInfo.value))
     avatarDialogVisible.value = false
     ElMessage.success('头像上传成功')
   } catch (e) {

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.news.recommend.mapper.RssFeedMapper">
+
+    <resultMap id="RssFeedResultMap" type="com.news.recommend.pojo.RssFeed">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="url" column="url"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="status" column="status"/>
+        <result property="fetchInterval" column="fetch_interval"/>
+        <result property="lastFetchTime" column="last_fetch_time"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="RssFeedResultMap">
+        SELECT * FROM rss_feed ORDER BY id
+    </select>
+
+    <select id="findActive" resultMap="RssFeedResultMap">
+        SELECT * FROM rss_feed WHERE status = 1 ORDER BY id
+    </select>
+
+    <select id="findById" resultMap="RssFeedResultMap">
+        SELECT * FROM rss_feed WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO rss_feed (name, url, category_id, status, fetch_interval, create_time, update_time)
+        VALUES (#{name}, #{url}, #{categoryId}, #{status}, #{fetchInterval}, NOW(), NOW())
+    </insert>
+
+    <update id="update">
+        UPDATE rss_feed SET name = #{name}, url = #{url}, category_id = #{categoryId},
+        status = #{status}, fetch_interval = #{fetchInterval}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM rss_feed WHERE id = #{id}
+    </delete>
+
+    <update id="updateLastFetchTime">
+        UPDATE rss_feed SET last_fetch_time = #{time} WHERE id = #{id}
+    </update>
+
+</mapper>

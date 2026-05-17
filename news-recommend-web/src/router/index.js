@@ -6,11 +6,13 @@ const routes = [
   { path: '/news/:id',  name: 'NewsDetail', component: () => import('../views/NewsDetail.vue'), meta: { requiresAuth: true } },
   { path: '/login',     name: 'LoginPage',  component: () => import('../views/Login.vue') },
   { path: '/register',  name: 'Register',   component: () => import('../views/Register.vue') },
+  { path: '/categories', name: 'Categories', component: () => import('../views/Categories.vue'), meta: { requiresAuth: true } },
   { path: '/category/:id', name: 'Category', component: () => import('../views/Category.vue'), meta: { requiresAuth: true } },
   { path: '/search',    name: 'Search',     component: () => import('../views/Search.vue'),     meta: { requiresAuth: true } },
   { path: '/profile',   name: 'Profile',    component: () => import('../views/Profile.vue'),    meta: { requiresAuth: true } },
   { path: '/favorites', name: 'Favorites',  component: () => import('../views/Favorites.vue'),  meta: { requiresAuth: true } },
-  { path: '/admin',     name: 'Admin',      component: () => import('../views/Admin.vue'),      meta: { requiresAuth: true, requiresAdmin: true } },
+  { path: '/admin',            name: 'Admin',      component: () => import('../views/Admin.vue'),      meta: { requiresAuth: true, requiresAdmin: true } },
+  { path: '/admin/news/upload', name: 'NewsUpload', component: () => import('../views/admin/NewsUpload.vue'), meta: { requiresAuth: true } },
   { path: '/:pathMatch(.*)*', name: 'NotFound', redirect: '/home' }
 ]
 

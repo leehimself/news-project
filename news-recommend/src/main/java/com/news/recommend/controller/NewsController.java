@@ -55,6 +55,14 @@ public class NewsController {
         return Result.success(recommendations);
     }
 
+    @GetMapping("/recommend/item-based")
+    public Result<List<News>> getItemBasedRecommend(
+            @RequestParam Long userId,
+            @RequestParam(defaultValue = "6") Integer limit) {
+        List<News> recommendations = recommendService.getItemBasedRecommend(userId, limit);
+        return Result.success(recommendations);
+    }
+
     @GetMapping("/search")
     public Result<List<News>> search(@RequestParam String keyword) {
         List<News> newsList = newsService.searchByKeyword(keyword);

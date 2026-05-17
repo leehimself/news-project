@@ -17,7 +17,19 @@
             <el-image :src="news.coverImage" fit="cover" />
           </div>
           
-          <div class="content" v-html="sanitizedContent"></div>
+          <div class="content" v-html="news.content"></div>
+
+          <div class="source-bar" v-if="news.sourceUrl">
+            <el-divider />
+            <div class="source-info">
+              <el-icon><Link /></el-icon>
+              <span>本文来源于外部源</span>
+              <el-link :href="news.sourceUrl" target="_blank" type="primary">
+                查看原文
+                <el-icon><TopRight /></el-icon>
+              </el-link>
+            </div>
+          </div>
           
           <div class="actions">
             <el-button type="primary" :icon="Star" @click="handleLike" :loading="liking">
@@ -58,12 +70,12 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted, nextTick, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getNewsById, likeNews, shareNews, getNewsByCategory } from '../api/news'
 import { addFavorite, removeFavorite, checkFavorite } from '../api/favorite'
 import { recordBehavior } from '../api/behavior'
-import { Star, StarFilled, Share } from '@element-plus/icons-vue'
+import { Star, StarFilled, Share, Link, TopRight } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import CommentSection from '../components/CommentSection.vue'
 
@@ -76,13 +88,6 @@ const favoriteLoading = ref(false)
 const isFavorite = ref(false)
 const userId = ref(localStorage.getItem('userId'))
 
-const sanitizedContent = computed(() => {
-  if (!news.value?.content) return ''
-  const div = document.createElement('div')
-  div.textContent = news.value.content
-  return div.innerHTML
-})
-
 const fetchNews = async () => {
   try {
     const res = await getNewsById(route.params.id)
@@ -92,9 +97,21 @@ const fetchNews = async () => {
     if (userId.value) {
       checkFavoriteStatus()
     }
+    await nextTick()
+    initHlsVideos()
   } catch (e) {
     console.error(e)
   }
+}
+
+const initHlsVideos = () => {
+  if (typeof Hls === 'undefined') return
+  document.querySelectorAll('video[data-hls]').forEach(video => {
+    if (video.canPlayType('application/vnd.apple.mpegurl')) return
+    const hls = new Hls()
+    hls.loadSource(video.dataset.hls)
+    hls.attachMedia(video)
+  })
 }
 
 const fetchRelatedNews = async () => {
@@ -271,6 +288,23 @@ onMounted(() => {
   line-height: 1.8;
   color: #303133;
   margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.content :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.content :deep(iframe) {
+  max-width: 100%;
+}
+
+.content :deep(video) {
+  max-width: 100%;
+  border-radius: 8px;
 }
 
 .actions {
@@ -278,6 +312,19 @@ onMounted(() => {
   gap: 15px;
   padding-top: 20px;
   border-top: 1px solid #ebeef5;
+}
+
+.source-bar {
+  margin-top: 10px;
+}
+
+.source-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #909399;
+  padding: 8px 0;
 }
 
 .related-card {

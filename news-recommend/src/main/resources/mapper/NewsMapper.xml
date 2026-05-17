@@ -8,6 +8,7 @@
         <result property="content" column="content"/>
         <result property="summary" column="summary"/>
         <result property="coverImage" column="cover_image"/>
+        <result property="sourceUrl" column="source_url"/>
         <result property="categoryId" column="category_id"/>
         <result property="categoryName" column="category_name"/>
         <result property="authorId" column="author_id"/>
@@ -85,8 +86,8 @@
     </select>
 
     <insert id="insert" parameterType="com.news.recommend.pojo.News" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO news (title, content, summary, cover_image, category_id, author_id, view_count, like_count, comment_count, collect_count, share_count, hot_score, status, publish_time, create_time, update_time)
-        VALUES (#{title}, #{content}, #{summary}, #{coverImage}, #{categoryId}, #{authorId}, #{viewCount}, #{likeCount}, #{commentCount}, #{collectCount}, #{shareCount}, #{hotScore}, #{status}, #{publishTime}, #{createTime}, #{updateTime})
+        INSERT INTO news (title, content, summary, cover_image, source_url, category_id, author_id, view_count, like_count, comment_count, collect_count, share_count, hot_score, status, publish_time, create_time, update_time)
+        VALUES (#{title}, #{content}, #{summary}, #{coverImage}, #{sourceUrl}, #{categoryId}, #{authorId}, #{viewCount}, #{likeCount}, #{commentCount}, #{collectCount}, #{shareCount}, #{hotScore}, #{status}, #{publishTime}, #{createTime}, #{updateTime})
     </insert>
 
     <update id="update" parameterType="com.news.recommend.pojo.News">
@@ -138,6 +139,10 @@
     <delete id="deleteById">
         DELETE FROM news WHERE id = #{id}
     </delete>
+
+    <update id="updateCategory">
+        UPDATE news SET category_id = #{categoryId}, update_time = NOW() WHERE id = #{id}
+    </update>
 
     <select id="count" resultType="java.lang.Long">
         SELECT COUNT(*) FROM news WHERE status = 1

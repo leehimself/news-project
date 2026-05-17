@@ -107,6 +107,21 @@ public class AdminController {
         }
     }
 
+    @PostMapping("/news")
+    public Result<String> addNews(@RequestBody News news) {
+        try {
+            if (news == null || news.getTitle() == null || news.getTitle().isEmpty()) {
+                return Result.error("新闻标题不能为空");
+            }
+            newsService.addNews(news);
+            recommendService.refreshHotNewsCache();
+            return Result.success("新闻发布成功");
+        } catch (Exception e) {
+            logger.error("发布新闻失败", e);
+            return Result.error("发布失败");
+        }
+    }
+
     @PutMapping("/news/{id}")
     public Result<String> updateNews(@PathVariable Long id, @RequestBody News news) {
         try {

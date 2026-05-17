@@ -11,6 +11,8 @@ public interface RecommendService {
     
     List<News> getCategoryRecommend(Long categoryId, Integer limit);
     
+    List<News> getItemBasedRecommend(Long userId, Integer limit);
+    
     void updateHotScore(Long newsId);
     
     void refreshHotNewsCache();

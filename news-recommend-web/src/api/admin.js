@@ -4,6 +4,10 @@ export function getAdminNewsList(params) {
   return request.get('/admin/news', { params })
 }
 
+export function createNews(data) {
+  return request.post('/admin/news', data)
+}
+
 export function deleteAdminNews(id) {
   return request.delete(`/admin/news/${id}`)
 }

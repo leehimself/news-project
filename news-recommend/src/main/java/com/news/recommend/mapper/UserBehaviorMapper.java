@@ -16,5 +16,9 @@ public interface UserBehaviorMapper {
     
     List<UserBehavior> findByUserIdAndType(@Param("userId") Long userId, @Param("behaviorType") Integer behaviorType);
     
+    List<Long> findDistinctUserIdsByNewsId(@Param("newsId") Long newsId);
+    
+    List<Long> findDistinctNewsIdsByUserId(@Param("userId") Long userId);
+    
     Long countByNewsIdAndType(@Param("newsId") Long newsId, @Param("behaviorType") Integer behaviorType);
 }

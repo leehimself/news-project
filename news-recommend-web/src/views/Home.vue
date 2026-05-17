@@ -6,7 +6,7 @@
           <div class="featured-news" v-if="hotNews.length > 0">
             <div class="featured-main" @click="goToDetail(hotNews[0].id)">
               <div class="featured-image-wrapper">
-                <img :src="hotNews[0].coverImage || defaultCover" class="featured-image" />
+                <img :src="hotNews[0].coverImage || getDefaultCover(hotNews[0].id)" class="featured-image" />
                 <div class="featured-overlay">
                   <el-tag type="danger" effect="dark" size="large">
                     <el-icon><TrendCharts /></el-icon>
@@ -47,23 +47,13 @@
       </el-row>
     </div>
 
-    <div class="category-section">
+    <div class="recommend-section" v-if="itemRecommendList.length > 0">
       <div class="section-header">
-        <h2><el-icon><Menu /></el-icon> 分类浏览</h2>
+        <h2><el-icon><Star /></el-icon> 相关推荐</h2>
       </div>
       <el-row :gutter="20">
-        <el-col :span="4" v-for="cat in categories" :key="cat.id">
-          <el-card class="category-card" shadow="hover" @click="goToCategory(cat.id)">
-            <el-icon :size="32">
-              <Monitor v-if="cat.name === '科技'" />
-              <Money v-else-if="cat.name === '财经'" />
-              <Football v-else-if="cat.name === '体育'" />
-              <Film v-else-if="cat.name === '娱乐'" />
-              <Promotion v-else-if="cat.name === '国际'" />
-              <Document v-else />
-            </el-icon>
-            <span>{{ cat.name }}</span>
-          </el-card>
+        <el-col :span="8" v-for="news in itemRecommendList" :key="news.id">
+          <NewsCard :news="news" @click="goToDetail(news.id)" />
         </el-col>
       </el-row>
     </div>
@@ -84,27 +74,23 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getHotNews, getNewsList } from '../api/news'
-import { getCategoryList } from '../api/category'
+import { getHotNews, getNewsList, getItemBasedRecommend } from '../api/news'
 import NewsCard from '../components/NewsCard.vue'
 import HotRanking from '../components/HotRanking.vue'
 import { 
-  Monitor, 
-  Money, 
-  Football, 
-  Film, 
-  Promotion, 
-  Document,
   TrendCharts,
   View,
-  ChatDotRound
+  ChatDotRound,
+  Document,
+  Star
 } from '@element-plus/icons-vue'
+
+import { getDefaultCover } from '../constants/categories'
 
 const router = useRouter()
 const hotNews = ref([])
 const newsList = ref([])
-const categories = ref([])
-const defaultCover = 'https://picsum.photos/800/400?random=1'
+const itemRecommendList = ref([])
 
 const formatCount = (num) => {
   if (!num) return '0'
@@ -143,10 +129,12 @@ const fetchNewsList = async () => {
   }
 }
 
-const fetchCategories = async () => {
+const fetchItemRecommend = async () => {
+  const uid = localStorage.getItem('userId')
+  if (!uid) return
   try {
-    const res = await getCategoryList()
-    categories.value = res.data
+    const res = await getItemBasedRecommend(Number(uid), 6)
+    itemRecommendList.value = res.data || []
   } catch (e) {
     console.error(e)
   }
@@ -156,14 +144,10 @@ const goToDetail = (id) => {
   router.push(`/news/${id}`)
 }
 
-const goToCategory = (id) => {
-  router.push(`/category/${id}`)
-}
-
 onMounted(() => {
   fetchHotNews()
   fetchNewsList()
-  fetchCategories()
+  fetchItemRecommend()
 })
 </script>
 
@@ -179,6 +163,17 @@ onMounted(() => {
   gap: 8px;
   margin-bottom: 20px;
   color: #303133;
+}
+
+.section-tip {
+  font-size: 12px;
+  color: #c0c4cc;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+.recommend-section {
+  margin-bottom: 40px;
 }
 
 .hot-section {
@@ -263,39 +258,10 @@ onMounted(() => {
   font-weight: 500;
 }
 
-.category-section {
-  margin-bottom: 40px;
-}
-
-.category-card {
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.category-card:hover {
-  transform: translateY(-5px);
-  border-color: #409eff;
-}
-
-.category-card .el-icon {
-  color: #409eff;
-}
-
-.category-card span {
-  display: block;
-  margin-top: 10px;
-  font-size: 14px;
-  color: #606266;
-}
-
 .news-section {
   margin-bottom: 40px;
 }
 
 @media (max-width: 768px) {
-  .category-section .el-col {
-    margin-bottom: 15px;
-  }
 }
 </style>

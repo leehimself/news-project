@@ -31,6 +31,14 @@
         LIMIT 500
     </select>
 
+    <select id="findDistinctUserIdsByNewsId" resultType="java.lang.Long">
+        SELECT DISTINCT user_id FROM user_behavior WHERE news_id = #{newsId}
+    </select>
+
+    <select id="findDistinctNewsIdsByUserId" resultType="java.lang.Long">
+        SELECT DISTINCT news_id FROM user_behavior WHERE user_id = #{userId}
+    </select>
+
     <select id="countByNewsIdAndType" resultType="java.lang.Long">
         SELECT COUNT(*) FROM user_behavior WHERE news_id = #{newsId} AND behavior_type = #{behaviorType}
     </select>

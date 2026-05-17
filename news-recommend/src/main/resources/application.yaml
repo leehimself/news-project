@@ -10,9 +10,11 @@ spring:
 
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/news_recommend?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/news_recommend?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
     password: root123456
+    hikari:
+      connection-init-sql: SET NAMES utf8mb4
 
   data:
     redis:
@@ -36,8 +38,8 @@ spring:
   servlet:
     multipart:
       enabled: true
-      max-file-size: 2MB
-      max-request-size: 10MB
+      max-file-size: 50MB
+      max-request-size: 100MB
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml

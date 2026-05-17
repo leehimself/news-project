@@ -45,6 +45,8 @@ public interface NewsMapper {
     void incrementShareCount(@Param("id") Long id);
     
     void deleteById(@Param("id") Long id);
+
+    void updateCategory(@Param("id") Long id, @Param("categoryId") Long categoryId);
     
     Long count();
 }
