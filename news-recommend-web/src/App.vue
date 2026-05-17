@@ -2,7 +2,9 @@
   <div id="app">
     <NavBar v-if="showNavBar" />
     <div class="main-content" :class="{ 'with-nav': showNavBar }">
-      <router-view />
+      <TransitionWrapper>
+        <router-view />
+      </TransitionWrapper>
     </div>
   </div>
 </template>
@@ -12,6 +14,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { onErrorCaptured } from 'vue'
 import NavBar from './components/NavBar.vue'
+import TransitionWrapper from './components/TransitionWrapper.vue'
 
 const route = useRoute()
 

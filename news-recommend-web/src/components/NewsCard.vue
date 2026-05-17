@@ -56,7 +56,7 @@ const getCategoryClass = (name) => {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease, background var(--transition-base);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -64,8 +64,8 @@ const getCategoryClass = (name) => {
 
 .news-card:hover {
   background: var(--bg-secondary);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 25px 50px -12px rgba(45, 58, 49, 0.12);
 }
 
 .card-image-wrapper {
@@ -80,11 +80,11 @@ const getCategoryClass = (name) => {
   height: 100%;
   object-fit: cover;
   will-change: transform;
-  transition: transform var(--transition-image);
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .news-card:hover .cover {
-  transform: scale(1.02);
+  transform: scale(1.08);
 }
 
 .image-overlay { display: none; }

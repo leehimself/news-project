@@ -14,11 +14,11 @@
             </div>
           </div>
           
-          <div class="cover" v-if="news.coverImage">
+          <div class="cover" v-if="news.coverImage" ref="coverRef">
             <el-image :src="news.coverImage" fit="cover" />
           </div>
           
-          <div class="content" v-html="news.content"></div>
+          <div class="content" ref="contentRef" v-html="news.content"></div>
 
           <div class="source-bar" v-if="news.sourceUrl">
             <el-divider />
@@ -72,6 +72,7 @@
 
 <script setup>
 import { ref, onMounted, nextTick, watch } from 'vue'
+import { useFadeUp, useParallax } from '../composables/useGsapAnimation.js'
 import { useRoute, useRouter } from 'vue-router'
 import { getNewsById, likeNews, shareNews, getNewsByCategory } from '../api/news'
 import { addFavorite, removeFavorite, checkFavorite } from '../api/favorite'
@@ -88,6 +89,12 @@ const liking = ref(false)
 const favoriteLoading = ref(false)
 const isFavorite = ref(false)
 const userId = ref(localStorage.getItem('userId'))
+
+const coverRef = ref(null)
+const contentRef = ref(null)
+
+useParallax(coverRef, 0.3)
+useFadeUp(contentRef, { y: 30 })
 
 const fetchNews = async () => {
   try {

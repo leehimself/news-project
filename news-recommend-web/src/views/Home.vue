@@ -1,7 +1,7 @@
 <template>
   <div class="home">
     <!-- Hero Section -->
-    <div class="hot-section">
+    <div class="hot-section" ref="heroRef">
       <el-row :gutter="24">
         <el-col :span="24" :xs="24">
           <div class="featured-news" v-if="hotNews.length > 0">
@@ -37,7 +37,7 @@
     </div>
 
     <!-- Two-Column Asymmetric Section -->
-    <div class="asymmetric-section" v-if="itemRecommendList.length >= 2">
+    <div class="asymmetric-section" v-if="itemRecommendList.length >= 2" ref="asymmetricRef">
       <el-row :gutter="32">
         <el-col :span="18" :xs="24">
           <div class="featured-grid">
@@ -51,7 +51,7 @@
     </div>
 
     <!-- Latest News Section -->
-    <div class="news-section">
+    <div class="news-section" ref="gridRef">
       <div class="section-header">
         <div class="header-left">
           <div class="header-icon blue">
@@ -74,6 +74,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useFadeUp, useStagger } from '../composables/useGsapAnimation.js'
 import { useRouter } from 'vue-router'
 import { getHotNews, getNewsList, getItemBasedRecommend } from '../api/news'
 import NewsCard from '../components/NewsCard.vue'
@@ -86,6 +87,14 @@ const router = useRouter()
 const hotNews = ref([])
 const newsList = ref([])
 const itemRecommendList = ref([])
+
+const heroRef = ref(null)
+const gridRef = ref(null)
+const asymmetricRef = ref(null)
+
+useFadeUp(heroRef, { y: 40, duration: 1 })
+useStagger(asymmetricRef, '.news-card', { y: 50, stagger: 0.15 })
+useStagger(gridRef, '.news-card, .el-col', { y: 50, stagger: 0.08 })
 
 const formatCount = (num) => {
   if (!num) return '0'
