@@ -5,7 +5,7 @@
     <resultMap id="FavoriteResultMap" type="com.news.recommend.pojo.Favorite">
         <id property="id" column="id"/>
         <result property="userId" column="user_id"/>
-        <result property="newsId" column="fav_news_id"/>
+        <result property="newsId" column="news_id"/>
         <result property="createTime" column="create_time"/>
     </resultMap>
 
@@ -15,7 +15,7 @@
         <result property="newsId" column="fav_news_id"/>
         <result property="createTime" column="create_time"/>
         <association property="news" javaType="com.news.recommend.pojo.News">
-            <id property="id" column="news_id"/>
+            <id property="id" column="news_entity_id"/>
             <result property="title" column="news_title"/>
             <result property="summary" column="news_summary"/>
             <result property="coverImage" column="news_cover_image"/>
@@ -54,7 +54,7 @@
             f.user_id,
             f.news_id as fav_news_id,
             f.create_time,
-            n.id as news_id,
+            n.id as news_entity_id,
             n.title as news_title,
             n.summary as news_summary,
             n.cover_image as news_cover_image,
