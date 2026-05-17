@@ -33,14 +33,34 @@
               <el-icon class="arrow-icon"><ArrowDown /></el-icon>
             </div>
             <template #dropdown>
-              <el-dropdown-menu class="user-dropdown">
-                <el-dropdown-item command="profile">
-                  <el-icon><User /></el-icon> 个人中心
-                </el-dropdown-item>
-                <el-dropdown-item command="logout" divided>
-                  <el-icon><SwitchButton /></el-icon> 退出登录
-                </el-dropdown-item>
-              </el-dropdown-menu>
+              <div class="user-dropdown-panel">
+                <div class="dropdown-header">
+                  <el-avatar v-if="avatarUrl" :size="44" :src="avatarUrl" class="dropdown-avatar" />
+                  <div v-else class="dropdown-avatar-placeholder">
+                    <el-icon :size="22"><User /></el-icon>
+                  </div>
+                  <div class="dropdown-user-info">
+                    <div class="dropdown-nickname">{{ authStore.nickname || authStore.username }}</div>
+                    <div class="dropdown-role">{{ authStore.isAdmin ? '管理员' : '普通用户' }}</div>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-body">
+                  <div class="dropdown-item" @click="handleCommand('profile')">
+                    <div class="item-icon profile-icon">
+                      <el-icon :size="18"><User /></el-icon>
+                    </div>
+                    <span class="item-text">个人中心</span>
+                    <el-icon class="item-arrow"><ArrowRight /></el-icon>
+                  </div>
+                  <div class="dropdown-item logout" @click="handleCommand('logout')">
+                    <div class="item-icon logout-icon">
+                      <el-icon :size="18"><SwitchButton /></el-icon>
+                    </div>
+                    <span class="item-text">退出登录</span>
+                  </div>
+                </div>
+              </div>
             </template>
           </el-dropdown>
         </template>
@@ -56,7 +76,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { TrendCharts, User, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
+import { TrendCharts, User, ArrowDown, ArrowRight, SwitchButton } from '@element-plus/icons-vue'
 import { useAuthStore } from '../stores/auth'
 import { getAvatarUrl } from '../utils/formatters'
 
@@ -255,20 +275,139 @@ const handleCommand = (command) => {
   transform: rotate(180deg);
 }
 
-:deep(.user-dropdown) {
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-light);
-  padding: 4px;
+:deep(.el-dropdown__popper) {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border: 1px solid var(--border-light) !important;
+  padding: 0 !important;
+  overflow: hidden;
 }
-:deep(.user-dropdown .el-dropdown-menu__item) {
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
-  font-size: 14px;
+:deep(.el-dropdown__popper .el-popper__arrow) {
+  display: none;
 }
-:deep(.user-dropdown .el-dropdown-menu__item:hover) {
-  background: var(--accent-bg);
+
+.user-dropdown-panel {
+  width: 260px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  background: linear-gradient(135deg, rgba(194, 65, 12, 0.06), rgba(234, 88, 12, 0.03));
+}
+
+.dropdown-avatar {
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.dropdown-avatar-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.dropdown-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dropdown-nickname {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-role {
+  font-size: 12px;
   color: var(--accent-primary);
+  font-weight: 500;
+  background: var(--accent-bg);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 0 var(--space-lg);
+}
+
+.dropdown-body {
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 12px var(--space-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.dropdown-item:hover {
+  background: var(--bg-secondary);
+}
+
+.item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.profile-icon {
+  background: rgba(194, 65, 12, 0.08);
+  color: var(--accent-primary);
+}
+.logout-icon {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+}
+
+.item-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.item-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: transform var(--transition-fast);
+}
+.dropdown-item:hover .item-arrow {
+  transform: translateX(3px);
+  color: var(--accent-primary);
+}
+
+.dropdown-item.logout:hover .item-text {
+  color: #ef4444;
 }
 
 @media (max-width: 768px) {
