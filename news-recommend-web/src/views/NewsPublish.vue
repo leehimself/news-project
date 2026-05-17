@@ -105,8 +105,8 @@ import { Upload, Picture } from '@element-plus/icons-vue'
 import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 import '@wangeditor/editor/dist/css/style.css'
 import { createNews } from '../api/news'
-import { getCategoryList } from '../../api/category'
-import request from '../../utils/request'
+import { getCategoryList } from '../api/category'
+import request from '../utils/request'
 
 const router = useRouter()
 const formRef = ref(null)
