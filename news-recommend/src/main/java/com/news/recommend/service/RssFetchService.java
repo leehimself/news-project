@@ -5,6 +5,7 @@ import com.news.recommend.mapper.RssFeedMapper;
 import com.news.recommend.pojo.News;
 import com.news.recommend.pojo.RssFeed;
 import com.news.recommend.service.impl.RecommendServiceImpl;
+import com.news.recommend.service.RecommendService;
 import com.rometools.rome.feed.synd.*;
 import com.rometools.rome.io.SyndFeedInput;
 import org.slf4j.Logger;
@@ -30,7 +31,7 @@ public class RssFetchService {
         2L, List.of("经济","金融","股市","楼市","房产","房地产","GDP","通胀","通缩","利率","降息","加息","货币","汇率","央行","银行","财政","税务","税收","减税","营商","消费","市场","监管","上市公司","创业板","证券","基金","债券","期货","并购","上市","退市","投资","进出口","贸易","出口","进口","关税","跨境","营收","利润","增收","票房","价格","物价","退市","退货","电商","采购","退休","社保","保险"),
         3L, List.of("体育","运动","比赛","赛事","运动员","冠军","奥运","世界杯","联赛","足球","篮球","排球","田径","游泳","乒乓球","羽毛球","网球","拳击","格斗","马拉松","冬奥","亚运","全运会","冠军赛","锦标赛","NBA","CBA","中超","英超","西甲"),
         4L, List.of("娱乐","电影","电视","综艺","音乐","明星","演员","导演","歌手","演唱会","票房","上映","首映","节目","文化","艺术","博物馆","展览","非遗","文创","文学","阅读","读书","书店","图书馆","戏曲","话剧","舞蹈","演出","电影节","纪录片","动画","动漫","游戏","旅游","景区","景点","游客","旅行","文创"),
-        5L, List.of("国际","外交","总统","首相","联合国","北约","欧盟","东盟","西方","会谈","峰会","访华","出访","军事","军演","导弹","武器","航母","战舰","袭击","冲突","战争","叛军","武装","爆炸","枪击","恐怖","制裁","制裁","域外","驻外","驻日","驻韩","间谍","情报","南海","台海","中东","伊朗","以色列","巴勒斯坦","乌克兰","俄罗斯","美国","日本","韩国","英国","法国","德国","印度","巴西","非洲","拉美","欧洲","亚洲","委内瑞拉","哥伦比亚","菲律宾","泰国","印尼","厄瓜多尔","墨西哥","加拿大","澳大利亚","新西兰")
+        5L, List.of("国际","外交","总统","首相","联合国","北约","欧盟","东盟","西方","会谈","峰会","访华","出访","军事","军演","导弹","武器","航母","战舰","袭击","冲突","战争","叛军","武装","爆炸","枪击","恐怖","制裁","域外","驻外","驻日","驻韩","间谍","情报","南海","台海","中东","伊朗","以色列","巴勒斯坦","乌克兰","俄罗斯","美国","日本","韩国","英国","法国","德国","印度","巴西","非洲","拉美","欧洲","亚洲","委内瑞拉","哥伦比亚","菲律宾","泰国","印尼","厄瓜多尔","墨西哥","加拿大","澳大利亚","新西兰")
     );
 
     @Autowired
@@ -40,7 +41,7 @@ public class RssFetchService {
     private NewsMapper newsMapper;
 
     @Autowired
-    private RecommendServiceImpl recommendService;
+    private RecommendService recommendService;
 
     public Map<String, Object> fetchAllActiveFeeds() {
         List<RssFeed> feeds = rssFeedMapper.findActive();
@@ -165,6 +166,7 @@ public class RssFetchService {
         if (body != null) {
             String videoGuid = extractVideoGuid(body);
             body = convertCctvVideoCodes(body);
+            body = sanitizeHtml(body);
             body = body.replaceAll("<img[^>]+src=\"([^\"]+)\"[^>]*>", "<img src=\"$1\" style=\"max-width:100%;height:auto;margin:12px 0;border-radius:8px\" />");
 
             if (videoGuid != null) {
@@ -172,7 +174,6 @@ public class RssFetchService {
                 if (hlsUrl != null && !hlsUrl.isEmpty()) {
                     html.append("<div style=\"position:relative;margin:16px 0;border-radius:8px;overflow:hidden;background:#000\">");
                     html.append("<video controls playsinline preload=\"metadata\" ");
-                    html.append("poster=\"https://p5.img.cctvpic.com/fmspic/2026/05/17/").append(videoGuid).append("-1.jpg\" ");
                     html.append("style=\"width:100%;aspect-ratio:16/9;display:block\" ");
                     html.append("data-hls=\"").append(hlsUrl).append("\">");
                     html.append("<source src=\"").append(hlsUrl).append("\" type=\"application/x-mpegURL\">");
@@ -241,7 +242,7 @@ public class RssFetchService {
         if (entry.getDescription() != null && entry.getDescription().getValue() != null) {
             String desc = entry.getDescription().getValue();
             desc = desc.replaceAll("\\[!--begin:htmlVideoCode--\\][^\\]]*\\[!--end:htmlVideoCode--\\]", "");
-            desc = stripTags(desc);
+            desc = stripTags(sanitizeHtml(desc));
             if (desc.length() > 250) desc = desc.substring(0, 247) + "...";
             return desc;
         }
@@ -326,5 +327,17 @@ public class RssFetchService {
             recommendService.refreshHotNewsCache();
         }
         return updated;
+    }
+
+    private String sanitizeHtml(String html) {
+        if (html == null) return null;
+        html = html.replaceAll("(?i)<script[^>]*>.*?</script>", "");
+        html = html.replaceAll("(?i)<iframe[^>]*>.*?</iframe>", "");
+        html = html.replaceAll("(?i)<script[^>]*/>", "");
+        html = html.replaceAll("(?i)<iframe[^>]*/>", "");
+        html = html.replaceAll("(?i)\\s+on\\w+\\s*=\\s*\"[^\"]*\"", "");
+        html = html.replaceAll("(?i)\\s+on\\w+\\s*=\\s*'[^']*'", "");
+        html = html.replaceAll("(?i)\\s+on\\w+\\s*=\\s*[^\\s>]+", "");
+        return html;
     }
 }
