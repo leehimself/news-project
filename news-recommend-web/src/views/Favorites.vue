@@ -234,8 +234,8 @@ onMounted(() => {
 .header-badge {
   width: 40px;
   height: 40px;
-  border-radius: 0;
-  background: var(--accent-primary);
+  border-radius: var(--radius-md);
+  background: #8C9A84;
   color: #fff;
   display: flex;
   align-items: center;
@@ -249,7 +249,7 @@ onMounted(() => {
   font-family: var(--font-display);
   font-weight: 600;
   display: inline-block;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid #C27B66;
   padding-bottom: 4px;
 }
 
@@ -292,10 +292,9 @@ onMounted(() => {
 
 .favorite-card {
   cursor: pointer;
-  background: transparent;
-  box-shadow: none;
-  border: 1px solid var(--border-light);
-  border-radius: 0;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -304,13 +303,14 @@ onMounted(() => {
 
 .favorite-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-md);
 }
 
 .card-image-wrapper {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .cover {
@@ -318,12 +318,10 @@ onMounted(() => {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
-  filter: grayscale(1);
 }
 
 .favorite-card:hover .cover {
   transform: scale(1.05);
-  filter: grayscale(0);
 }
 
 .image-overlay {
@@ -349,18 +347,18 @@ onMounted(() => {
 
 .badge-category {
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 12px;
   font-weight: 600;
   backdrop-filter: blur(8px);
   color: #fff;
 }
 
-.badge-category.cat-tech { background: rgba(14, 165, 233, 0.9); }
-.badge-category.cat-finance { background: rgba(245, 158, 11, 0.9); }
-.badge-category.cat-sports { background: rgba(16, 185, 129, 0.9); }
-.badge-category.cat-entertainment { background: rgba(236, 72, 153, 0.9); }
-.badge-category.cat-world { background: rgba(99, 102, 241, 0.9); }
+.badge-category.cat-tech { background: rgba(140, 154, 132, 0.9); }
+.badge-category.cat-finance { background: rgba(194, 123, 102, 0.9); }
+.badge-category.cat-sports { background: rgba(140, 154, 132, 0.9); }
+.badge-category.cat-entertainment { background: rgba(194, 123, 102, 0.9); }
+.badge-category.cat-world { background: rgba(140, 154, 132, 0.9); }
 .badge-category.cat-default { background: rgba(120, 113, 108, 0.9); }
 
 .card-content {
@@ -397,7 +395,7 @@ onMounted(() => {
 }
 
 .favorite-card:hover .item-title {
-  color: var(--accent-primary);
+  color: #C27B66;
 }
 
 .item-summary {
@@ -448,17 +446,17 @@ onMounted(() => {
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-full);
 }
 
 :deep(.el-button--primary:hover) {
-  opacity: 0.9;
+  background: var(--accent-terracotta);
 }
 
 :deep(.el-button:not(.el-button--primary)) {
   border: 1px solid var(--text-primary);
   background: transparent;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   color: var(--text-primary);
 }
 

@@ -258,10 +258,10 @@ onBeforeUnmount(() => {
 }
 
 .upload-form {
-  background: transparent;
-  border-radius: 0;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
   padding: var(--space-xl);
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
 }
 
@@ -274,23 +274,21 @@ onBeforeUnmount(() => {
 .upload-form :deep(.el-input__wrapper),
 .upload-form :deep(.el-textarea__inner),
 .upload-form :deep(.el-select .el-input__wrapper) {
-  background: transparent;
-  border-radius: 0;
-  border-bottom: 1px solid var(--border-medium);
-  box-shadow: none;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
 }
 
 .upload-form :deep(.el-input__wrapper:hover),
 .upload-form :deep(.el-textarea__inner:hover),
 .upload-form :deep(.el-select .el-input__wrapper:hover) {
-  border-bottom-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--accent-sage) inset;
 }
 
 .upload-form :deep(.el-input__wrapper.is-focus),
 .upload-form :deep(.el-textarea__inner:focus),
 .upload-form :deep(.el-select .el-input__wrapper.is-focus) {
-  border-bottom-color: var(--text-primary);
-  box-shadow: none;
+  box-shadow: 0 0 0 2px var(--accent-sage) inset;
 }
 
 .full-width {
@@ -299,7 +297,7 @@ onBeforeUnmount(() => {
 
 .editor-wrapper {
   border: 1px solid var(--border-light);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-primary);
 }
@@ -321,7 +319,7 @@ onBeforeUnmount(() => {
 .preview-image {
   width: 100%;
   max-height: 200px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
 }
 
@@ -332,7 +330,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   height: 160px;
   background: var(--bg-primary);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--text-muted);
   gap: var(--space-sm);
   font-size: 14px;
@@ -349,18 +347,18 @@ onBeforeUnmount(() => {
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   padding: var(--space-sm) var(--space-lg);
   font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .form-actions :deep(.el-button--primary:hover) {
-  opacity: 0.85;
+  background: var(--accent-terracotta);
 }
 
 .form-actions :deep(.el-button:not(.el-button--primary)) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   padding: var(--space-sm) var(--space-lg);
   border-color: var(--border-light);
   color: var(--text-secondary);
@@ -370,7 +368,7 @@ onBeforeUnmount(() => {
 .form-actions :deep(.el-button:not(.el-button--primary):hover) {
   border-color: var(--text-primary);
   color: var(--text-primary);
-  background: var(--accent-bg);
+  background: var(--bg-secondary);
 }
 
 @media (max-width: 768px) {

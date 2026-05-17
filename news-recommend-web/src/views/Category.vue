@@ -77,13 +77,13 @@ onMounted(() => {
 .category-page {
   max-width: 1400px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-2xl) var(--space-xl);
   background: var(--bg-primary);
   min-height: calc(100vh - 64px);
 }
 
 .page-header {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-2xl);
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--border-light);
 }
@@ -107,7 +107,7 @@ onMounted(() => {
   font-weight: 600;
   color: var(--text-primary);
   display: inline-block;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid var(--accent-sage);
   padding-bottom: 4px;
 }
 
@@ -118,13 +118,13 @@ onMounted(() => {
 }
 
 .news-list {
-  margin-top: var(--space-lg);
+  margin-top: var(--space-xl);
 }
 
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
 .news-item {

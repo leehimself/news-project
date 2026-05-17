@@ -133,7 +133,7 @@ const handleCommand = (command) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-light) 100%);
+  background: var(--accent-sage);
   color: #ffffff;
   font-size: 18px;
   font-weight: 600;
@@ -166,15 +166,15 @@ const handleCommand = (command) => {
 }
 
 .sidebar-menu :deep(.el-menu-item:hover) {
-  background: var(--accent-bg);
-  color: var(--accent-primary);
+  background: var(--bg-secondary);
+  color: var(--accent-terracotta);
 }
 
 .sidebar-menu :deep(.el-menu-item.is-active) {
-  background: var(--accent-bg);
-  color: var(--accent-primary);
+  background: var(--bg-secondary);
+  color: var(--accent-terracotta);
   font-weight: 600;
-  border-left: 2px solid var(--accent-primary);
+  border-left: 2px solid var(--accent-terracotta);
 }
 
 .sidebar-menu :deep(.el-menu-item .el-icon) {
@@ -211,15 +211,15 @@ const handleCommand = (command) => {
   gap: var(--space-sm);
   cursor: pointer;
   padding: var(--space-sm) var(--space-md);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   transition: all 0.3s ease;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .user-info:hover {
-  background: var(--accent-bg);
-  color: var(--accent-primary);
+  background: var(--bg-secondary);
+  color: var(--accent-terracotta);
 }
 
 .dropdown-icon {

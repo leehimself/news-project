@@ -96,7 +96,7 @@ onMounted(async () => {
   color: var(--text-primary);
   margin: 0 0 var(--space-xs);
   display: inline-flex;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid var(--accent-sage);
   padding-bottom: 4px;
 }
 
@@ -112,8 +112,8 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border-radius: var(--radius-md);
+  background: var(--accent-sage);
   color: #fff;
   flex-shrink: 0;
 }
@@ -121,32 +121,32 @@ onMounted(async () => {
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
 .category-card {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  background: transparent;
-  box-shadow: none;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .category-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent-light);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-sage);
 }
 
 .category-card:hover .card-arrow {
   opacity: 1;
   transform: translateX(0);
-  color: var(--accent-primary);
+  color: var(--accent-terracotta);
 }
 
 .card-icon {
@@ -155,17 +155,17 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   flex-shrink: 0;
   transition: all 0.3s ease;
 }
 
-.tech .card-icon { background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #c2410c; }
-.finance .card-icon { background: linear-gradient(135deg, #fefce8, #fef08a); color: #a16207; }
-.sports .card-icon { background: linear-gradient(135deg, #f0fdf4, #bbf7d0); color: #15803d; }
-.entertainment .card-icon { background: linear-gradient(135deg, #fdf2f8, #fbcfe8); color: #be185d; }
-.world .card-icon { background: linear-gradient(135deg, #eff6ff, #bfdbfe); color: #1d4ed8; }
-.default .card-icon { background: linear-gradient(135deg, #f5f5f4, #e7e5e4); color: #78716c; }
+.tech .card-icon { background: linear-gradient(135deg, #E8F0E4, #D4E4CE); color: #5A7A52; }
+.finance .card-icon { background: linear-gradient(135deg, #F5E6E0, #EBD0C5); color: #A05E4A; }
+.sports .card-icon { background: linear-gradient(135deg, #E4F0E8, #C8D9CF); color: #4A7A62; }
+.entertainment .card-icon { background: linear-gradient(135deg, #F0E8E4, #E2D4CC); color: #8B6E5E; }
+.world .card-icon { background: linear-gradient(135deg, #E8E4E0, #D4CCC5); color: #8B7E6E; }
+.default .card-icon { background: linear-gradient(135deg, #F2F0EB, #E6E2DA); color: #8C9A84; }
 
 .card-body {
   flex: 1;

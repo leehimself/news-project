@@ -324,10 +324,10 @@ onMounted(() => {
 
 .search-card {
   margin-bottom: var(--space-lg);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: none;
-  background: transparent;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
 }
 
 .search-card :deep(.el-card__body) {
@@ -342,26 +342,25 @@ onMounted(() => {
 .search-card :deep(.el-input__wrapper),
 .search-card :deep(.el-select .el-input__wrapper),
 .search-card :deep(.el-date-editor) {
-  background: transparent;
-  border-radius: 0;
-  border-bottom: 1px solid var(--border-medium);
-  box-shadow: none;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
 }
 
 .search-card :deep(.el-button--primary) {
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   transition: all 0.3s ease;
 }
 
 .search-card :deep(.el-button--primary:hover) {
-  opacity: 0.85;
+  background: var(--accent-terracotta);
 }
 
 .search-card :deep(.el-button:not(.el-button--primary)) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   border-color: var(--border-light);
   color: var(--text-secondary);
   transition: all 0.3s ease;
@@ -370,15 +369,15 @@ onMounted(() => {
 .search-card :deep(.el-button:not(.el-button--primary):hover) {
   border-color: var(--text-primary);
   color: var(--text-primary);
-  background: var(--accent-bg);
+  background: var(--bg-secondary);
 }
 
 .table-card {
   margin-bottom: var(--space-lg);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: none;
-  background: transparent;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
   overflow: hidden;
 }
 
@@ -404,12 +403,12 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table) {
-  border-radius: 0;
+  border-radius: var(--radius-lg);
 }
 
 .table-card :deep(.el-table__header-wrapper th) {
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
@@ -419,7 +418,7 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table__row:hover > td) {
-  background: var(--accent-bg) !important;
+  background: var(--bg-secondary) !important;
 }
 
 .table-card :deep(.el-table__cell) {
@@ -447,16 +446,16 @@ onMounted(() => {
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   transition: all 0.3s ease;
 }
 
 .table-card :deep(.el-button--primary:hover) {
-  opacity: 0.85;
+  background: var(--accent-terracotta);
 }
 
 .table-card :deep(.el-button--danger) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   transition: all 0.3s ease;
 }
 
@@ -473,14 +472,13 @@ onMounted(() => {
 }
 
 .pagination :deep(.el-pagination .el-input__wrapper) {
-  background: var(--bg-primary);
-  border-radius: 0;
-  border-bottom: 1px solid var(--border-medium);
-  box-shadow: none;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
 }
 
 .pagination :deep(.el-pager li) {
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
@@ -499,12 +497,12 @@ onMounted(() => {
 }
 
 .comments-actions :deep(.el-button--danger) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   transition: all 0.3s ease;
 }
 
 :deep(.el-dialog) {
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -533,7 +531,7 @@ onMounted(() => {
 }
 
 :deep(.el-dialog__footer .el-button) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   transition: all 0.3s ease;
 }
 
@@ -544,7 +542,7 @@ onMounted(() => {
 }
 
 :deep(.el-dialog__footer .el-button--primary:hover) {
-  opacity: 0.85;
+  background: var(--accent-terracotta);
 }
 
 @media (max-width: 768px) {

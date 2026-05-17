@@ -171,10 +171,11 @@ onMounted(() => {
 }
 
 .search-hero {
-  background: linear-gradient(135deg, #7c2d12 0%, #9a3412 40%, #c2410c 100%);
+  background: linear-gradient(135deg, #8C9A84 0%, #C27B66 100%);
   padding: var(--space-3xl) var(--space-xl);
   position: relative;
   overflow: hidden;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 .search-hero::before {
@@ -195,7 +196,7 @@ onMounted(() => {
   left: -10%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(251, 146, 60, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -226,16 +227,16 @@ onMounted(() => {
 }
 
 .search-input-main :deep(.el-input__wrapper) {
-  border-radius: 0 !important;
-  box-shadow: 0 1px 0 0 var(--border-medium) inset !important;
-  background: transparent !important;
+  border-radius: var(--radius-md) 0 0 var(--radius-md) !important;
+  box-shadow: 0 0 0 1px var(--border-medium) inset !important;
+  background: var(--bg-secondary) !important;
   border: none;
   padding: 6px 16px;
   height: 52px;
 }
 
 .search-input-main :deep(.el-input-group__append) {
-  border-radius: 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
   border: none;
   background: var(--text-primary);
   padding: 0;
@@ -246,13 +247,13 @@ onMounted(() => {
   border: none;
   background: var(--text-primary);
   color: var(--text-inverse);
-  border-radius: 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
   padding: 0 28px;
   font-size: 15px;
 }
 
 .search-input-main :deep(.el-input-group__append .el-button:hover) {
-  opacity: 0.9;
+  background: var(--accent-terracotta);
 }
 
 .search-body {
@@ -279,7 +280,7 @@ onMounted(() => {
   color: var(--text-primary);
   margin: 0;
   display: inline-flex;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid #C27B66;
   padding-bottom: 4px;
 }
 
@@ -289,21 +290,21 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border-radius: var(--radius-md);
+  background: #8C9A84;
   color: #fff;
   flex-shrink: 0;
 }
 
 .highlight-count {
-  color: var(--accent-primary);
+  color: #C27B66;
   font-weight: 700;
 }
 
 .keyword-badge {
   font-size: 14px;
   padding: 6px 12px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .clear-icon {
@@ -313,7 +314,7 @@ onMounted(() => {
 }
 
 .clear-icon:hover {
-  color: var(--accent-primary);
+  color: #C27B66;
 }
 
 .news-row {
@@ -348,7 +349,7 @@ onMounted(() => {
   color: var(--text-primary);
   margin: 0;
   display: inline-block;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid #C27B66;
   padding-bottom: 4px;
 }
 
@@ -363,17 +364,17 @@ onMounted(() => {
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-md) var(--space-lg);
-  background: transparent;
-  box-shadow: none;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .hot-tag:hover {
-  background: var(--accent-bg);
-  border-color: var(--accent-light);
+  background: var(--bg-secondary);
+  border-color: #C27B66;
   transform: translateX(4px);
   box-shadow: var(--shadow-md);
 }
@@ -381,7 +382,7 @@ onMounted(() => {
 .hot-tag:hover .tag-arrow {
   opacity: 1;
   transform: translateX(0);
-  color: var(--accent-primary);
+  color: #C27B66;
 }
 
 .tag-rank {
@@ -390,20 +391,20 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 12px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #c2410c, #ea580c);
+  background: #C27B66;
   flex-shrink: 0;
 }
 
 .hot-tag:nth-child(2) .tag-rank {
-  background: linear-gradient(135deg, #ea580c, #f97316);
+  background: #8C9A84;
 }
 
 .hot-tag:nth-child(3) .tag-rank {
-  background: linear-gradient(135deg, #f97316, #fb923c);
+  background: #C27B66;
 }
 
 .tag-text {
@@ -433,6 +434,7 @@ onMounted(() => {
 @media (max-width: 768px) {
   .search-hero {
     padding: var(--space-xl) var(--space-md);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
   }
 
   .search-title {

@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
 .news-upload-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-lg);
+  padding: var(--space-xl);
 }
 
 .page-header {
@@ -256,16 +256,16 @@ onBeforeUnmount(() => {
   color: var(--text-primary);
   font-family: var(--font-display);
   display: inline-flex;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid var(--accent-sage);
   padding-bottom: 4px;
 }
 
 .upload-form {
-  background: transparent;
-  box-shadow: none;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
-  border-radius: 0;
-  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
 }
 
 .upload-form :deep(.el-form-item__label) {
@@ -277,21 +277,21 @@ onBeforeUnmount(() => {
 .upload-form :deep(.el-input__wrapper),
 .upload-form :deep(.el-textarea__inner),
 .upload-form :deep(.el-select .el-input__wrapper) {
-  border-radius: 0 !important;
-  box-shadow: 0 1px 0 0 var(--border-medium) inset !important;
-  background: transparent !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 0 0 1px var(--border-light) inset !important;
+  background: var(--bg-secondary) !important;
 }
 
 .upload-form :deep(.el-input__wrapper:hover),
 .upload-form :deep(.el-textarea__inner:hover),
 .upload-form :deep(.el-select .el-input__wrapper:hover) {
-  box-shadow: 0 1px 0 0 var(--accent-primary) inset !important;
+  box-shadow: 0 0 0 1px var(--accent-sage) inset !important;
 }
 
 .upload-form :deep(.el-input__wrapper.is-focus),
 .upload-form :deep(.el-textarea__inner:focus),
 .upload-form :deep(.el-select .el-input__wrapper.is-focus) {
-  box-shadow: 0 1px 0 0 var(--accent-primary) inset !important;
+  box-shadow: 0 0 0 2px var(--accent-sage) inset !important;
 }
 
 .full-width {
@@ -300,9 +300,9 @@ onBeforeUnmount(() => {
 
 .editor-wrapper {
   border: 1px solid var(--border-light);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: transparent;
+  background: var(--bg-elevated);
 }
 
 .editor-toolbar {
@@ -322,7 +322,7 @@ onBeforeUnmount(() => {
 .preview-image {
   width: 100%;
   max-height: 200px;
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
 }
 
@@ -332,18 +332,18 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   height: 160px;
-  background: transparent;
-  box-shadow: none;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-light);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--text-muted);
   gap: var(--space-sm);
   font-size: 14px;
 }
 
 .form-actions {
-  margin-top: var(--space-md);
-  padding-top: var(--space-lg);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-xl);
   border-top: 1px solid var(--border-light);
 }
 
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
   background: var(--text-primary);
   color: var(--text-inverse);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   padding: var(--space-sm) var(--space-lg);
   font-weight: 500;
   transition: all 0.3s ease;
@@ -364,7 +364,7 @@ onBeforeUnmount(() => {
 .form-actions :deep(.el-button:not(.el-button--primary)) {
   border: 1px solid var(--text-primary);
   background: transparent;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   color: var(--text-primary);
   padding: var(--space-sm) var(--space-lg);
   transition: all 0.3s ease;

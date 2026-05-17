@@ -27,12 +27,16 @@
   align-items: center;
   text-align: center;
   max-width: 480px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2xl);
 }
 
 .not-found h1 {
   font-family: var(--font-display);
   font-size: 120px;
-  color: var(--accent-primary);
+  color: var(--accent-terracotta);
   margin: 0;
   line-height: 1;
   opacity: 0.9;
@@ -41,7 +45,7 @@
 .divider {
   width: 48px;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-light));
+  background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-sage));
   margin: var(--space-md) 0;
 }
 
@@ -61,7 +65,7 @@
 }
 
 .not-found :deep(.el-button) {
-  border-radius: 0;
+  border-radius: var(--radius-full);
   padding: 12px 32px;
   font-size: 15px;
   background: var(--text-primary);
@@ -70,6 +74,6 @@
 }
 
 .not-found :deep(.el-button:hover) {
-  opacity: 0.85;
+  background: var(--accent-terracotta);
 }
 </style>

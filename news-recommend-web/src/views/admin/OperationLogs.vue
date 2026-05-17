@@ -104,10 +104,10 @@ onMounted(() => {
 
 .table-card {
   margin-bottom: var(--space-lg);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: none;
-  background: transparent;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
   overflow: hidden;
 }
 
@@ -122,12 +122,12 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table) {
-  border-radius: 0;
+  border-radius: var(--radius-lg);
 }
 
 .table-card :deep(.el-table__header-wrapper th) {
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
   font-weight: 600;
   border-bottom: 1px solid var(--border-light);
 }
@@ -137,7 +137,7 @@ onMounted(() => {
 }
 
 .table-card :deep(.el-table__row:hover > td) {
-  background: var(--accent-bg) !important;
+  background: var(--bg-secondary) !important;
 }
 
 .table-card :deep(.el-table__cell) {
@@ -180,14 +180,13 @@ onMounted(() => {
 }
 
 .pagination :deep(.el-pagination .el-input__wrapper) {
-  background: var(--bg-primary);
-  border-radius: 0;
-  border-bottom: 1px solid var(--border-medium);
-  box-shadow: none;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
 }
 
 .pagination :deep(.el-pager li) {
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }

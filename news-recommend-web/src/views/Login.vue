@@ -162,8 +162,8 @@ onMounted(() => {
 .brand-icon {
   width: 64px;
   height: 64px;
-  border-radius: 0;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border-radius: var(--radius-lg);
+  background: var(--accent-sage);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,10 +230,9 @@ onMounted(() => {
   width: 100%;
   max-width: 420px;
   padding: var(--space-2xl);
-  background: transparent;
-  border-radius: 0;
-  border: 1px solid var(--border-light);
-  box-shadow: none;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   position: relative;
 }
 
@@ -248,9 +247,6 @@ onMounted(() => {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: var(--space-xs);
-  display: inline-block;
-  border-bottom: 2px solid var(--accent-primary);
-  padding-bottom: 4px;
 }
 
 .card-header p {
@@ -259,10 +255,9 @@ onMounted(() => {
 }
 
 .login-form :deep(.el-input__wrapper) {
-  box-shadow: none !important;
-  border-bottom: 1px solid var(--border-medium);
-  border-radius: 0;
-  background: transparent;
+  box-shadow: 0 0 0 1px var(--border-light) inset !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-secondary) !important;
   padding: 4px 12px;
 }
 
@@ -279,7 +274,7 @@ onMounted(() => {
 
 .login-btn {
   width: 100%;
-  border-radius: 0;
+  border-radius: var(--radius-full);
   font-size: 16px;
   height: 48px;
   font-weight: 600;
@@ -288,7 +283,7 @@ onMounted(() => {
   border: none;
 }
 .login-btn:hover {
-  opacity: 0.9;
+  background: var(--accent-terracotta);
 }
 
 .register-link {
@@ -299,7 +294,7 @@ onMounted(() => {
 }
 
 .register-link a {
-  color: var(--accent-primary);
+  color: var(--accent-terracotta);
   font-weight: 600;
   cursor: pointer;
   margin-left: 4px;
