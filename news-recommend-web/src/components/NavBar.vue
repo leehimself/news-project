@@ -22,6 +22,11 @@
       </div>
 
       <div class="navbar-right">
+        <button class="theme-toggle-btn" @click="toggleDark" title="切换主题">
+          <el-icon v-if="isDark"><Sunny /></el-icon>
+          <el-icon v-else><Moon /></el-icon>
+        </button>
+
         <template v-if="authStore.isLoggedIn">
           <el-dropdown trigger="click" @command="handleCommand">
             <div class="user-area">
@@ -65,23 +70,50 @@
           </el-dropdown>
         </template>
         <template v-else>
-          <button class="btn-ghost" @click="$router.push('/login')">登录</button>
-          <button class="btn-primary" @click="$router.push('/register')">注册</button>
+          <button class="btn-ghost desktop-auth" @click="$router.push('/login')">登录</button>
+          <button class="btn-primary desktop-auth" @click="$router.push('/register')">注册</button>
         </template>
+
+        <button class="hamburger-btn" @click="mobileMenuOpen = !mobileMenuOpen" v-if="isMobile">
+          <el-icon :size="24"><Menu /></el-icon>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" v-if="isMobile && mobileMenuOpen">
+      <template v-if="authStore.isLoggedIn">
+        <a class="mobile-nav-link" :class="{ active: $route.path === '/home' }" @click="navigate('/home')">首页</a>
+        <a class="mobile-nav-link" :class="{ active: $route.path === '/search' }" @click="navigate('/search')">搜索</a>
+        <a class="mobile-nav-link" :class="{ active: $route.path === '/categories' }" @click="navigate('/categories')">分类</a>
+        <a class="mobile-nav-link" :class="{ active: $route.path === '/favorites' }" @click="navigate('/favorites')">收藏</a>
+        <a class="mobile-nav-link" :class="{ active: $route.path === '/publish' || $route.path === '/admin/news/upload' }" @click="navigate(authStore.isAdmin ? '/admin/news/upload' : '/publish')">发布</a>
+        <a v-if="authStore.isAdmin" class="mobile-nav-link admin" :class="{ active: $route.path === '/admin' }" @click="navigate('/admin')">管理</a>
+        <a class="mobile-nav-link" @click="navigate('/profile')">个人中心</a>
+        <a class="mobile-nav-link logout" @click="handleLogout(); mobileMenuOpen = false">退出登录</a>
+      </template>
+      <template v-else>
+        <a class="mobile-nav-link" @click="navigate('/login')">登录</a>
+        <a class="mobile-nav-link" @click="navigate('/register')">注册</a>
+      </template>
     </div>
   </nav>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { TrendCharts, User, ArrowDown, ArrowRight, SwitchButton } from '@element-plus/icons-vue'
+import { TrendCharts, User, ArrowDown, ArrowRight, SwitchButton, Moon, Sunny, Menu } from '@element-plus/icons-vue'
 import { useAuthStore } from '../stores/auth'
 import { getAvatarUrl } from '../utils/formatters'
+import { useMobile } from '../composables/useMobile.js'
+import { useDarkMode } from '../composables/useDarkMode.js'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { isMobile } = useMobile()
+const { isDark, toggle: toggleDark } = useDarkMode()
+const mobileMenuOpen = ref(false)
 
 const avatarUrl = computed(() => getAvatarUrl(authStore.avatar))
 
@@ -96,6 +128,11 @@ const handleCommand = (command) => {
   } else if (command === 'logout') {
     handleLogout()
   }
+}
+
+const navigate = (path) => {
+  mobileMenuOpen.value = false
+  router.push(path)
 }
 </script>
 
@@ -405,6 +442,94 @@ const handleCommand = (command) => {
   color: #C27B66;
 }
 
+.theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #E6E2DA;
+  background: transparent;
+  color: #8C9A84;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: #F2F0EB;
+  color: #2D3A31;
+}
+
+.hamburger-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #8C9A84;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 4px;
+}
+
+.hamburger-btn:hover {
+  background: #F2F0EB;
+  color: #2D3A31;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  background: #F9F8F4;
+  border-bottom: 1px solid #E6E2DA;
+  box-shadow: 0 4px 6px -1px rgba(45, 58, 49, 0.05);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99;
+}
+
+.mobile-nav-link {
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #8C9A84;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: #2D3A31;
+  background: #F2F0EB;
+}
+
+.mobile-nav-link.admin {
+  color: #C27B66;
+}
+
+.mobile-nav-link.admin:hover,
+.mobile-nav-link.admin.active {
+  background: rgba(194, 123, 102, 0.08);
+}
+
+.mobile-nav-link.logout {
+  color: #C27B66;
+}
+
+.mobile-nav-link.logout:hover {
+  background: rgba(194, 123, 102, 0.08);
+}
+
 @media (max-width: 768px) {
   .navbar-inner {
     padding: 0 var(--space-md);
@@ -413,6 +538,9 @@ const handleCommand = (command) => {
     display: none;
   }
   .username {
+    display: none;
+  }
+  .desktop-auth {
     display: none;
   }
 }

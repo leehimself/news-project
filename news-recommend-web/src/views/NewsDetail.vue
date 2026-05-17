@@ -461,4 +461,18 @@ onMounted(() => {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+@media (max-width: 768px) {
+  .news-detail { padding: 16px !important; }
+  .el-row { display: flex; flex-direction: column; }
+  .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
+  .detail-card { padding: 20px; }
+  .header h1 { font-size: 1.75rem !important; }
+  .actions { flex-wrap: wrap; gap: 8px; }
+  .actions :deep(.el-button) { flex: 1; min-width: 80px; }
+  .related-card { position: static; margin-top: 24px; }
+  img { width: 100%; height: auto; }
+  .el-card { margin-bottom: 16px; }
+  .el-table { overflow-x: auto; }
+}
 </style>

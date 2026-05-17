@@ -633,5 +633,12 @@ onMounted(() => {
   .info-row {
     flex-wrap: wrap;
   }
+  .el-row { display: flex; flex-direction: column; }
+  .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  img { width: 100%; height: auto; }
+  .el-card { margin-bottom: 16px; }
+  .el-table { overflow-x: auto; }
 }
 </style>

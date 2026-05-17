@@ -320,6 +320,14 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   .section-title {
     font-size: 20px;
   }
+  .featured-content { padding: var(--space-lg) var(--space-md); }
+  .featured-summary { font-size: 14px; -webkit-line-clamp: 2; }
+  .featured-meta { gap: var(--space-md); flex-wrap: wrap; }
+  .hot-section { margin-bottom: var(--space-2xl); }
+  .news-section { margin-bottom: var(--space-2xl); }
+  .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
+  .el-row { display: flex; flex-direction: column; }
+  img { width: 100%; height: auto; }
 }
 
 @media (prefers-reduced-motion) {

@@ -194,4 +194,17 @@ onMounted(async () => {
   transform: translateX(-8px);
   transition: all 0.3s ease;
 }
+
+@media (max-width: 768px) {
+  .categories-page { padding: 16px !important; }
+  .el-row { display: flex; flex-direction: column; }
+  .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  img { width: 100%; height: auto; }
+  .el-card { margin-bottom: 16px; }
+  .el-table { overflow-x: auto; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .page-hero h1 { font-size: 22px; }
+}
 </style>

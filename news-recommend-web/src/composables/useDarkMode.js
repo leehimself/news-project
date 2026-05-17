@@ -1,30 +1,33 @@
-import { ref, watch, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 
-const isDark = ref(false)
+const STORAGE_KEY = 'dark-mode'
 
 export function useDarkMode() {
-  onMounted(() => {
-    const saved = localStorage.getItem('theme')
-    if (saved) {
-      isDark.value = saved === 'dark'
+  const isDark = ref(false)
+
+  const apply = (dark) => {
+    isDark.value = dark
+    const html = document.documentElement
+    if (dark) {
+      html.classList.add('dark')
     } else {
-      isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+      html.classList.remove('dark')
     }
-    applyTheme(isDark.value)
-  })
-
-  watch(isDark, (dark) => {
-    applyTheme(dark)
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  })
-
-  function toggle() {
-    isDark.value = !isDark.value
+    localStorage.setItem(STORAGE_KEY, dark ? '1' : '0')
   }
 
-  return { isDark, toggle }
-}
+  const toggle = () => {
+    apply(!isDark.value)
+  }
 
-function applyTheme(dark) {
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+  onMounted(() => {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored !== null) {
+      apply(stored === '1')
+    } else {
+      apply(window.matchMedia('(prefers-color-scheme: dark)').matches)
+    }
+  })
+
+  return { isDark, toggle }
 }
