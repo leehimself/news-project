@@ -107,9 +107,7 @@ const handleCommand = (command) => {
   right: 0;
   z-index: 100;
   height: var(--navbar-height);
-  background: rgba(250, 248, 245, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--bg-primary);
   border-bottom: 1px solid rgba(231, 229, 228, 0.6);
 }
 
@@ -134,13 +132,11 @@ const handleCommand = (command) => {
 .logo-icon {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: var(--text-primary);
+  color: var(--text-inverse);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
 }
 
 .logo-text {
@@ -158,25 +154,25 @@ const handleCommand = (command) => {
 }
 
 .nav-link {
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
+  padding: 8px 16px 6px;
+  border-radius: 0;
   font-size: 15px;
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition-fast);
   text-decoration: none;
-  position: relative;
+  border-bottom: 2px solid transparent;
 }
 
 .nav-link:hover {
-  color: var(--accent-primary);
-  background: var(--accent-bg);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-primary);
 }
 
 .nav-link.active {
-  color: var(--accent-primary);
-  background: var(--accent-bg);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-primary);
 }
 
 .nav-link.admin {
@@ -184,7 +180,7 @@ const handleCommand = (command) => {
 }
 .nav-link.admin:hover,
 .nav-link.admin.active {
-  background: rgba(99, 102, 241, 0.08);
+  border-bottom: 2px solid var(--cat-world);
 }
 
 .navbar-right {
@@ -195,8 +191,8 @@ const handleCommand = (command) => {
 
 .btn-ghost {
   padding: 8px 20px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
+  border-radius: 0;
+  border: 1px solid var(--text-primary);
   background: transparent;
   color: var(--text-secondary);
   font-size: 14px;
@@ -205,26 +201,23 @@ const handleCommand = (command) => {
   transition: all var(--transition-fast);
 }
 .btn-ghost:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background: var(--accent-bg);
+  background: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .btn-primary {
   padding: 8px 20px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   border: none;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
-  color: white;
+  background: var(--text-primary);
+  color: var(--text-inverse);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all var(--transition-fast);
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
 }
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.35);
+  opacity: 0.9;
 }
 
 .user-area {
@@ -233,7 +226,7 @@ const handleCommand = (command) => {
   gap: var(--space-sm);
   cursor: pointer;
   padding: 4px 12px 4px 4px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   transition: background var(--transition-fast);
 }
 .user-area:hover {
@@ -241,14 +234,14 @@ const handleCommand = (command) => {
 }
 
 .user-avatar {
-  border: 2px solid var(--bg-elevated);
-  box-shadow: var(--shadow-sm);
+  border-radius: 0;
+  border: none;
 }
 
 .avatar-placeholder {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
   background: var(--bg-secondary);
   display: flex;
   align-items: center;
@@ -276,7 +269,7 @@ const handleCommand = (command) => {
 }
 
 :deep(.el-dropdown__popper) {
-  border-radius: var(--radius-lg) !important;
+  border-radius: 0 !important;
   box-shadow: var(--shadow-xl) !important;
   border: 1px solid var(--border-light) !important;
   padding: 0 !important;
@@ -289,7 +282,7 @@ const handleCommand = (command) => {
 .user-dropdown-panel {
   width: 260px;
   background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -298,10 +291,11 @@ const handleCommand = (command) => {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-xl);
-  background: linear-gradient(135deg, rgba(194, 65, 12, 0.06), rgba(234, 88, 12, 0.03));
+  background: var(--bg-secondary);
 }
 
 .dropdown-avatar {
+  border-radius: 0;
   border: 2px solid white;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
@@ -309,7 +303,7 @@ const handleCommand = (command) => {
 .dropdown-avatar-placeholder {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 0;
   background: white;
   display: flex;
   align-items: center;
@@ -340,7 +334,7 @@ const handleCommand = (command) => {
   font-weight: 500;
   background: var(--accent-bg);
   padding: 2px 8px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   align-self: flex-start;
 }
 
@@ -362,7 +356,7 @@ const handleCommand = (command) => {
   align-items: center;
   gap: var(--space-md);
   padding: 12px var(--space-md);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
   position: relative;
@@ -374,7 +368,7 @@ const handleCommand = (command) => {
 .item-icon {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;

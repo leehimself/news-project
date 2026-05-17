@@ -1,4 +1,10 @@
 <template>
+  <div class="grid-lines">
+    <div class="grid-line" style="left:5%"></div>
+    <div class="grid-line" style="left:33.33%"></div>
+    <div class="grid-line" style="left:66.66%"></div>
+    <div class="grid-line" style="left:95%"></div>
+  </div>
   <div id="app">
     <NavBar v-if="showNavBar" />
     <div class="main-content" :class="{ 'with-nav': showNavBar }">
@@ -51,5 +57,21 @@ body {
 
 .main-content {
   min-height: 100vh;
+}
+</style>
+
+<style scoped>
+.grid-lines { display: none; }
+@media (min-width: 1024px) {
+  .grid-lines { display: block; }
+  .grid-line {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 1px;
+    background: rgba(26, 26, 26, 0.10);
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 </style>
