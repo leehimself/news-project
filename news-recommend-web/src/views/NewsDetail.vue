@@ -104,6 +104,10 @@ const fetchNews = async () => {
   }
 }
 
+watch(() => route.params.id, (newId) => {
+  if (newId) fetchNews()
+})
+
 const initHlsVideos = () => {
   if (typeof Hls === 'undefined') return
   document.querySelectorAll('video[data-hls]').forEach(video => {
@@ -204,7 +208,13 @@ const handleShare = async () => {
   news.value.shareCount++
   try {
     await shareNews(news.value.id)
-    ElMessage.success('分享链接已复制')
+    const url = window.location.origin + '/news/' + news.value.id
+    try {
+      await navigator.clipboard.writeText(url)
+      ElMessage.success('分享链接已复制')
+    } catch {
+      ElMessage.success('分享成功')
+    }
   } catch (e) {
     news.value.shareCount = prevCount
     ElMessage.error('分享失败')

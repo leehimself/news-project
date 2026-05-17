@@ -13,7 +13,7 @@ const routes = [
   { path: '/favorites', name: 'Favorites',  component: () => import('../views/Favorites.vue'),  meta: { requiresAuth: true } },
   { path: '/admin',            name: 'Admin',      component: () => import('../views/Admin.vue'),      meta: { requiresAuth: true, requiresAdmin: true } },
   { path: '/admin/news/upload', name: 'NewsUpload', component: () => import('../views/admin/NewsUpload.vue'), meta: { requiresAuth: true, requiresAdmin: true } },
-  { path: '/:pathMatch(.*)*', name: 'NotFound', redirect: '/home' }
+  { path: '/:pathMatch(.*)*', name: 'NotFound', component: () => import('../views/NotFound.vue') }
 ]
 
 const router = createRouter({

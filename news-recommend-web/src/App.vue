@@ -2,12 +2,7 @@
   <div id="app">
     <NavBar v-if="showNavBar" />
     <div class="main-content" :class="{ 'with-nav': showNavBar }">
-      <router-view v-slot="{ Component }">
-        <keep-alive>
-          <component :is="Component" v-if="$route.meta.keepAlive" />
-        </keep-alive>
-        <component :is="Component" v-if="!$route.meta.keepAlive" />
-      </router-view>
+      <router-view />
     </div>
   </div>
 </template>
