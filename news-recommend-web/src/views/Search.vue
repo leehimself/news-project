@@ -28,42 +28,134 @@
             </template>
           </el-input>
         </div>
+        <div v-if="searchHistory.length > 0 && !searched" class="search-history">
+          <span class="history-label">最近搜索</span>
+          <div class="history-tags">
+            <el-tag
+              v-for="tag in searchHistory"
+              :key="tag"
+              size="small"
+              class="history-tag"
+              @click="searchByKeyword(tag)"
+            >
+              {{ tag }}
+            </el-tag>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="search-body">
       <template v-if="searched">
-        <div class="results-header">
-          <div class="results-info">
-            <h2>
-              <span class="icon-badge"><el-icon><Document /></el-icon></span>
-              找到 <span class="highlight-count">{{ newsList.length }}</span> 条相关结果
-            </h2>
-            <el-tag v-if="currentKeyword" type="info" effect="plain" size="large" class="keyword-badge">
-              {{ currentKeyword }}
-              <el-icon class="clear-icon" @click="clearSearch"><Close /></el-icon>
-            </el-tag>
-          </div>
-        </div>
-
-        <div class="news-grid" v-loading="loading">
-          <transition-group name="news-list" tag="div" class="news-row">
-            <div
-              v-for="news in newsList"
-              :key="news.id"
-              class="news-item"
-            >
-              <NewsCard :news="news" @click="goToDetail(news.id)" />
+        <div class="results-layout">
+          <div class="results-main">
+            <div class="results-header">
+              <div class="results-info">
+                <h2>
+                  <span class="icon-badge"><el-icon><Document /></el-icon></span>
+                  找到 <span class="highlight-count">{{ filteredNewsList.length }}</span> 条关于'{{ currentKeyword }}'的结果
+                </h2>
+                <el-tag v-if="currentKeyword" type="info" effect="plain" size="large" class="keyword-badge">
+                  {{ currentKeyword }}
+                  <el-icon class="clear-icon" @click="clearSearch"><Close /></el-icon>
+                </el-tag>
+              </div>
             </div>
-          </transition-group>
 
-          <el-empty
-            v-if="!loading && newsList.length === 0"
-            description="未找到相关新闻，试试其他关键词"
-            :image-size="120"
-          >
-            <el-button type="primary" @click="clearSearch">返回热门搜索</el-button>
-          </el-empty>
+            <div class="timeline-results" v-loading="loading">
+              <Timeline v-if="filteredNewsList.length > 0" :items="filteredNewsList" dateField="publishTime">
+                <template #default="{ items }">
+                  <div v-for="news in items" :key="news.id" class="news-item">
+                    <NewsCard :news="news" @click="goToDetail(news.id)" />
+                  </div>
+                </template>
+              </Timeline>
+
+              <div v-else-if="!loading && filteredNewsList.length === 0" class="no-results">
+                <el-empty description="未找到相关内容" :image-size="120" />
+                <p class="no-results-hint">猜你想搜：</p>
+                <div class="guess-tags">
+                  <el-tag
+                    v-for="tag in hotKeywords.slice(0, 5)"
+                    :key="tag"
+                    class="guess-tag"
+                    @click="searchByKeyword(tag)"
+                  >
+                    {{ tag }}
+                  </el-tag>
+                </div>
+                <div class="popular-recommend" v-if="popularRecommendations.length">
+                  <h3>热门推荐</h3>
+                  <div class="popular-grid">
+                    <NewsCard
+                      v-for="news in popularRecommendations"
+                      :key="news.id"
+                      :news="news"
+                      @click="goToDetail(news.id)"
+                    />
+                  </div>
+                </div>
+                <div class="no-results-action">
+                  <el-button type="primary" @click="clearSearch">返回热门搜索</el-button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="results-sidebar">
+            <div class="sidebar-section filters-section">
+              <h3 class="sidebar-title">
+                <el-icon><Filter /></el-icon> 筛选
+              </h3>
+              <div class="filter-group">
+                <label>分类</label>
+                <el-select v-model="filterCategory" placeholder="全部分类" size="small" style="width: 100%">
+                  <el-option label="全部分类" value="" />
+                  <el-option label="科技" value="科技" />
+                  <el-option label="财经" value="财经" />
+                  <el-option label="体育" value="体育" />
+                  <el-option label="娱乐" value="娱乐" />
+                  <el-option label="国际" value="国际" />
+                </el-select>
+              </div>
+              <div class="filter-group">
+                <label>时间</label>
+                <el-radio-group v-model="filterTime" size="small">
+                  <el-radio-button label="">全部</el-radio-button>
+                  <el-radio-button label="1d">1天内</el-radio-button>
+                  <el-radio-button label="1w">1周内</el-radio-button>
+                  <el-radio-button label="1m">1月内</el-radio-button>
+                  <el-radio-button label="1y">1年内</el-radio-button>
+                </el-radio-group>
+              </div>
+              <div class="filter-group">
+                <label>排序</label>
+                <el-radio-group v-model="sortOrder" size="small">
+                  <el-radio-button label="relevance">相关度</el-radio-button>
+                  <el-radio-button label="time">时间</el-radio-button>
+                  <el-radio-button label="hot">热度</el-radio-button>
+                </el-radio-group>
+              </div>
+            </div>
+
+            <div class="sidebar-section hot-section">
+              <h3 class="sidebar-title">
+                <el-icon><TrendCharts /></el-icon> 热门趋势
+              </h3>
+              <div class="hot-list">
+                <div
+                  v-for="(tag, index) in hotKeywords.slice(0, 10)"
+                  :key="tag"
+                  class="hot-list-item"
+                  @click="searchByKeyword(tag)"
+                >
+                  <span class="hot-rank" :class="{ top: index < 3 }">{{ index + 1 }}</span>
+                  <span class="hot-text">{{ tag }}</span>
+                  <el-icon class="hot-arrow"><ArrowRight /></el-icon>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </template>
 
@@ -94,11 +186,12 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { Search, Document, TrendCharts, ArrowRight, Close } from '@element-plus/icons-vue'
-import { searchNews } from '../api/news'
+import { Search, Document, TrendCharts, ArrowRight, Close, Filter } from '@element-plus/icons-vue'
+import { searchNews, getHotNews } from '../api/news'
 import NewsCard from '../components/NewsCard.vue'
+import Timeline from '../components/Timeline.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -108,7 +201,71 @@ const newsList = ref([])
 const loading = ref(false)
 const searched = ref(false)
 
+const filterCategory = ref('')
+const filterTime = ref('')
+const sortOrder = ref('relevance')
+const popularRecommendations = ref([])
+const searchHistory = ref([])
+
 const hotKeywords = ['人工智能', '新能源', '世界杯', '科技', '财经', '娱乐', 'GPT', '经济', 'NBA']
+
+const loadSearchHistory = () => {
+  try {
+    const raw = localStorage.getItem('searchHistory')
+    if (raw) searchHistory.value = JSON.parse(raw)
+  } catch (e) {
+    searchHistory.value = []
+  }
+}
+
+const saveSearchHistory = () => {
+  try {
+    localStorage.setItem('searchHistory', JSON.stringify(searchHistory.value))
+  } catch (e) {}
+}
+
+const addToHistory = (term) => {
+  if (!term) return
+  const idx = searchHistory.value.indexOf(term)
+  if (idx > -1) searchHistory.value.splice(idx, 1)
+  searchHistory.value.unshift(term)
+  if (searchHistory.value.length > 8) searchHistory.value.pop()
+  saveSearchHistory()
+}
+
+const loadPopularRecommendations = async () => {
+  try {
+    const res = await getHotNews(6)
+    popularRecommendations.value = res.data || []
+  } catch (e) {
+    popularRecommendations.value = []
+  }
+}
+
+const filteredNewsList = computed(() => {
+  let list = [...newsList.value]
+  if (filterCategory.value) {
+    list = list.filter(n => n.category === filterCategory.value || (n.tags && n.tags.includes(filterCategory.value)))
+  }
+  if (filterTime.value) {
+    const now = Date.now()
+    const msMap = { '1d': 86400000, '1w': 604800000, '1m': 2592000000, '1y': 31536000000 }
+    const ms = msMap[filterTime.value] || 0
+    if (ms) {
+      list = list.filter(n => {
+        const t = n.publishTime || n.createTime
+        if (!t) return false
+        return now - new Date(t).getTime() <= ms
+      })
+    }
+  }
+  if (sortOrder.value === 'time') {
+    list.sort((a, b) => new Date(b.publishTime || b.createTime || 0) - new Date(a.publishTime || a.createTime || 0))
+  } else if (sortOrder.value === 'hot') {
+    list.sort((a, b) => (b.readCount || b.likeCount || 0) - (a.readCount || a.likeCount || 0))
+  }
+  return list
+})
 
 const doSearch = async (kw) => {
   const term = typeof kw === 'string' ? kw : keyword.value
@@ -123,6 +280,7 @@ const doSearch = async (kw) => {
   try {
     const res = await searchNews(trimmed)
     newsList.value = res.data || []
+    addToHistory(trimmed)
   } catch (e) {
     console.error(e)
     newsList.value = []
@@ -140,6 +298,9 @@ const clearSearch = () => {
   currentKeyword.value = ''
   newsList.value = []
   searched.value = false
+  filterCategory.value = ''
+  filterTime.value = ''
+  sortOrder.value = 'relevance'
 }
 
 const goToDetail = (id) => {
@@ -156,6 +317,8 @@ watch(
 )
 
 onMounted(() => {
+  loadSearchHistory()
+  loadPopularRecommendations()
   if (route.query.keyword) {
     doSearch(route.query.keyword)
   }
@@ -256,8 +419,54 @@ onMounted(() => {
   background: var(--accent-terracotta);
 }
 
+.search-history {
+  margin-top: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.history-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.history-tags {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.history-tag {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+}
+
+.history-tag:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 .search-body {
   padding: var(--space-xl);
+}
+
+.results-layout {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.results-main {
+  flex: 0 0 70%;
+  max-width: 70%;
+}
+
+.results-sidebar {
+  flex: 0 0 30%;
+  max-width: 30%;
 }
 
 .results-header {
@@ -272,14 +481,13 @@ onMounted(() => {
 }
 
 .results-info h2 {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   font-family: var(--font-display);
   font-size: 20px;
   color: var(--text-primary);
   margin: 0;
-  display: inline-flex;
   border-bottom: 2px solid #C27B66;
   padding-bottom: 4px;
 }
@@ -317,23 +525,131 @@ onMounted(() => {
   color: #C27B66;
 }
 
-.news-row {
+.timeline-results {
+  min-height: 200px;
+}
+
+.no-results {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+}
+
+.no-results-hint {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.guess-tags {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.guess-tag {
+  cursor: pointer;
+}
+
+.popular-recommend {
+  margin-bottom: var(--space-xl);
+}
+
+.popular-recommend h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  text-align: left;
+}
+
+.popular-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
-.news-item {
-  width: 100%;
+.sidebar-section {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-sm);
 }
 
-.news-list-enter-active {
-  transition: all 0.4s ease;
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-md);
+  border-bottom: 2px solid #C27B66;
+  padding-bottom: 4px;
 }
 
-.news-list-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
+.filter-group {
+  margin-bottom: var(--space-md);
+}
+
+.filter-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.hot-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hot-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hot-list-item:hover {
+  background: var(--bg-secondary);
+}
+
+.hot-rank {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.hot-rank.top {
+  color: #fff;
+  background: #C27B66;
+}
+
+.hot-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.hot-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .section-header {
@@ -422,10 +738,17 @@ onMounted(() => {
 }
 
 @media (max-width: 1024px) {
-  .news-row {
+  .results-layout {
+    flex-direction: column;
+  }
+  .results-main,
+  .results-sidebar {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .popular-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
   .hot-tags {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -445,10 +768,6 @@ onMounted(() => {
     padding: var(--space-md);
   }
 
-  .news-row {
-    grid-template-columns: 1fr;
-  }
-
   .hot-tags {
     grid-template-columns: 1fr;
   }
@@ -457,6 +776,11 @@ onMounted(() => {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .popular-grid {
+    grid-template-columns: 1fr;
+  }
+
   .el-row { display: flex; flex-direction: column; }
   .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
   h1 { font-size: 1.75rem !important; }

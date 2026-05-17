@@ -55,6 +55,79 @@
         </el-header>
 
         <el-main class="admin-main">
+          <div v-if="activeMenu !== 'home'" class="dashboard-overview">
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #E8F0E4; color: #5A7A52;">
+                  <el-icon :size="24"><Document /></el-icon>
+                </div>
+                <div class="stat-body">
+                  <div class="stat-value">{{ stats.todayNews }}</div>
+                  <div class="stat-label">今日新增文章</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #F5E6E0; color: #A05E4A;">
+                  <el-icon :size="24"><TrendCharts /></el-icon>
+                </div>
+                <div class="stat-body">
+                  <div class="stat-value">{{ stats.totalNews }}</div>
+                  <div class="stat-label">总文章数</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #E4F0E8; color: #4A7A62;">
+                  <el-icon :size="24"><User /></el-icon>
+                </div>
+                <div class="stat-body">
+                  <div class="stat-value">{{ stats.totalUsers }}</div>
+                  <div class="stat-label">总用户数</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #F0E8E4; color: #8B6E5E;">
+                  <el-icon :size="24"><View /></el-icon>
+                </div>
+                <div class="stat-body">
+                  <div class="stat-value">{{ stats.todayActive }}</div>
+                  <div class="stat-label">今日活跃用户</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <h3 class="section-title">快速操作</h3>
+              <div class="action-buttons">
+                <el-button type="primary" size="large" @click="handleQuickAction('upload')">
+                  <el-icon><Upload /></el-icon>
+                  上传新闻
+                </el-button>
+                <el-button type="warning" size="large" @click="handleQuickAction('users')">
+                  <el-icon><User /></el-icon>
+                  管理用户
+                </el-button>
+                <el-button size="large" @click="handleQuickAction('logs')">
+                  <el-icon><List /></el-icon>
+                  查看日志
+                </el-button>
+              </div>
+            </div>
+
+            <div class="recent-activity">
+              <h3 class="section-title">最近动态</h3>
+              <el-timeline>
+                <el-timeline-item
+                  v-for="(activity, index) in recentActivities"
+                  :key="index"
+                  :type="activity.type"
+                  :timestamp="activity.time"
+                >
+                  {{ activity.content }}
+                </el-timeline-item>
+              </el-timeline>
+            </div>
+          </div>
+
           <component :is="currentComponent" v-if="currentComponent" />
         </el-main>
       </el-container>
@@ -66,7 +139,7 @@
 import { ref, computed, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { Setting, Document, User, List, HomeFilled, ArrowDown } from '@element-plus/icons-vue'
+import { Setting, Document, User, List, HomeFilled, ArrowDown, TrendCharts, View, Upload } from '@element-plus/icons-vue'
 import NewsManagement from './admin/NewsManagement.vue'
 import UserManagement from './admin/UserManagement.vue'
 import OperationLogs from './admin/OperationLogs.vue'
@@ -75,6 +148,21 @@ const router = useRouter()
 const authStore = useAuthStore()
 const activeMenu = ref('news')
 const currentComponent = shallowRef(NewsManagement)
+
+const stats = ref({
+  todayNews: 12,
+  totalNews: 2847,
+  totalUsers: 1563,
+  todayActive: 89
+})
+
+const recentActivities = ref([
+  { content: '管理员发布了新文章《人工智能发展趋势报告》', time: '10分钟前', type: 'primary' },
+  { content: '用户 "zhangsan" 注册了账号', time: '1小时前', type: 'success' },
+  { content: '批量删除了3篇违规新闻', time: '3小时前', type: 'warning' },
+  { content: '系统每日自动备份完成', time: '6小时前', type: 'info' },
+  { content: '管理员更新了用户权限配置', time: '昨天', type: 'primary' }
+])
 
 const currentMenuTitle = computed(() => {
   const titles = {
@@ -111,6 +199,20 @@ const handleCommand = (command) => {
     router.push('/login')
   } else if (command === 'profile') {
     router.push('/profile')
+  }
+}
+
+const handleQuickAction = (action) => {
+  switch (action) {
+    case 'upload':
+      router.push('/news/create')
+      break
+    case 'users':
+      handleMenuSelect('users')
+      break
+    case 'logs':
+      handleMenuSelect('logs')
+      break
   }
 }
 </script>
@@ -232,6 +334,124 @@ const handleCommand = (command) => {
   background: var(--bg-primary);
 }
 
+.dashboard-overview {
+  margin-bottom: var(--space-xl);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.quick-actions {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-md);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.action-buttons :deep(.el-button) {
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+.action-buttons :deep(.el-button--primary) {
+  background: var(--text-primary);
+  border: none;
+  color: var(--text-inverse);
+}
+
+.action-buttons :deep(.el-button--primary:hover) {
+  background: var(--accent-terracotta);
+}
+
+.action-buttons :deep(.el-button--warning) {
+  border-radius: var(--radius-full);
+}
+
+.recent-activity {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.recent-activity :deep(.el-timeline-item__node) {
+  background-color: var(--accent-sage);
+}
+
+.recent-activity :deep(.el-timeline-item__timestamp) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .admin-sidebar {
     width: 64px !important;
@@ -263,9 +483,19 @@ const handleCommand = (command) => {
     padding: 16px;
     margin-left: 0 !important;
   }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
   .admin-sidebar {
     display: none;
   }
+
   .el-row { display: flex; flex-direction: column; }
   .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
   h1 { font-size: 1.75rem !important; }

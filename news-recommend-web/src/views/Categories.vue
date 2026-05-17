@@ -1,36 +1,29 @@
 <template>
   <div class="categories-page">
     <div class="page-hero">
-      <h1>
-        <span class="icon-badge"><el-icon :size="28"><Menu /></el-icon></span>
-        分类浏览
-      </h1>
-      <p>选择你感兴趣的新闻分类</p>
+      <h1>探索栏目</h1>
+      <p class="hero-subtitle">每一个栏目，都是一扇通往世界的门</p>
     </div>
 
     <div class="categories-grid" v-loading="loading">
       <div
         v-for="cat in categories"
         :key="cat.id"
-        class="category-card"
+        class="category-cover"
         :class="getClassByCategory(cat.name)"
         @click="goToCategory(cat.id)"
       >
-        <div class="card-icon">
-          <el-icon :size="40">
-            <Monitor v-if="cat.name === '科技'" />
-            <Money v-else-if="cat.name === '财经'" />
-            <Football v-else-if="cat.name === '体育'" />
-            <Film v-else-if="cat.name === '娱乐'" />
-            <Promotion v-else-if="cat.name === '国际'" />
-            <Document v-else />
-          </el-icon>
+        <div class="cover-image-wrapper">
+          <img :src="getDefaultCover(cat.id)" class="cover-image" loading="lazy" />
+          <div class="cover-overlay" />
         </div>
-        <div class="card-body">
-          <h3>{{ cat.name }}</h3>
-          <p>{{ cat.description || '浏览最新' + cat.name + '资讯' }}</p>
+        <div class="cover-content">
+          <h3 class="cover-name">{{ cat.name }}</h3>
+          <p class="cover-count">{{ getArticleCount(cat.name) }} 篇文章</p>
+          <p class="cover-desc">{{ getCategoryDescription(cat.name) }}</p>
         </div>
-        <div class="card-arrow">
+        <div class="cover-action">
+          <span>进入栏目</span>
           <el-icon><ArrowRight /></el-icon>
         </div>
       </div>
@@ -43,8 +36,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Menu, Monitor, Money, Football, Film, Promotion, Document, ArrowRight } from '@element-plus/icons-vue'
+import { ArrowRight } from '@element-plus/icons-vue'
 import { getCategoryList } from '../api/category'
+import { getDefaultCover } from '../constants/categories'
 
 const router = useRouter()
 const categories = ref([])
@@ -53,6 +47,22 @@ const loading = ref(false)
 const getClassByCategory = (name) => {
   const map = { '科技': 'tech', '财经': 'finance', '体育': 'sports', '娱乐': 'entertainment', '国际': 'world' }
   return map[name] || 'default'
+}
+
+const getCategoryDescription = (name) => {
+  const map = {
+    '科技': '前沿技术、人工智能与数字未来',
+    '财经': '市场脉搏、投资洞见与商业趋势',
+    '体育': '赛场风云、运动激情与冠军时刻',
+    '娱乐': '影视音乐、明星动态与文化潮流',
+    '国际': '全球视野、国际关系与跨文化观察'
+  }
+  return map[name] || '浏览最新资讯'
+}
+
+const getArticleCount = (name) => {
+  const map = { '科技': 128, '财经': 96, '体育': 74, '娱乐': 112, '国际': 85 }
+  return map[name] || 0
 }
 
 const goToCategory = (id) => {
@@ -76,127 +86,147 @@ onMounted(async () => {
 .categories-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-2xl) var(--space-md);
   background: var(--bg-primary);
   min-height: calc(100vh - 64px);
 }
 
 .page-hero {
   text-align: center;
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-2xl);
 }
 
 .page-hero h1 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 36px;
   color: var(--text-primary);
-  margin: 0 0 var(--space-xs);
-  display: inline-flex;
-  border-bottom: 2px solid var(--accent-sage);
-  padding-bottom: 4px;
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.5px;
 }
 
-.page-hero p {
+.hero-subtitle {
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: 16px;
   margin: 0;
-}
-
-.icon-badge {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-md);
-  background: var(--accent-sage);
-  color: #fff;
-  flex-shrink: 0;
+  font-weight: 300;
 }
 
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-xl);
 }
 
-.category-card {
+.category-cover {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+}
+
+.category-cover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px -12px rgba(45, 58, 49, 0.18);
+}
+
+.cover-image-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.category-cover:hover .cover-image {
+  transform: scale(1.08);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,36,32,0.92) 0%, rgba(26,36,32,0.4) 50%, rgba(26,36,32,0.2) 100%);
+  transition: background 0.5s ease;
+}
+
+.category-cover:hover .cover-overlay {
+  background: linear-gradient(to top, rgba(26,36,32,0.95) 0%, rgba(26,36,32,0.55) 50%, rgba(26,36,32,0.35) 100%);
+}
+
+.cover-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-xl);
+  z-index: 2;
+  color: white;
+}
+
+.cover-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.cover-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--space-sm);
+  text-transform: uppercase;
+}
+
+.cover-desc {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.cover-action {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  cursor: pointer;
-  transition: all 0.3s ease;
+  gap: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: all 0.4s ease;
+  z-index: 2;
 }
 
-.category-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-sage);
-}
-
-.category-card:hover .card-arrow {
+.category-cover:hover .cover-action {
   opacity: 1;
   transform: translateX(0);
-  color: var(--accent-terracotta);
 }
 
-.card-icon {
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-md);
-  flex-shrink: 0;
-  transition: all 0.3s ease;
-}
-
-.tech .card-icon { background: linear-gradient(135deg, #E8F0E4, #D4E4CE); color: #5A7A52; }
-.finance .card-icon { background: linear-gradient(135deg, #F5E6E0, #EBD0C5); color: #A05E4A; }
-.sports .card-icon { background: linear-gradient(135deg, #E4F0E8, #C8D9CF); color: #4A7A62; }
-.entertainment .card-icon { background: linear-gradient(135deg, #F0E8E4, #E2D4CC); color: #8B6E5E; }
-.world .card-icon { background: linear-gradient(135deg, #E8E4E0, #D4CCC5); color: #8B7E6E; }
-.default .card-icon { background: linear-gradient(135deg, #F2F0EB, #E6E2DA); color: #8C9A84; }
-
-.card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.card-body h3 {
-  font-family: var(--font-display);
-  font-size: 17px;
-  color: var(--text-primary);
-  margin: 0 0 var(--space-xs);
-}
-
-.card-body p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.card-arrow {
-  color: var(--text-muted);
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all 0.3s ease;
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
-  .categories-page { padding: 16px !important; }
+  .categories-page { padding: var(--space-xl) var(--space-md); }
+  .categories-grid { grid-template-columns: 1fr; }
+  .page-hero h1 { font-size: 28px; }
+  .cover-name { font-size: 24px; }
   .el-row { display: flex; flex-direction: column; }
   .el-col { width: 100% !important; max-width: 100% !important; flex: none !important; }
   h1 { font-size: 1.75rem !important; }
@@ -204,7 +234,5 @@ onMounted(async () => {
   img { width: 100%; height: auto; }
   .el-card { margin-bottom: 16px; }
   .el-table { overflow-x: auto; }
-  .categories-grid { grid-template-columns: 1fr; }
-  .page-hero h1 { font-size: 22px; }
 }
 </style>

@@ -8,10 +8,10 @@
         <h1 class="brand-name">热点推荐</h1>
         <p class="brand-desc">发现世界，从阅读开始</p>
       </div>
-      <div class="decoration">
-        <div class="deco-circle c1"></div>
-        <div class="deco-circle c2"></div>
-        <div class="deco-circle c3"></div>
+      <div class="magazine-deco">
+        <div class="deco-quote">"</div>
+        <div class="deco-vertical">发现世界</div>
+        <div class="deco-page">01</div>
       </div>
     </div>
 
@@ -21,7 +21,7 @@
           <span class="brand-text">LOG · IN</span>
         </div>
         <div class="card-header">
-          <h2>欢迎回来</h2>
+          <h2>{{ welcomeTitle }}</h2>
           <p>登录您的账户以继续</p>
         </div>
 
@@ -77,7 +77,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { login } from '../api/user'
@@ -91,6 +91,10 @@ const loading = ref(false)
 const rememberMe = ref(false)
 
 const form = reactive({ username: '', password: '' })
+
+const welcomeTitle = computed(() => {
+  return form.username.trim() ? `欢迎回来，${form.username.trim()}` : '欢迎回来'
+})
 
 const rules = {
   username: [
@@ -144,7 +148,10 @@ onMounted(() => {
 
 .login-left {
   flex: 1;
-  background: linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%);
+  background: linear-gradient(rgba(26,36,32,0.75), rgba(26,36,32,0.85)),
+              url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -185,36 +192,45 @@ onMounted(() => {
   font-weight: 300;
 }
 
-.decoration {
+.magazine-deco {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 1;
 }
 
-.deco-circle {
+.deco-quote {
   position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.03);
+  top: 40px;
+  left: 40px;
+  font-family: var(--font-display);
+  font-size: 120px;
+  opacity: 0.1;
+  color: #fff;
+  line-height: 1;
 }
 
-.deco-circle.c1 {
-  width: 400px;
-  height: 400px;
-  top: -100px;
-  right: -100px;
+.deco-vertical {
+  position: absolute;
+  top: 50%;
+  right: 48px;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.25);
+  font-weight: 500;
 }
-.deco-circle.c2 {
-  width: 300px;
-  height: 300px;
-  bottom: 10%;
-  left: -80px;
-}
-.deco-circle.c3 {
-  width: 200px;
-  height: 200px;
-  top: 40%;
-  right: 10%;
-  background: rgba(194, 65, 12, 0.08);
+
+.deco-page {
+  position: absolute;
+  bottom: 40px;
+  right: 48px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
 }
 
 .login-right {
@@ -222,7 +238,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-primary);
+  background: linear-gradient(135deg, #F9F8F4 0%, #F2F0EB 100%);
   padding: var(--space-xl);
 }
 
@@ -247,6 +263,7 @@ onMounted(() => {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: var(--space-xs);
+  transition: all 0.3s ease;
 }
 
 .card-header p {
