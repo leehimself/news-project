@@ -24,7 +24,7 @@
 
 **参考物：** 《Kinfolk》杂志的留白节奏 + 《Monocle》的信息密度 + 独立博客的手作感
 
-**关键词：** 纸张纹理、手写批注、胶片颗粒、错位排版、编辑精选、便签纸、邮戳、图钉、衬线标题、无衬线正文、黄金分割
+**关键词：** 纸张纹理、编辑批注、胶片颗粒、错位排版、编辑精选、便签纸、邮戳、图钉、衬线标题、无衬线正文、黄金分割
 
 ---
 
@@ -35,14 +35,13 @@
 ```css
 --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
 --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
---font-handwriting: 'Dancing Script', 'STXingkai', cursive; /* 新增：装饰性手写体 */
 --font-mono: 'JetBrains Mono', 'Fira Code', monospace; /* 新增：数据/代码展示 */
 ```
 
 **使用规则：**
 - 页面大标题：`--font-display`
 - 正文/按钮/标签：`--font-body`
-- 装饰标签（如"编辑精选"、引言引用）：`--font-handwriting`，旋转 ±1.5°
+- 装饰标签（如"编辑精选"、引言引用）：`--font-display` 斜体，配合边框或底色装饰
 - 数据统计（阅读数、热度）：`--font-mono`
 
 ### 2.2 形状语言（新增）
@@ -139,7 +138,7 @@
 ├─────────────────────────────────────────────────────┤
 │  ┌──────────────────────┐  ┌──────────────────┐    │
 │  │  📌 编辑精选          │  │  热门标签云       │    │
-│  │  (大卡片 2x2网格)     │  │  (手写体标签)     │    │
+│  │  (大卡片 2x2网格)     │  │  (衬线斜体标签)   │    │
 │  │  带图钉装饰           │  │  随机旋转 ±2°    │    │
 │  └──────────────────────┘  └──────────────────┘    │
 ├─────────────────────────────────────────────────────┤
@@ -148,7 +147,7 @@
 │  [最新资讯] — 瀑布流不规则网格（大-小-大-横幅交替）     │
 │  非对称布局：第一行大图+两小图，第二行三小图+横幅        │
 ├─────────────────────────────────────────────────────┤
-│  [编辑推荐语 — 手写体便签纸]                           │
+│  [编辑推荐语 — 衬线斜体便签纸]                         │
 │  "本周我们关注AI与教育的交汇 — 编辑团队"               │
 └─────────────────────────────────────────────────────┘
 ```
@@ -156,10 +155,10 @@
 **新增组件：**
 - `DailyBriefing.vue` — 顶部滚动新闻条
 - `CategoryQuickEntry.vue` — 分类快速入口卡片
-- `TagCloud.vue` — 热门标签云（手写体、随机旋转）
+- `TagCloud.vue` — 热门标签云（衬线斜体、随机旋转）
 - `EditorPick.vue` — 编辑精选（大图+图钉）
 - `YouMayHaveMissed.vue` — 个性化推荐区
-- `EditorNote.vue` — 底部手写体编辑寄语
+- `EditorNote.vue` — 底部衬线斜体编辑寄语
 
 ### 3.2 新闻详情页（NewsDetail.vue）
 
@@ -197,7 +196,7 @@
 - 作者信息卡（头像、简介、文章数、关注按钮）
 - 邮戳日期（圆形虚线边框）
 - 阅读进度条（固定在顶部或侧边）
-- 引用块（便签纸风格、手写体）
+- 引用块（便签纸风格、衬线斜体）
 - 分享方式扩展：复制链接/生成二维码/微博/微信
 - 评论区改为对话式（左侧头像+右侧气泡）
 
@@ -281,7 +280,7 @@
 **改造方案：**
 - 左侧保留图片背景，但换成**真实新闻摄影图**（带半透明深色遮罩）
 - 添加**杂志排版元素**：大号引号装饰、竖排文字、页码标记
-- 右侧表单添加**手写信纸纹理**背景
+- 右侧表单添加**米白色纸质纹理**背景
 - 添加**实时欢迎语**（输入用户名时显示"欢迎回来，xxx"）
 
 ### 3.6 分类页（Categories.vue / Category.vue）
@@ -310,13 +309,13 @@
 | WavyDivider.vue | 手绘波浪分隔线 | `components/WavyDivider.vue` |
 | PostStamp.vue | 邮戳日期 | `components/PostStamp.vue` |
 | StickyNote.vue | 便签纸容器 | `components/StickyNote.vue` |
-| TagCloud.vue | 标签云（随机旋转） | `components/TagCloud.vue` |
+| TagCloud.vue | 标签云（衬线斜体、随机旋转） | `components/TagCloud.vue` |
 | ReadingProgress.vue | 阅读进度条 | `components/ReadingProgress.vue` |
 | AuthorCard.vue | 作者信息卡 | `components/AuthorCard.vue` |
 | DailyBriefing.vue | 每日简报条 | `components/DailyBriefing.vue` |
 | CategoryQuickEntry.vue | 分类快速入口 | `components/CategoryQuickEntry.vue` |
 | EditorPick.vue | 编辑精选（大图+图钉） | `components/EditorPick.vue` |
-| EditorNote.vue | 编辑寄语（手写体） | `components/EditorNote.vue` |
+| EditorNote.vue | 编辑寄语（衬线斜体） | `components/EditorNote.vue` |
 | StatCard.vue | 数据统计卡片 | `components/StatCard.vue` |
 | RadarChart.vue | 雷达图（阅读偏好） | `components/RadarChart.vue` |
 | Timeline.vue | 时间线布局 | `components/Timeline.vue` |
@@ -343,7 +342,7 @@
 
 ### 设计系统（3个文件）
 - `src/styles/design-system.css` — 添加字体、形状、纹理变量
-- `src/index.html` — 添加手写体字体链接
+- `src/index.html` — 添加 Playfair Display 字体链接（若尚未添加）
 - `src/main.js` — 注册全局组件（可选）
 
 ### 全局组件（新增15个）
@@ -368,7 +367,7 @@
 - `src/views/NewsDetail.vue` — 杂志内页式重构
 - `src/views/Search.vue` — 增强筛选+时间线结果
 - `src/views/Profile.vue` — 仪表盘式重构
-- `src/views/Login.vue` — 真实图片背景+手写信纸
+- `src/views/Login.vue` — 真实图片背景+米白色纸质纹理
 - `src/views/Register.vue` — 同上
 - `src/views/Categories.vue` — 栏目封面+子分类
 - `src/views/Category.vue` — 时间线式文章列表
@@ -387,7 +386,7 @@
 ## 7. 技术约束
 
 1. **不引入重量级图表库** — 雷达图用纯SVG/CSS实现，避免Chart.js/ECharts增加bundle体积
-2. **字体性能** — Dancing Script仅加载latin字符子集（~14KB），中文字体用系统字体回退
+2. **字体性能** — Playfair Display 使用 Google Fonts 的 `display=swap` 加载，中文字体用系统字体回退
 3. **图片处理** — 颗粒滤镜用CSS实现，不依赖外部图片资源
 4. **保持响应式** — 所有新布局必须兼容768px断点
 5. **渐进增强** — 视差、颗粒滤镜等效果在 `prefers-reduced-motion` 下禁用
