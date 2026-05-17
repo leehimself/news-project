@@ -102,8 +102,8 @@ const handleClick = (news) => { emit('click', news.id) }
   justify-content: space-between;
   align-items: center;
   padding: var(--space-lg) var(--space-xl);
-  background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
-  color: var(--text-inverse);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .header-left {
@@ -154,15 +154,17 @@ const handleClick = (news) => { emit('click', news.id) }
   gap: 4px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.1);
-  color: white;
+  border: 1px solid var(--border-light);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
   font-size: 13px;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 .refresh-btn:hover {
-  background: rgba(255,255,255,0.2);
+  background: var(--accent-bg);
+  color: var(--accent-primary);
+  border-color: var(--accent-soft);
 }
 
 .ranking-list {

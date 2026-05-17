@@ -53,7 +53,7 @@
             <span class="item-time">{{ formatTime(item.createTime) }}</span>
           </div>
           <h3 class="item-title">{{ item.news?.title }}</h3>
-          <p class="item-summary">{{ item.news?.summary }}</p>
+          <p class="item-summary">{{ stripHtml(item.news?.summary) }}</p>
           <div class="item-meta">
             <span><el-icon><User /></el-icon> {{ item.news?.authorName || '匿名' }}</span>
             <span><el-icon><View /></el-icon> {{ item.news?.viewCount || 0 }}</span>
@@ -93,6 +93,7 @@ import { useRouter } from 'vue-router'
 import { getUserFavorites, removeFavorite } from '../api/favorite'
 import { Delete, Compass, User, View, Star } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { stripHtml } from '../utils/formatters'
 
 const router = useRouter()
 const favorites = ref([])

@@ -12,7 +12,7 @@
     </div>
     <div class="content">
       <h3 class="title">{{ news.title }}</h3>
-      <p class="summary">{{ news.summary }}</p>
+      <p class="summary">{{ stripHtml(news.summary) }}</p>
       <div class="meta">
         <span class="meta-item">
           <el-icon :size="13"><User /></el-icon>
@@ -33,7 +33,7 @@
 
 <script setup>
 import { User, View, TrendCharts } from '@element-plus/icons-vue'
-import { formatCount, formatScore } from '../utils/formatters'
+import { formatCount, formatScore, stripHtml } from '../utils/formatters'
 import { getDefaultCover } from '../constants/categories'
 
 defineProps({

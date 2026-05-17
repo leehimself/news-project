@@ -20,7 +20,7 @@
                   <span class="tag-category">{{ hotNews[0].categoryName }}</span>
                 </div>
                 <h2 class="featured-title">{{ hotNews[0].title }}</h2>
-                <p class="featured-summary">{{ hotNews[0].summary }}</p>
+                <p class="featured-summary">{{ stripHtml(hotNews[0].summary) }}</p>
                 <div class="featured-meta">
                   <span class="meta-item">
                     <el-icon><View /></el-icon>
@@ -99,6 +99,7 @@ import NewsCard from '../components/NewsCard.vue'
 import HotRanking from '../components/HotRanking.vue'
 import { TrendCharts, View, ChatDotRound, Document, Star } from '@element-plus/icons-vue'
 import { getDefaultCover } from '../constants/categories'
+import { stripHtml } from '../utils/formatters'
 
 const router = useRouter()
 const hotNews = ref([])

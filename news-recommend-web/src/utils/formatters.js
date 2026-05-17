@@ -36,3 +36,8 @@ export function getAvatarUrl(avatar) {
   if (avatar.startsWith('http')) return avatar
   return `${import.meta.env.VITE_UPLOADS_BASE_URL || ''}${avatar}`
 }
+
+export function stripHtml(html) {
+  if (!html) return ''
+  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+}
