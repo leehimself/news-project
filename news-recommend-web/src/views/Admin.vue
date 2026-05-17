@@ -118,12 +118,14 @@ const handleCommand = (command) => {
 <style scoped>
 .admin-layout {
   height: 100vh;
-  background: #f0f2f5;
+  background: var(--bg-primary);
 }
 
 .admin-sidebar {
-  background: #001529;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-light);
   overflow-x: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .sidebar-header {
@@ -131,15 +133,17 @@ const handleCommand = (command) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #002140;
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-light) 100%);
+  color: #ffffff;
   font-size: 18px;
   font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 1px;
 }
 
 .logo-icon {
   font-size: 24px;
-  margin-right: 8px;
+  margin-right: var(--space-sm);
 }
 
 .logo-text {
@@ -148,34 +152,51 @@ const handleCommand = (command) => {
 
 .sidebar-menu {
   border: none;
-  background: #001529;
+  background: transparent;
+  padding-top: var(--space-sm);
 }
 
-.sidebar-menu .el-menu-item {
-  color: rgba(255, 255, 255, 0.65);
+.sidebar-menu :deep(.el-menu-item) {
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  margin: var(--space-xs) var(--space-sm);
+  height: 48px;
+  line-height: 48px;
+  transition: all 0.3s ease;
 }
 
-.sidebar-menu .el-menu-item:hover {
-  background: #1890ff;
-  color: #fff;
+.sidebar-menu :deep(.el-menu-item:hover) {
+  background: var(--accent-bg);
+  color: var(--accent-primary);
 }
 
-.sidebar-menu .el-menu-item.is-active {
-  background: #1890ff;
-  color: #fff;
+.sidebar-menu :deep(.el-menu-item.is-active) {
+  background: var(--accent-bg);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.sidebar-menu :deep(.el-menu-item .el-icon) {
+  color: inherit;
 }
 
 .admin-header {
-  background: #fff;
-  border-bottom: 1px solid #f0f0f0;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 24px;
+  padding: 0 var(--space-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .header-left {
   flex: 1;
+}
+
+.header-left :deep(.el-breadcrumb__inner) {
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .header-right {
@@ -186,15 +207,18 @@ const handleCommand = (command) => {
 .user-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   cursor: pointer;
-  padding: 8px 16px;
-  border-radius: 4px;
-  transition: all 0.3s;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .user-info:hover {
-  background: #f5f5f5;
+  background: var(--accent-bg);
+  color: var(--accent-primary);
 }
 
 .dropdown-icon {
@@ -202,8 +226,9 @@ const handleCommand = (command) => {
 }
 
 .admin-main {
-  padding: 24px;
+  padding: var(--space-lg);
   overflow-y: auto;
+  background: var(--bg-primary);
 }
 
 @media (max-width: 768px) {
@@ -219,20 +244,22 @@ const handleCommand = (command) => {
     display: none;
   }
 
-  .sidebar-menu .el-menu-item span {
+  .sidebar-menu :deep(.el-menu-item span) {
     display: none;
   }
 
-  .sidebar-menu .el-menu-item {
-    padding: 0 20px;
+  .sidebar-menu :deep(.el-menu-item) {
+    padding: 0 20px !important;
+    margin: var(--space-xs) 0;
+    justify-content: center;
   }
 
   .admin-header {
-    padding: 0 16px;
+    padding: 0 var(--space-md);
   }
 
   .admin-main {
-    padding: 16px;
+    padding: var(--space-md);
   }
 }
 </style>

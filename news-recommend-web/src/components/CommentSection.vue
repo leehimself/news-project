@@ -295,46 +295,94 @@ onMounted(() => {
 
 <style scoped>
 .comment-section {
-  margin-top: 30px;
-  padding: 20px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+  padding: 32px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .comment-header {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #ebeef5;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .comment-header h3 {
   margin: 0;
-  font-size: 18px;
-  color: #303133;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .comment-count {
-  color: #909399;
-  font-size: 14px;
-  font-weight: normal;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 400;
+  margin-left: 8px;
 }
 
 .comment-input-wrapper {
   display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  transition: box-shadow var(--transition-fast);
+}
+
+.comment-input-wrapper:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .input-area {
   flex: 1;
 }
 
+.input-area :deep(.el-textarea__inner) {
+  background: var(--bg-elevated);
+  border-color: var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  resize: vertical;
+}
+
+.input-area :deep(.el-textarea__inner:focus) {
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input-area :deep(.el-input__count) {
+  color: var(--text-muted);
+  background: transparent;
+}
+
 .input-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.input-actions :deep(.el-button) {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-actions :deep(.el-button--primary) {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border: none;
+}
+
+.input-actions :deep(.el-button:hover) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .comment-list {
@@ -342,8 +390,9 @@ onMounted(() => {
 }
 
 .comment-item {
-  padding: 20px 0;
-  border-bottom: 1px solid #ebeef5;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
 }
 
 .comment-item:last-child {
@@ -352,7 +401,7 @@ onMounted(() => {
 
 .comment-main {
   display: flex;
-  gap: 15px;
+  gap: 16px;
 }
 
 .comment-content {
@@ -363,29 +412,41 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .nickname {
-  font-weight: 500;
-  color: #303133;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 15px;
 }
 
 .time {
-  color: #909399;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .comment-text {
-  color: #606266;
-  line-height: 1.6;
-  margin-bottom: 10px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
   word-break: break-all;
+  font-size: 15px;
 }
 
 .comment-actions {
   display: flex;
-  gap: 15px;
+  gap: 16px;
+}
+
+.comment-actions :deep(.el-button) {
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.comment-actions :deep(.el-button:hover) {
+  color: var(--accent-primary);
 }
 
 .like-icon {
@@ -394,28 +455,30 @@ onMounted(() => {
   vertical-align: middle;
   margin-right: 4px;
   fill: none;
-  stroke: #409eff;
-  transition: all 0.3s ease;
+  stroke: var(--text-muted);
+  transition: all var(--transition-fast);
 }
 
 .like-icon.is-liked {
-  fill: #f56c6c;
-  stroke: #f56c6c;
+  fill: var(--accent-primary);
+  stroke: var(--accent-primary);
 }
 
 .replies-wrapper {
-  margin-top: 15px;
-  margin-left: 55px;
-  padding: 15px;
-  background: #f5f7fa;
-  border-radius: 8px;
+  margin-top: 16px;
+  margin-left: 56px;
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
 }
 
 .reply-item {
   display: flex;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #ebeef5;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
 }
 
 .reply-item:last-child {
@@ -430,28 +493,43 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .reply-text {
-  color: #606266;
+  color: var(--text-secondary);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
   word-break: break-all;
 }
 
 .reply-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 5px;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.reply-actions :deep(.el-button) {
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.reply-actions :deep(.el-button:hover) {
+  color: var(--accent-primary);
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #ebeef5;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.pagination-wrapper :deep(.el-pagination) {
+  --el-pagination-button-color: var(--text-secondary);
+  --el-pagination-hover-color: var(--accent-primary);
 }
 
 .loading-wrapper,
@@ -461,11 +539,13 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .comment-section {
-    padding: 15px;
+    padding: 20px;
+    margin-top: 24px;
   }
 
   .comment-input-wrapper {
     flex-direction: column;
+    padding: 16px;
   }
 
   .replies-wrapper {
@@ -476,7 +556,7 @@ onMounted(() => {
   .reply-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: 4px;
   }
 }
 </style>

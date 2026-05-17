@@ -380,32 +380,218 @@ onMounted(() => {
 }
 
 .search-card {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
+}
+
+.search-card :deep(.el-card__body) {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.search-card :deep(.el-form-item__label) {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.search-card :deep(.el-input__wrapper),
+.search-card :deep(.el-select .el-input__wrapper) {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
+}
+
+.search-card :deep(.el-button--primary) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.search-card :deep(.el-button--primary:hover) {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
+.search-card :deep(.el-button:not(.el-button--primary)) {
+  border-radius: var(--radius-md);
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.search-card :deep(.el-button:not(.el-button--primary):hover) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-bg);
 }
 
 .table-card {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.table-card :deep(.el-card__header) {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-md) var(--space-lg);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 16px;
 }
 
 .header-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--space-sm);
+}
+
+.header-actions :deep(.el-button--danger) {
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.table-card :deep(.el-table) {
+  border-radius: 0;
+}
+
+.table-card :deep(.el-table__header-wrapper th) {
+  background: var(--accent-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.table-card :deep(.el-table__row) {
+  transition: all 0.2s ease;
+}
+
+.table-card :deep(.el-table__row:hover > td) {
+  background: var(--accent-bg) !important;
+}
+
+.table-card :deep(.el-table__cell) {
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.table-card :deep(.el-table .cell) {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.table-card :deep(.el-button--primary) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.table-card :deep(.el-button--primary:hover) {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
+.table-card :deep(.el-button--warning) {
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.table-card :deep(.el-button--danger) {
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
 }
 
 .pagination {
-  margin-top: 20px;
+  margin-top: var(--space-lg);
   display: flex;
   justify-content: flex-end;
+  padding: var(--space-md) 0 0;
+}
+
+.pagination :deep(.el-pagination__total),
+.pagination :deep(.el-pagination__jump) {
+  color: var(--text-secondary);
+}
+
+.pagination :deep(.el-pagination .el-input__wrapper) {
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
+  border-radius: var(--radius-sm);
+}
+
+.pagination :deep(.el-pager li) {
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.pagination :deep(.el-pager li:hover) {
+  color: var(--accent-primary);
+}
+
+.pagination :deep(.el-pager li.is-active) {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+:deep(.el-dialog) {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:deep(.el-dialog__header) {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-md) var(--space-lg);
+  margin-right: 0;
+}
+
+:deep(.el-dialog__title) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+:deep(.el-dialog__body) {
+  padding: var(--space-lg);
+  background: var(--bg-elevated);
+}
+
+:deep(.el-dialog__footer) {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  padding: var(--space-md) var(--space-lg);
+}
+
+:deep(.el-dialog__footer .el-button) {
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+:deep(.el-dialog__footer .el-button--primary) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+:deep(.el-dialog__footer .el-button--primary:hover) {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
 }
 
 @media (max-width: 768px) {
-  .el-form--inline .el-form-item {
+  :deep(.el-form--inline .el-form-item) {
     display: block;
     margin-right: 0;
   }

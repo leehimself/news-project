@@ -2,7 +2,7 @@
   <div class="categories-page">
     <div class="page-hero">
       <h1>
-        <el-icon :size="28"><Menu /></el-icon>
+        <span class="icon-badge"><el-icon :size="28"><Menu /></el-icon></span>
         分类浏览
       </h1>
       <p>选择你感兴趣的新闻分类</p>
@@ -76,56 +76,73 @@ onMounted(async () => {
 .categories-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: var(--space-xl) var(--space-md);
+  background: var(--bg-primary);
+  min-height: calc(100vh - 64px);
 }
 
 .page-hero {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: var(--space-xl);
 }
 
 .page-hero h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
   font-size: 28px;
-  color: #303133;
-  margin: 0 0 10px;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-xs);
 }
 
 .page-hero p {
-  color: #909399;
+  color: var(--text-secondary);
   font-size: 15px;
   margin: 0;
 }
 
+.icon-badge {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  color: #fff;
+  flex-shrink: 0;
+}
+
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
 }
 
 .category-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
-  background: #fff;
-  border-radius: 12px;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.3s ease;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--border-light);
 }
 
 .category-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-light);
 }
 
 .category-card:hover .card-arrow {
   opacity: 1;
   transform: translateX(0);
+  color: var(--accent-primary);
 }
 
 .card-icon {
@@ -134,16 +151,17 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
-.tech .card-icon { background: linear-gradient(135deg, #e6f4ff, #bae0ff); color: #1677ff; }
-.finance .card-icon { background: linear-gradient(135deg, #fff7e6, #ffd591); color: #fa8c16; }
-.sports .card-icon { background: linear-gradient(135deg, #f6ffed, #b7eb8f); color: #52c41a; }
-.entertainment .card-icon { background: linear-gradient(135deg, #fff1f0, #ffa39e); color: #f5222d; }
-.world .card-icon { background: linear-gradient(135deg, #f0f5ff, #adc6ff); color: #2f54eb; }
-.default .card-icon { background: linear-gradient(135deg, #f5f5f5, #d9d9d9); color: #8c8c8c; }
+.tech .card-icon { background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #c2410c; }
+.finance .card-icon { background: linear-gradient(135deg, #fefce8, #fef08a); color: #a16207; }
+.sports .card-icon { background: linear-gradient(135deg, #f0fdf4, #bbf7d0); color: #15803d; }
+.entertainment .card-icon { background: linear-gradient(135deg, #fdf2f8, #fbcfe8); color: #be185d; }
+.world .card-icon { background: linear-gradient(135deg, #eff6ff, #bfdbfe); color: #1d4ed8; }
+.default .card-icon { background: linear-gradient(135deg, #f5f5f4, #e7e5e4); color: #78716c; }
 
 .card-body {
   flex: 1;
@@ -151,14 +169,15 @@ onMounted(async () => {
 }
 
 .card-body h3 {
+  font-family: var(--font-display);
   font-size: 17px;
-  color: #303133;
-  margin: 0 0 4px;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-xs);
 }
 
 .card-body p {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-secondary);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -166,7 +185,7 @@ onMounted(async () => {
 }
 
 .card-arrow {
-  color: #c0c4cc;
+  color: var(--text-muted);
   opacity: 0;
   transform: translateX(-8px);
   transition: all 0.3s ease;

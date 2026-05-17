@@ -1,35 +1,39 @@
 <template>
-  <el-menu
-    mode="horizontal"
-    :ellipsis="false"
-    class="navbar"
-  >
-    <div class="navbar-left">
-      <div class="logo" role="button" tabindex="0" @click="$router.push('/home')" @keydown.enter="$router.push('/home')">
-        <el-icon :size="28"><TrendCharts /></el-icon>
-        <span class="logo-text">热点推荐</span>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-left">
+        <div class="logo" @click="$router.push('/home')">
+          <div class="logo-icon">
+            <el-icon :size="24"><TrendCharts /></el-icon>
+          </div>
+          <span class="logo-text">热点推荐</span>
+        </div>
       </div>
-    </div>
 
-    <div class="navbar-right">
-      <template v-if="authStore.isLoggedIn">
-        <el-menu-item index="home" @click="$router.push('/home')">首页</el-menu-item>
-        <el-menu-item index="search" @click="$router.push('/search')">搜索</el-menu-item>
-        <el-menu-item index="categories" @click="$router.push('/categories')">分类</el-menu-item>
-        <el-menu-item index="favorites" @click="$router.push('/favorites')">收藏</el-menu-item>
-        <el-menu-item v-if="authStore.isAdmin" index="news-upload" @click="$router.push('/admin/news/upload')">上传新闻</el-menu-item>
-        <el-menu-item v-if="authStore.isAdmin" index="admin" @click="$router.push('/admin')">管理</el-menu-item>
+      <div class="navbar-center">
+        <template v-if="authStore.isLoggedIn">
+          <a class="nav-link" :class="{ active: $route.path === '/home' }" @click="$router.push('/home')">首页</a>
+          <a class="nav-link" :class="{ active: $route.path === '/search' }" @click="$router.push('/search')">搜索</a>
+          <a class="nav-link" :class="{ active: $route.path === '/categories' }" @click="$router.push('/categories')">分类</a>
+          <a class="nav-link" :class="{ active: $route.path === '/favorites' }" @click="$router.push('/favorites')">收藏</a>
+          <a v-if="authStore.isAdmin" class="nav-link admin" :class="{ active: $route.path === '/admin/news/upload' }" @click="$router.push('/admin/news/upload')">上传</a>
+          <a v-if="authStore.isAdmin" class="nav-link admin" :class="{ active: $route.path === '/admin' }" @click="$router.push('/admin')">管理</a>
+        </template>
+      </div>
 
-        <el-menu-item index="user" class="user-menu-item">
+      <div class="navbar-right">
+        <template v-if="authStore.isLoggedIn">
           <el-dropdown trigger="click" @command="handleCommand">
             <div class="user-area">
-              <el-avatar v-if="avatarUrl" :size="32" :src="avatarUrl" />
-              <el-icon v-else :size="32" color="#c0c4cc"><User /></el-icon>
+              <el-avatar v-if="avatarUrl" :size="36" :src="avatarUrl" class="user-avatar" />
+              <div v-else class="avatar-placeholder">
+                <el-icon :size="18"><User /></el-icon>
+              </div>
               <span class="username">{{ authStore.nickname || authStore.username }}</span>
               <el-icon class="arrow-icon"><ArrowDown /></el-icon>
             </div>
             <template #dropdown>
-              <el-dropdown-menu>
+              <el-dropdown-menu class="user-dropdown">
                 <el-dropdown-item command="profile">
                   <el-icon><User /></el-icon> 个人中心
                 </el-dropdown-item>
@@ -39,15 +43,14 @@
               </el-dropdown-menu>
             </template>
           </el-dropdown>
-        </el-menu-item>
-      </template>
-
-      <template v-else>
-        <el-menu-item index="login" @click="$router.push('/login')">登录</el-menu-item>
-        <el-menu-item index="register" @click="$router.push('/register')">注册</el-menu-item>
-      </template>
+        </template>
+        <template v-else>
+          <button class="btn-ghost" @click="$router.push('/login')">登录</button>
+          <button class="btn-primary" @click="$router.push('/register')">注册</button>
+        </template>
+      </div>
     </div>
-  </el-menu>
+  </nav>
 </template>
 
 <script setup>
@@ -78,74 +81,204 @@ const handleCommand = (command) => {
 
 <style scoped>
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-  height: 64px;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  height: var(--navbar-height);
+  background: rgba(250, 248, 245, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(231, 229, 228, 0.6);
 }
 
-.navbar-left {
+.navbar-inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  padding: 0 var(--space-xl);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   cursor: pointer;
-  color: #409eff;
-  font-weight: 600;
-  font-size: 18px;
+  user-select: none;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
 }
 
 .logo-text {
-  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.navbar-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--accent-primary);
+  background: var(--accent-bg);
+}
+
+.nav-link.active {
+  color: var(--accent-primary);
+  background: var(--accent-bg);
+}
+
+.nav-link.admin {
+  color: var(--cat-world);
+}
+.nav-link.admin:hover,
+.nav-link.admin.active {
+  background: rgba(99, 102, 241, 0.08);
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-ghost {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-bg);
+}
+
+.btn-primary {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.35);
 }
 
 .user-area {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   cursor: pointer;
-  padding: 0 12px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+.user-area:hover {
+  background: var(--bg-secondary);
+}
+
+.user-avatar {
+  border: 2px solid var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
 }
 
 .username {
   font-size: 14px;
-  color: #303133;
+  font-weight: 500;
+  color: var(--text-primary);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .arrow-icon {
   font-size: 12px;
-  color: #909399;
-  transition: transform 0.2s;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast);
+}
+.user-area:hover .arrow-icon {
+  transform: rotate(180deg);
 }
 
-.user-menu-item {
-  padding: 0 !important;
-  border-bottom: none !important;
+:deep(.user-dropdown) {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  padding: 4px;
 }
-
-.user-menu-item :deep(.el-menu-item) {
-  border-bottom: none;
+:deep(.user-dropdown .el-dropdown-menu__item) {
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 14px;
+}
+:deep(.user-dropdown .el-dropdown-menu__item:hover) {
+  background: var(--accent-bg);
+  color: var(--accent-primary);
 }
 
 @media (max-width: 768px) {
-  .logo-text {
+  .navbar-inner {
+    padding: 0 var(--space-md);
+  }
+  .navbar-center {
+    display: none;
+  }
+  .username {
     display: none;
   }
 }

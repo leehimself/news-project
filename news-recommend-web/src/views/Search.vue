@@ -36,7 +36,7 @@
         <div class="results-header">
           <div class="results-info">
             <h2>
-              <el-icon><Document /></el-icon>
+              <span class="icon-badge"><el-icon><Document /></el-icon></span>
               找到 <span class="highlight-count">{{ newsList.length }}</span> 条相关结果
             </h2>
             <el-tag v-if="currentKeyword" type="info" effect="plain" size="large" class="keyword-badge">
@@ -70,7 +70,7 @@
       <template v-else>
         <div class="hot-section">
           <div class="section-header">
-            <el-icon :size="22" class="section-icon"><TrendCharts /></el-icon>
+            <span class="icon-badge"><el-icon :size="22"><TrendCharts /></el-icon></span>
             <h2>热门搜索</h2>
           </div>
           <div class="hot-tags">
@@ -167,11 +167,12 @@ onMounted(() => {
   max-width: 1200px;
   margin: 0 auto;
   min-height: calc(100vh - 64px);
+  background: var(--bg-primary);
 }
 
 .search-hero {
-  background: linear-gradient(135deg, #2b3a67 0%, #1a2744 40%, #1e3a5f 100%);
-  padding: 60px 40px 50px;
+  background: linear-gradient(135deg, #7c2d12 0%, #9a3412 40%, #c2410c 100%);
+  padding: var(--space-3xl) var(--space-xl);
   position: relative;
   overflow: hidden;
 }
@@ -183,7 +184,7 @@ onMounted(() => {
   right: -20%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(64, 158, 255, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -194,7 +195,7 @@ onMounted(() => {
   left: -10%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(245, 108, 108, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.08) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -205,17 +206,18 @@ onMounted(() => {
 }
 
 .search-title {
+  font-family: var(--font-display);
   font-size: 36px;
   font-weight: 700;
   color: #fff;
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-xs);
   letter-spacing: 2px;
 }
 
 .search-subtitle {
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.6);
-  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 var(--space-lg);
 }
 
 .search-input-wrapper {
@@ -224,67 +226,82 @@ onMounted(() => {
 }
 
 .search-input-main :deep(.el-input__wrapper) {
-  border-radius: 24px 0 0 24px;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
   border: none;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
   padding: 6px 16px;
   height: 52px;
+  background: var(--bg-elevated);
 }
 
 .search-input-main :deep(.el-input-group__append) {
-  border-radius: 0 24px 24px 0;
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
   border: none;
-  background: #409eff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  background: var(--accent-primary);
+  box-shadow: var(--shadow-md);
   padding: 0;
 }
 
 .search-input-main :deep(.el-input-group__append .el-button) {
   height: 52px;
   border: none;
-  background: #409eff;
-  border-radius: 0 24px 24px 0;
+  background: var(--accent-primary);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
   padding: 0 28px;
   font-size: 15px;
   color: #fff;
 }
 
 .search-input-main :deep(.el-input-group__append .el-button:hover) {
-  background: #337ecc;
+  background: var(--accent-light);
 }
 
 .search-body {
-  padding: 40px;
+  padding: var(--space-xl);
 }
 
 .results-header {
-  margin-bottom: 30px;
+  margin-bottom: var(--space-lg);
 }
 
 .results-info {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
   flex-wrap: wrap;
 }
 
 .results-info h2 {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
   font-size: 20px;
-  color: #303133;
+  color: var(--text-primary);
   margin: 0;
 }
 
+.icon-badge {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  color: #fff;
+  flex-shrink: 0;
+}
+
 .highlight-count {
-  color: #409eff;
+  color: var(--accent-primary);
   font-weight: 700;
 }
 
 .keyword-badge {
   font-size: 14px;
   padding: 6px 12px;
+  border-radius: var(--radius-md);
 }
 
 .clear-icon {
@@ -294,13 +311,13 @@ onMounted(() => {
 }
 
 .clear-icon:hover {
-  color: #f56c6c;
+  color: var(--accent-primary);
 }
 
 .news-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: var(--space-lg);
 }
 
 .news-item {
@@ -319,48 +336,46 @@ onMounted(() => {
 .section-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
 }
 
 .section-header h2 {
+  font-family: var(--font-display);
   font-size: 20px;
-  color: #303133;
+  color: var(--text-primary);
   margin: 0;
-}
-
-.section-icon {
-  color: #f56c6c;
 }
 
 .hot-tags {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--space-md);
 }
 
 .hot-tag {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 20px;
-  background: #fff;
-  border-radius: 10px;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.25s ease;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--border-light);
 }
 
 .hot-tag:hover {
-  background: #f0f7ff;
-  border-color: #409eff;
+  background: var(--accent-bg);
+  border-color: var(--accent-light);
   transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 .hot-tag:hover .tag-arrow {
   opacity: 1;
   transform: translateX(0);
+  color: var(--accent-primary);
 }
 
 .tag-rank {
@@ -369,30 +384,30 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  background: linear-gradient(135deg, #c2410c, #ea580c);
   flex-shrink: 0;
 }
 
 .hot-tag:nth-child(2) .tag-rank {
-  background: linear-gradient(135deg, #ff8e53, #ffa94d);
+  background: linear-gradient(135deg, #ea580c, #f97316);
 }
 
 .hot-tag:nth-child(3) .tag-rank {
-  background: linear-gradient(135deg, #ffa94d, #ffd43b);
+  background: linear-gradient(135deg, #f97316, #fb923c);
 }
 
 .tag-text {
   font-size: 15px;
-  color: #303133;
+  color: var(--text-primary);
   flex: 1;
 }
 
 .tag-arrow {
-  color: #c0c4cc;
+  color: var(--text-muted);
   font-size: 16px;
   opacity: 0;
   transform: translateX(-8px);
@@ -411,7 +426,7 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .search-hero {
-    padding: 40px 20px 32px;
+    padding: var(--space-xl) var(--space-md);
   }
 
   .search-title {
@@ -419,7 +434,7 @@ onMounted(() => {
   }
 
   .search-body {
-    padding: 20px;
+    padding: var(--space-md);
   }
 
   .news-row {

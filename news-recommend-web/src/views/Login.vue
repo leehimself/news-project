@@ -1,19 +1,34 @@
 <template>
-  <div class="login-container">
-    <div class="login-background">
-      <div class="login-box">
-        <el-form
-          ref="formRef"
-          :model="form"
-          :rules="rules"
-          class="login-form"
-          @submit.prevent="handleLogin"
-        >
+  <div class="login-page">
+    <div class="login-left">
+      <div class="brand">
+        <div class="brand-icon">
+          <el-icon :size="32"><TrendCharts /></el-icon>
+        </div>
+        <h1 class="brand-name">热点推荐</h1>
+        <p class="brand-desc">发现世界，从阅读开始</p>
+      </div>
+      <div class="decoration">
+        <div class="deco-circle c1"></div>
+        <div class="deco-circle c2"></div>
+        <div class="deco-circle c3"></div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <div class="card-header">
+          <h2>欢迎回来</h2>
+          <p>登录您的账户以继续</p>
+        </div>
+
+        <el-form ref="formRef" :model="form" :rules="rules" class="login-form" @submit.prevent="handleLogin">
           <el-form-item prop="username">
             <el-input
               v-model="form.username"
               placeholder="请输入用户名"
               size="large"
+              :prefix-icon="User"
               clearable
             />
           </el-form-item>
@@ -24,6 +39,7 @@
               type="password"
               placeholder="请输入密码"
               size="large"
+              :prefix-icon="Lock"
               show-password
               @keyup.enter="handleLogin"
             />
@@ -31,7 +47,7 @@
 
           <el-form-item>
             <div class="options">
-              <el-checkbox v-model="rememberMe">记住用户名</el-checkbox>
+              <el-checkbox v-model="rememberMe">记住我</el-checkbox>
             </div>
           </el-form-item>
 
@@ -49,7 +65,7 @@
 
           <div class="register-link">
             <span>还没有账号？</span>
-            <el-link type="primary" @click="$router.push('/register')">立即注册</el-link>
+            <a @click="$router.push('/register')">立即注册</a>
           </div>
         </el-form>
       </div>
@@ -63,6 +79,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { login } from '../api/user'
 import { ElMessage } from 'element-plus'
+import { TrendCharts, User, Lock } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -70,10 +87,7 @@ const formRef = ref(null)
 const loading = ref(false)
 const rememberMe = ref(false)
 
-const form = reactive({
-  username: '',
-  password: ''
-})
+const form = reactive({ username: '', password: '' })
 
 const rules = {
   username: [
@@ -92,13 +106,8 @@ const handleLogin = async () => {
 
   loading.value = true
   try {
-    const res = await login({
-      username: form.username,
-      password: form.password
-    })
-
+    const res = await login({ username: form.username, password: form.password })
     authStore.setAuth(res.data)
-
     if (rememberMe.value) {
       localStorage.setItem('rememberedUsername', form.username)
       localStorage.setItem('rememberMe', 'true')
@@ -106,8 +115,7 @@ const handleLogin = async () => {
       localStorage.removeItem('rememberedUsername')
       localStorage.removeItem('rememberMe')
     }
-
-    ElMessage.success(authStore.isAdmin ? '管理员登录成功，欢迎回来！' : '登录成功，欢迎回来！')
+    ElMessage.success(authStore.isAdmin ? '管理员登录成功！' : '登录成功，欢迎回来！')
     router.push('/home')
   } catch (e) {
     ElMessage.error(e.message || '登录失败，请检查用户名和密码')
@@ -126,35 +134,130 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.login-container {
-  width: 100%;
+.login-page {
+  display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-left {
+  flex: 1;
+  background: linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto var(--space-lg);
+  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.4);
 }
 
-.login-background {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding: 20px;
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -1px;
 }
 
-.login-box {
+.brand-desc {
+  font-size: 16px;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.deco-circle.c1 {
   width: 400px;
-  max-width: 90vw;
-  padding: 40px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
+  height: 400px;
+  top: -100px;
+  right: -100px;
+}
+.deco-circle.c2 {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  left: -80px;
+}
+.deco-circle.c3 {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  right: 10%;
+  background: rgba(194, 65, 12, 0.08);
+}
+
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  padding: var(--space-xl);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-2xl);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.card-header h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.card-header p {
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .login-form :deep(.el-input__wrapper) {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
+}
+
+.login-form :deep(.el-input__inner) {
+  font-size: 15px;
 }
 
 .options {
@@ -166,14 +269,46 @@ onMounted(() => {
 
 .login-btn {
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 16px;
-  height: 44px;
+  height: 48px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border: none;
+  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.3);
+  transition: all var(--transition-fast);
+}
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
 }
 
 .register-link {
   text-align: center;
-  margin-top: 15px;
-  color: #909399;
+  margin-top: var(--space-lg);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.register-link a {
+  color: var(--accent-primary);
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+}
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .login-left {
+    display: none;
+  }
+  .login-right {
+    padding: var(--space-lg);
+  }
+  .login-card {
+    padding: var(--space-xl);
+  }
 }
 </style>

@@ -103,12 +103,100 @@ onMounted(() => {
 }
 
 .table-card {
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.table-card :deep(.el-card__header) {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.table-card :deep(.el-table) {
+  border-radius: 0;
+}
+
+.table-card :deep(.el-table__header-wrapper th) {
+  background: var(--accent-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.table-card :deep(.el-table__row) {
+  transition: all 0.2s ease;
+}
+
+.table-card :deep(.el-table__row:hover > td) {
+  background: var(--accent-bg) !important;
+}
+
+.table-card :deep(.el-table__cell) {
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.table-card :deep(.el-table .cell) {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.table-card :deep(.el-tag--danger) {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.table-card :deep(.el-tag--warning) {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.table-card :deep(.el-tag--info) {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
 }
 
 .pagination {
-  margin-top: 20px;
+  margin-top: var(--space-lg);
   display: flex;
   justify-content: flex-end;
+  padding: var(--space-md) 0 0;
+}
+
+.pagination :deep(.el-pagination__total),
+.pagination :deep(.el-pagination__jump) {
+  color: var(--text-secondary);
+}
+
+.pagination :deep(.el-pagination .el-input__wrapper) {
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
+  border-radius: var(--radius-sm);
+}
+
+.pagination :deep(.el-pager li) {
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.pagination :deep(.el-pager li:hover) {
+  color: var(--accent-primary);
+}
+
+.pagination :deep(.el-pager li.is-active) {
+  background: var(--accent-primary);
+  color: #ffffff;
 }
 </style>

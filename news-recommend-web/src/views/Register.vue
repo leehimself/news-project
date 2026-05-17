@@ -1,88 +1,57 @@
 <template>
-  <div class="register-container">
-    <div class="register-background">
-      <div class="register-box">
-        <div class="register-header">
-          <el-icon :size="48" color="#409eff"><TrendCharts /></el-icon>
-          <h1>用户注册</h1>
-          <p>加入我们，获取个性化新闻推荐</p>
+  <div class="register-page">
+    <div class="register-left">
+      <div class="brand">
+        <div class="brand-icon">
+          <el-icon :size="32"><TrendCharts /></el-icon>
         </div>
-        
-        <el-form 
-          ref="formRef" 
-          :model="form" 
-          :rules="rules" 
-          class="register-form"
-          @submit.prevent="handleRegister"
-        >
+        <h1 class="brand-name">热点推荐</h1>
+        <p class="brand-desc">发现世界，从阅读开始</p>
+      </div>
+      <div class="decoration">
+        <div class="deco-circle c1"></div>
+        <div class="deco-circle c2"></div>
+        <div class="deco-circle c3"></div>
+      </div>
+    </div>
+
+    <div class="register-right">
+      <div class="register-card">
+        <div class="card-header">
+          <h2>创建账户</h2>
+          <p>加入我们，开启个性化阅读之旅</p>
+        </div>
+
+        <el-form ref="formRef" :model="form" :rules="rules" class="register-form" @submit.prevent="handleRegister">
           <el-form-item prop="username">
-            <el-input 
-              v-model="form.username" 
-              placeholder="请输入用户名"
-              size="large"
-              prefix-icon="User"
-              clearable
-            />
+            <el-input v-model="form.username" placeholder="请输入用户名" size="large" :prefix-icon="User" clearable />
           </el-form-item>
-          
+
           <el-form-item prop="nickname">
-            <el-input 
-              v-model="form.nickname" 
-              placeholder="请输入昵称"
-              size="large"
-              prefix-icon="UserFilled"
-              clearable
-            />
+            <el-input v-model="form.nickname" placeholder="请输入昵称" size="large" :prefix-icon="UserFilled" clearable />
           </el-form-item>
-          
+
           <el-form-item prop="password">
-            <el-input 
-              v-model="form.password" 
-              type="password" 
-              placeholder="请输入密码"
-              size="large"
-              prefix-icon="Lock"
-              show-password
-            />
+            <el-input v-model="form.password" type="password" placeholder="请输入密码" size="large" :prefix-icon="Lock" show-password />
           </el-form-item>
-          
+
           <el-form-item prop="confirmPassword">
-            <el-input 
-              v-model="form.confirmPassword" 
-              type="password" 
-              placeholder="请确认密码"
-              size="large"
-              prefix-icon="Lock"
-              show-password
-              @keyup.enter="handleRegister"
-            />
+            <el-input v-model="form.confirmPassword" type="password" placeholder="请确认密码" size="large" :prefix-icon="Lock" show-password @keyup.enter="handleRegister" />
           </el-form-item>
-          
+
           <el-form-item prop="email">
-            <el-input 
-              v-model="form.email" 
-              placeholder="请输入邮箱（选填）"
-              size="large"
-              prefix-icon="Message"
-              clearable
-            />
+            <el-input v-model="form.email" placeholder="请输入邮箱（选填）" size="large" :prefix-icon="Message" clearable />
           </el-form-item>
-          
+
           <el-form-item>
-            <el-button 
-              type="primary" 
-              size="large" 
-              :loading="loading" 
-              class="register-btn"
-              @click="handleRegister"
-            >
+            <el-button type="primary" size="large" :loading="loading" class="register-btn" @click="handleRegister">
               {{ loading ? '注册中...' : '立即注册' }}
             </el-button>
           </el-form-item>
-          
+
           <div class="login-link">
             <span>已有账号？</span>
-            <el-link type="primary" @click="$router.push('/login')">立即登录</el-link>
+            <a @click="$router.push('/login')">立即登录</a>
           </div>
         </el-form>
       </div>
@@ -95,26 +64,17 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { register } from '../api/user'
 import { ElMessage } from 'element-plus'
-import { TrendCharts } from '@element-plus/icons-vue'
+import { TrendCharts, User, UserFilled, Lock, Message } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const formRef = ref(null)
 const loading = ref(false)
 
-const form = reactive({
-  username: '',
-  nickname: '',
-  password: '',
-  confirmPassword: '',
-  email: ''
-})
+const form = reactive({ username: '', nickname: '', password: '', confirmPassword: '', email: '' })
 
 const validateConfirmPassword = (rule, value, callback) => {
-  if (value !== form.password) {
-    callback(new Error('两次输入的密码不一致'))
-  } else {
-    callback()
-  }
+  if (value !== form.password) callback(new Error('两次输入的密码不一致'))
+  else callback()
 }
 
 const rules = {
@@ -122,9 +82,7 @@ const rules = {
     { required: true, message: '请输入用户名', trigger: 'blur' },
     { min: 3, max: 20, message: '用户名长度为3-20个字符', trigger: 'blur' }
   ],
-  nickname: [
-    { required: true, message: '请输入昵称', trigger: 'blur' }
-  ],
+  nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 6, max: 20, message: '密码长度为6-20个字符', trigger: 'blur' }
@@ -133,23 +91,16 @@ const rules = {
     { required: true, message: '请确认密码', trigger: 'blur' },
     { validator: validateConfirmPassword, trigger: 'blur' }
   ],
-  email: [
-    { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
-  ]
+  email: [{ type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }]
 }
 
 const handleRegister = async () => {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
-  
+
   loading.value = true
   try {
-    await register({
-      username: form.username,
-      password: form.password,
-      nickname: form.nickname,
-      email: form.email
-    })
+    await register({ username: form.username, password: form.password, nickname: form.nickname, email: form.email })
     ElMessage.success('注册成功，请登录')
     router.push('/login')
   } catch (e) {
@@ -161,65 +112,152 @@ const handleRegister = async () => {
 </script>
 
 <style scoped>
-.register-container {
-  width: 100%;
+.register-page {
+  display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.register-background {
+.register-left {
+  flex: 1;
+  background: linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  min-height: 100vh;
-  padding: 40px 0;
+  position: relative;
+  overflow: hidden;
 }
 
-.register-box {
-  width: 420px;
-  padding: 40px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
-}
-
-.register-header {
+.brand {
   text-align: center;
-  margin-bottom: 30px;
+  color: white;
+  z-index: 2;
 }
 
-.register-header h1 {
-  margin: 15px 0 10px;
-  font-size: 24px;
-  color: #303133;
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-lg);
+  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.4);
 }
 
-.register-header p {
-  color: #909399;
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -1px;
+}
+
+.brand-desc {
+  font-size: 16px;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+.deco-circle.c1 { width: 400px; height: 400px; top: -100px; right: -100px; }
+.deco-circle.c2 { width: 300px; height: 300px; bottom: 10%; left: -80px; }
+.deco-circle.c3 { width: 200px; height: 200px; top: 40%; right: 10%; background: rgba(194, 65, 12, 0.08); }
+
+.register-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  padding: var(--space-xl);
+  overflow-y: auto;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-2xl);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.card-header h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.card-header p {
   font-size: 14px;
-}
-
-.register-form {
-  margin-top: 20px;
+  color: var(--text-muted);
 }
 
 .register-form :deep(.el-input__wrapper) {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
+}
+
+.register-form :deep(.el-input__inner) {
+  font-size: 15px;
 }
 
 .register-btn {
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 16px;
-  height: 44px;
-  margin-top: 10px;
+  height: 48px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  border: none;
+  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.3);
+  transition: all var(--transition-fast);
+}
+.register-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
 }
 
 .login-link {
   text-align: center;
-  margin-top: 15px;
-  color: #909399;
+  margin-top: var(--space-lg);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.login-link a {
+  color: var(--accent-primary);
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+}
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .register-left { display: none; }
+  .register-right { padding: var(--space-lg); }
+  .register-card { padding: var(--space-xl); }
 }
 </style>

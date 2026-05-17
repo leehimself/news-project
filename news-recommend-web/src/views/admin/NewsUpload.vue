@@ -232,27 +232,63 @@ onBeforeUnmount(() => {
 .news-upload-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: var(--space-lg);
 }
 
 .page-header {
-  margin-bottom: 30px;
+  margin-bottom: var(--space-xl);
+}
+
+.page-header :deep(.el-page-header__left) {
+  color: var(--text-secondary);
+}
+
+.page-header :deep(.el-page-header__content) {
+  color: var(--text-primary);
 }
 
 .header-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
+  font-family: var(--font-display);
 }
 
 .upload-form {
-  background: #fff;
-  border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.upload-form :deep(.el-form-item__label) {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding-bottom: var(--space-xs);
+}
+
+.upload-form :deep(.el-input__wrapper),
+.upload-form :deep(.el-textarea__inner),
+.upload-form :deep(.el-select .el-input__wrapper) {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
+}
+
+.upload-form :deep(.el-input__wrapper:hover),
+.upload-form :deep(.el-textarea__inner:hover),
+.upload-form :deep(.el-select .el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px var(--accent-primary) inset;
+}
+
+.upload-form :deep(.el-input__wrapper.is-focus),
+.upload-form :deep(.el-textarea__inner:focus),
+.upload-form :deep(.el-select .el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px var(--accent-primary) inset;
 }
 
 .full-width {
@@ -260,13 +296,15 @@ onBeforeUnmount(() => {
 }
 
 .editor-wrapper {
-  border: 1px solid #dcdfe6;
-  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
   overflow: hidden;
+  background: var(--bg-primary);
 }
 
 .editor-toolbar {
-  border-bottom: 1px solid #dcdfe6;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-elevated);
 }
 
 .editor-body {
@@ -275,13 +313,14 @@ onBeforeUnmount(() => {
 }
 
 .cover-preview {
-  margin-top: 12px;
+  margin-top: var(--space-md);
 }
 
 .preview-image {
   width: 100%;
   max-height: 200px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
 }
 
 .image-error {
@@ -290,22 +329,57 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   height: 160px;
-  background: #f5f7fa;
-  border-radius: 8px;
-  color: #c0c4cc;
-  gap: 8px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  gap: var(--space-sm);
   font-size: 14px;
+  border: 1px solid var(--border-light);
 }
 
 .form-actions {
-  margin-top: 10px;
-  padding-top: 20px;
-  border-top: 1px solid #f0f0f0;
+  margin-top: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-light);
+}
+
+.form-actions :deep(.el-button--primary) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.form-actions :deep(.el-button--primary:hover) {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-actions :deep(.el-button:not(.el-button--primary)) {
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.form-actions :deep(.el-button:not(.el-button--primary):hover) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-bg);
 }
 
 @media (max-width: 768px) {
+  .news-upload-page {
+    padding: var(--space-md);
+  }
+
   .upload-form {
-    padding: 20px;
+    padding: var(--space-lg);
   }
 }
 </style>

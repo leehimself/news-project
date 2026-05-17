@@ -28,6 +28,8 @@ onErrorCaptured((err) => {
 </script>
 
 <style>
+@import './styles/design-system.css';
+
 * {
   margin: 0;
   padding: 0;
@@ -35,11 +37,19 @@ onErrorCaptured((err) => {
 }
 
 body {
-  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
-  background: #f5f7fa;
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
 .main-content.with-nav {
-  padding-top: 64px;
+  padding-top: var(--navbar-height);
+}
+
+.main-content {
+  min-height: 100vh;
 }
 </style>

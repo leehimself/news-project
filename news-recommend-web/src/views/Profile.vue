@@ -433,58 +433,82 @@ onMounted(() => {
 .profile-container {
   max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
+  padding: var(--space-xl);
 }
 
 .profile-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
+  border: 1px solid var(--border-light);
 }
 
 .profile-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-light) 100%);
   color: #fff;
-  padding: 20px 30px;
+  padding: var(--space-xl) var(--space-2xl);
 }
 
 .profile-header h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .profile-content {
-  padding: 30px;
+  padding: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
 }
 
 .avatar-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 20px;
+  padding: var(--space-xl);
+  background: var(--accent-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
 }
 
 .avatar-wrapper {
   position: relative;
   cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent-primary), var(--accent-light), var(--accent-primary));
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease;
+}
+
+.avatar-wrapper:hover {
+  transform: scale(1.04);
+}
+
+.avatar-wrapper :deep(.el-avatar) {
+  border: 3px solid var(--bg-elevated);
+  box-sizing: border-box;
+  display: block;
 }
 
 .avatar-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 120px;
-  height: 120px;
+  inset: 4px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(28, 25, 23, 0.5);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   color: #fff;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s ease;
+  gap: 4px;
+  backdrop-filter: blur(2px);
 }
 
 .avatar-wrapper:hover .avatar-overlay {
@@ -492,41 +516,47 @@ onMounted(() => {
 }
 
 .avatar-tip {
-  margin-top: 10px;
-  color: #909399;
+  margin-top: var(--space-sm);
+  color: var(--text-muted);
   font-size: 12px;
 }
 
-.info-section {
-  padding: 0 20px;
+.info-section,
+.password-section {
+  padding: var(--space-xl);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+.password-section h3 {
+  margin: 0 0 var(--space-lg) 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .info-row {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: var(--space-md);
+  flex-wrap: wrap;
 }
 
 .info-value {
-  color: #606266;
+  color: var(--text-secondary);
   font-size: 14px;
-}
-
-.password-section {
-  padding: 0 20px;
-}
-
-.password-section h3 {
-  margin-bottom: 20px;
-  color: #303133;
+  font-weight: 500;
 }
 
 .password-strength {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 8px;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
   font-size: 12px;
+  color: var(--text-muted);
 }
 
 .avatar-preview {
@@ -537,23 +567,47 @@ onMounted(() => {
 .avatar-preview img {
   max-width: 100%;
   max-height: 300px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+:deep(.el-button--primary) {
+  --el-button-bg-color: var(--accent-primary);
+  --el-button-border-color: var(--accent-primary);
+  --el-button-hover-bg-color: var(--accent-light);
+  --el-button-hover-border-color: var(--accent-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.el-button--primary:hover) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+:deep(.el-divider) {
+  margin: 0;
+  border-color: var(--border-light);
+}
+
+:deep(.el-form-item__label) {
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
   .profile-container {
-    padding: 10px;
+    padding: var(--space-md);
   }
-  
+
   .profile-content {
-    padding: 20px;
+    padding: var(--space-lg);
   }
-  
+
   .info-section,
   .password-section {
-    padding: 0;
+    padding: var(--space-lg);
   }
-  
+
   .info-row {
     flex-wrap: wrap;
   }

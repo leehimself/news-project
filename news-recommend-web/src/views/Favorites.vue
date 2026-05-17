@@ -1,7 +1,12 @@
 <template>
   <div class="favorites-container">
     <div class="favorites-header">
-      <h2>我的收藏</h2>
+      <div class="header-title">
+        <div class="header-badge">
+          <el-icon :size="20"><Star /></el-icon>
+        </div>
+        <h2>我的收藏</h2>
+      </div>
       <span class="count">共 {{ total }} 条收藏</span>
     </div>
 
@@ -27,34 +32,35 @@
     </div>
 
     <!-- 数据列表 -->
-    <div v-else class="favorites-list">
-      <el-card
+    <div v-else class="favorites-grid">
+      <div
         v-for="item in favorites"
         :key="item.id"
-        class="favorite-item"
-        shadow="hover"
+        class="favorite-card"
+        @click="goToDetail(item.newsId)"
       >
-        <div class="item-content" @click="goToDetail(item.newsId)">
-          <div class="item-image" v-if="item.news?.coverImage">
-            <el-image :src="item.news.coverImage" fit="cover" />
-          </div>
-          <div class="item-info">
-            <div class="item-header">
-              <el-tag size="small" :type="getTagType(item.news?.categoryName)">
-                {{ item.news?.categoryName || '其他' }}
-              </el-tag>
-              <span class="item-time">{{ formatTime(item.createTime) }}</span>
-            </div>
-            <h3 class="item-title">{{ item.news?.title }}</h3>
-            <p class="item-summary">{{ item.news?.summary }}</p>
-            <div class="item-meta">
-              <span><el-icon><User /></el-icon> {{ item.news?.authorName || '匿名' }}</span>
-              <span><el-icon><View /></el-icon> {{ item.news?.viewCount || 0 }}</span>
-              <span><el-icon><Star /></el-icon> {{ item.news?.likeCount || 0 }}</span>
-            </div>
+        <div class="card-image-wrapper" v-if="item.news?.coverImage">
+          <img :src="item.news.coverImage" class="cover" loading="lazy" />
+          <div class="image-overlay"></div>
+          <div class="card-badges">
+            <span class="badge-category" :class="'cat-' + getCategoryClass(item.news?.categoryName)">
+              {{ item.news?.categoryName || '其他' }}
+            </span>
           </div>
         </div>
-        <div class="item-actions">
+        <div class="card-content">
+          <div class="card-top">
+            <span class="item-time">{{ formatTime(item.createTime) }}</span>
+          </div>
+          <h3 class="item-title">{{ item.news?.title }}</h3>
+          <p class="item-summary">{{ item.news?.summary }}</p>
+          <div class="item-meta">
+            <span><el-icon><User /></el-icon> {{ item.news?.authorName || '匿名' }}</span>
+            <span><el-icon><View /></el-icon> {{ item.news?.viewCount || 0 }}</span>
+            <span><el-icon><Star /></el-icon> {{ item.news?.likeCount || 0 }}</span>
+          </div>
+        </div>
+        <div class="card-actions" @click.stop>
           <el-button
             type="danger"
             link
@@ -64,19 +70,19 @@
             取消收藏
           </el-button>
         </div>
-      </el-card>
-
-      <div class="pagination-wrapper">
-        <el-pagination
-          v-model:current-page="currentPage"
-          v-model:page-size="pageSize"
-          :total="total"
-          :page-sizes="[10, 20, 30, 50]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-        />
       </div>
+    </div>
+
+    <div class="pagination-wrapper" v-if="total > 0">
+      <el-pagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :total="total"
+        :page-sizes="[10, 20, 30, 50]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      />
     </div>
   </div>
 </template>
@@ -192,6 +198,11 @@ const getTagType = (name) => {
   return types[name] || ''
 }
 
+const getCategoryClass = (name) => {
+  const map = { '科技': 'tech', '财经': 'finance', '体育': 'sports', '娱乐': 'entertainment', '国际': 'world' }
+  return map[name] || 'default'
+}
+
 onMounted(() => {
   fetchFavorites()
 })
@@ -199,138 +210,213 @@ onMounted(() => {
 
 <style scoped>
 .favorites-container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 20px;
+  padding: var(--space-xl);
 }
 
 .favorites-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #ebeef5;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.header-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
 }
 
 .favorites-header h2 {
   margin: 0;
-  color: #303133;
+  color: var(--text-primary);
   font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .favorites-header .count {
-  color: #909399;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .loading-wrapper {
-  padding: 20px;
+  padding: var(--space-xl);
 }
 
 .empty-wrapper {
-  padding: 80px 20px;
+  padding: 80px var(--space-xl);
 }
 
 .empty-description {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-lg);
 }
 
 .empty-title {
   font-size: 18px;
-  color: #303133;
-  margin: 0 0 8px 0;
-  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-xs) 0;
+  font-weight: 600;
 }
 
 .empty-subtitle {
   font-size: 14px;
-  color: #909399;
+  color: var(--text-muted);
   margin: 0;
 }
 
-.favorites-list {
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+.favorite-card {
+  cursor: pointer;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-}
-
-.favorite-item {
-  cursor: pointer;
-  transition: transform 0.3s;
-}
-
-.favorite-item:hover {
-  transform: translateY(-2px);
-}
-
-.item-content {
-  display: flex;
-  gap: 15px;
-}
-
-.item-image {
-  flex-shrink: 0;
-  width: 180px;
-  height: 120px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.item-image .el-image {
-  width: 100%;
   height: 100%;
 }
 
-.item-info {
+.favorite-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.favorite-card:hover .cover {
+  transform: scale(1.05);
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 25, 23, 0.4) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.favorite-card:hover .image-overlay {
+  opacity: 1;
+}
+
+.card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.badge-category {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.badge-category.cat-tech { background: rgba(14, 165, 233, 0.9); }
+.badge-category.cat-finance { background: rgba(245, 158, 11, 0.9); }
+.badge-category.cat-sports { background: rgba(16, 185, 129, 0.9); }
+.badge-category.cat-entertainment { background: rgba(236, 72, 153, 0.9); }
+.badge-category.cat-world { background: rgba(99, 102, 241, 0.9); }
+.badge-category.cat-default { background: rgba(120, 113, 108, 0.9); }
+
+.card-content {
+  padding: var(--space-md);
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
-.item-header {
+.card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: var(--space-sm);
 }
 
 .item-time {
-  color: #909399;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .item-title {
-  margin: 0;
+  margin: 0 0 var(--space-sm) 0;
   font-size: 16px;
-  color: #303133;
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.item-summary {
-  margin: 0;
-  font-size: 14px;
-  color: #606266;
+  font-weight: 600;
+  color: var(--text-primary);
   line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  transition: color 0.3s ease;
+}
+
+.favorite-card:hover .item-title {
+  color: var(--accent-primary);
+}
+
+.item-summary {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  flex: 1;
 }
 
 .item-meta {
   display: flex;
-  gap: 15px;
-  color: #909399;
-  font-size: 13px;
-  margin-top: auto;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-light);
 }
 
 .item-meta span {
@@ -339,69 +425,58 @@ onMounted(() => {
   gap: 4px;
 }
 
-.item-actions {
+.card-actions {
   display: flex;
   justify-content: flex-end;
-  padding-top: 10px;
-  margin-top: 10px;
-  border-top: 1px solid #ebeef5;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-light);
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #ebeef5;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-light);
+}
+
+:deep(.el-button--primary) {
+  --el-button-bg-color: var(--accent-primary);
+  --el-button-border-color: var(--accent-primary);
+  --el-button-hover-bg-color: var(--accent-light);
+  --el-button-hover-border-color: var(--accent-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.el-button--primary:hover) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 @media (max-width: 768px) {
   .favorites-container {
-    padding: 15px;
+    padding: var(--space-md);
   }
 
   .favorites-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(--space-sm);
   }
 
   .favorites-header h2 {
     font-size: 20px;
   }
 
-  .item-content {
-    flex-direction: column;
-  }
-
-  .item-image {
-    width: 100%;
-    height: 180px;
-  }
-
-  .item-title {
-    font-size: 15px;
-  }
-
-  .item-summary {
-    font-size: 13px;
-  }
-
-  .item-meta {
-    font-size: 12px;
+  .favorites-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
-  .item-image {
-    height: 150px;
-  }
-
-  .pagination-wrapper {
-    :deep(.el-pagination__sizes),
-    :deep(.el-pagination__jump) {
-      display: none;
-    }
+  .pagination-wrapper :deep(.el-pagination__sizes),
+  .pagination-wrapper :deep(.el-pagination__jump) {
+    display: none;
   }
 }
 </style>
