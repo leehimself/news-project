@@ -2,7 +2,6 @@
   <div class="hot-ranking">
     <div class="ranking-header">
       <div class="header-left">
-        <span class="gold-line"></span>
         <span class="title">热门榜单</span>
         <span class="live-badge">实时</span>
       </div>
@@ -88,12 +87,12 @@ const handleClick = (news) => { emit('click', news.id) }
 
 <style scoped>
 .hot-ranking {
-  background: transparent;
+  background: var(--bg-elevated);
   border: none;
-  border-left: 1px solid var(--border-light);
-  box-shadow: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: visible;
-  padding-left: var(--space-lg);
+  padding: var(--space-lg);
 }
 
 .ranking-header {
@@ -102,7 +101,6 @@ const handleClick = (news) => { emit('click', news.id) }
   align-items: center;
   padding: 0 0 var(--space-md) 0;
   background: transparent;
-  border-bottom: 1px solid var(--border-light);
   margin-bottom: var(--space-md);
 }
 
@@ -110,13 +108,6 @@ const handleClick = (news) => { emit('click', news.id) }
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-}
-
-.gold-line {
-  width: 16px;
-  height: 1px;
-  background: var(--accent-primary);
-  display: block;
 }
 
 .title {
@@ -135,6 +126,7 @@ const handleClick = (news) => { emit('click', news.id) }
   border: 1px solid var(--accent-primary);
   color: var(--accent-primary);
   background: transparent;
+  border-radius: var(--radius-sm);
 }
 
 .refresh-btn {
@@ -148,6 +140,7 @@ const handleClick = (news) => { emit('click', news.id) }
   font-size: 12px;
   cursor: pointer;
   transition: all var(--transition-fast);
+  border-radius: var(--radius-full);
 }
 .refresh-btn:hover {
   border-color: var(--accent-primary);
@@ -161,15 +154,16 @@ const handleClick = (news) => { emit('click', news.id) }
 .ranking-item {
   display: flex;
   align-items: center;
-  padding: var(--space-sm) 0;
+  padding: var(--space-sm);
   cursor: pointer;
   transition: all var(--transition-fast);
   gap: var(--space-sm);
   border-bottom: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
 }
 .ranking-item:last-child { border-bottom: none; }
 
-.ranking-item:hover { background: transparent; }
+.ranking-item:hover { background: var(--bg-secondary); }
 .ranking-item:hover .news-title { color: var(--accent-primary); }
 
 .ranking-item.top-three {
@@ -188,19 +182,25 @@ const handleClick = (news) => { emit('click', news.id) }
   flex-shrink: 0;
   font-size: 13px;
   border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
 }
 
 .rank-badge.rank-first {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background: transparent;
-  box-shadow: none;
-  transform: none;
+  background: var(--accent-terracotta);
+  color: white;
+  border: none;
 }
 
-.rank-badge.rank-second,
+.rank-badge.rank-second {
+  background: var(--accent-sage);
+  color: white;
+  border: none;
+}
+
 .rank-badge.rank-third {
-  border-color: var(--border-medium);
+  background: var(--bg-clay);
+  color: var(--text-primary);
+  border: none;
 }
 
 .crown-icon {
@@ -249,7 +249,7 @@ const handleClick = (news) => { emit('click', news.id) }
 }
 
 @media (max-width: 768px) {
-  .hot-ranking { border-left: none; padding-left: 0; }
+  .hot-ranking { padding: var(--space-md); }
   .ranking-header { padding: var(--space-md) 0; }
   .title { font-size: 14px; }
   .ranking-item { padding: var(--space-xs) 0; }

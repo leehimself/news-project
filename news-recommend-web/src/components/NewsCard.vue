@@ -51,12 +51,12 @@ const getCategoryClass = (name) => {
 <style scoped>
 .news-card {
   cursor: pointer;
-  background: transparent;
+  background: var(--bg-elevated);
   overflow: hidden;
-  border: none;
-  border-top: 1px solid var(--border-light);
-  box-shadow: none;
-  transition: background var(--transition-base);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -64,25 +64,26 @@ const getCategoryClass = (name) => {
 
 .news-card:hover {
   background: var(--bg-secondary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-image-wrapper {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1);
-  will-change: filter;
-  transition: filter var(--transition-image), transform var(--transition-image);
+  will-change: transform;
+  transition: transform var(--transition-image);
 }
 
 .news-card:hover .cover {
-  filter: grayscale(0);
   transform: scale(1.02);
 }
 
@@ -105,6 +106,7 @@ const getCategoryClass = (name) => {
   text-transform: uppercase;
   background: var(--bg-primary);
   border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
 }
 
@@ -122,12 +124,13 @@ const getCategoryClass = (name) => {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background: var(--bg-primary);
-  border: 1px solid var(--accent-primary);
-  color: var(--accent-primary);
+  border: 1px solid var(--accent-terracotta);
+  border-radius: var(--radius-sm);
+  color: var(--accent-terracotta);
 }
 
 .content {
-  padding: var(--space-md) 0;
+  padding: var(--space-lg);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -184,6 +187,6 @@ const getCategoryClass = (name) => {
 }
 
 @media (prefers-reduced-motion) {
-  .cover { filter: none !important; }
+  .cover { transition: none !important; }
 }
 </style>

@@ -131,6 +131,19 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: var(--space-xl);
+  position: relative;
+}
+
+.section-header::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #8C9A84;
+  border-radius: 2px;
+  position: absolute;
+  bottom: -10px;
+  left: 0;
 }
 
 .header-left {
@@ -143,16 +156,16 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: linear-gradient(135deg, #8C9A84, #A8B5A0);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+  box-shadow: 0 4px 12px rgba(140, 154, 132, 0.25);
 }
 .header-icon.blue {
-  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+  background: linear-gradient(135deg, #8C9A84, #A8B5A0);
+  box-shadow: 0 4px 12px rgba(140, 154, 132, 0.25);
 }
 
 .section-title {
@@ -186,37 +199,36 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 .featured-main {
   cursor: pointer;
   overflow: hidden;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transition: none;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 .featured-main:hover {
-  transform: none;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .featured-image-wrapper {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
 }
 
 .featured-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1);
-  will-change: filter;
-  transition: filter var(--transition-image), transform var(--transition-image);
+  will-change: transform;
+  transition: transform var(--transition-image);
 }
 .featured-main:hover .featured-image {
-  filter: grayscale(0);
   transform: scale(1.02);
 }
 
 .featured-content {
-  padding: var(--space-xl) 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-xl) var(--space-xl);
 }
 
 .featured-tags {
@@ -225,9 +237,10 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 
 .tag-category {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 4px 12px;
   background: transparent;
   border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 500;
@@ -237,13 +250,10 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 
 .featured-title {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
   margin-bottom: var(--space-md);
-  display: inline-block;
-  padding-bottom: 4px;
-  border-bottom: 2px solid var(--accent-primary);
 }
 
 .featured-summary {
@@ -271,7 +281,7 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 }
 
 .featured-meta .meta-item.hot {
-  color: var(--accent-primary);
+  color: #C27B66;
   font-weight: 600;
 }
 
@@ -286,12 +296,17 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
   gap: var(--space-xl);
 }
 
+.featured-grid > :nth-child(even) {
+  transform: translateY(24px);
+}
+
 @media (max-width: 768px) {
   .home {
     padding: var(--space-lg) var(--space-md);
   }
   .featured-title { font-size: 22px; }
   .featured-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .featured-grid > :nth-child(even) { transform: none; }
   .asymmetric-section .el-col { margin-bottom: var(--space-lg); }
   .section-title {
     font-size: 20px;
@@ -299,6 +314,6 @@ onMounted(() => { fetchHotNews(); fetchNewsList(); fetchItemRecommend() })
 }
 
 @media (prefers-reduced-motion) {
-  .featured-image { filter: none !important; }
+  .featured-image { transform: none !important; }
 }
 </style>

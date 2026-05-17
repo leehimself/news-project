@@ -107,8 +107,9 @@ const handleCommand = (command) => {
   right: 0;
   z-index: 100;
   height: var(--navbar-height);
-  background: var(--bg-primary);
-  border-bottom: 1px solid rgba(231, 229, 228, 0.6);
+  background: #F9F8F4;
+  box-shadow: 0 4px 6px -1px rgba(45, 58, 49, 0.05);
+  border-bottom: none;
 }
 
 .navbar-inner {
@@ -132,18 +133,18 @@ const handleCommand = (command) => {
 .logo-icon {
   width: 40px;
   height: 40px;
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: transparent;
+  color: #2D3A31;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .logo-text {
-  font-family: var(--font-display);
+  font-family: 'Playfair Display', serif;
   font-size: 20px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #2D3A31;
   letter-spacing: -0.5px;
 }
 
@@ -154,33 +155,33 @@ const handleCommand = (command) => {
 }
 
 .nav-link {
-  padding: 8px 16px 6px;
-  border-radius: 0;
+  padding: 10px 18px;
+  border-radius: 9999px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: #8C9A84;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.3s ease;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: none;
 }
 
 .nav-link:hover {
-  color: var(--text-primary);
-  border-bottom: 2px solid var(--accent-primary);
+  color: #2D3A31;
+  background: #F2F0EB;
 }
 
 .nav-link.active {
-  color: var(--text-primary);
-  border-bottom: 2px solid var(--accent-primary);
+  color: #2D3A31;
+  background: #F2F0EB;
 }
 
 .nav-link.admin {
-  color: var(--cat-world);
+  color: #C27B66;
 }
 .nav-link.admin:hover,
 .nav-link.admin.active {
-  border-bottom: 2px solid var(--cat-world);
+  background: rgba(194, 123, 102, 0.08);
 }
 
 .navbar-right {
@@ -190,34 +191,34 @@ const handleCommand = (command) => {
 }
 
 .btn-ghost {
-  padding: 8px 20px;
-  border-radius: 0;
-  border: 1px solid var(--text-primary);
+  padding: 10px 24px;
+  border-radius: 9999px;
+  border: 1px solid #8C9A84;
   background: transparent;
-  color: var(--text-secondary);
+  color: #8C9A84;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.3s ease;
 }
 .btn-ghost:hover {
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: #8C9A84;
+  color: #F9F8F4;
 }
 
 .btn-primary {
-  padding: 8px 20px;
-  border-radius: 0;
+  padding: 10px 24px;
+  border-radius: 9999px;
   border: none;
-  background: var(--text-primary);
-  color: var(--text-inverse);
+  background: #2D3A31;
+  color: #F9F8F4;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.3s ease;
 }
 .btn-primary:hover {
-  opacity: 0.9;
+  background: #C27B66;
 }
 
 .user-area {
@@ -225,34 +226,34 @@ const handleCommand = (command) => {
   align-items: center;
   gap: var(--space-sm);
   cursor: pointer;
-  padding: 4px 12px 4px 4px;
-  border-radius: 0;
-  transition: background var(--transition-fast);
+  padding: 4px 16px 4px 4px;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
 }
 .user-area:hover {
-  background: var(--bg-secondary);
+  background: #F2F0EB;
 }
 
 .user-avatar {
-  border-radius: 0;
+  border-radius: 20px;
   border: none;
 }
 
 .avatar-placeholder {
   width: 32px;
   height: 32px;
-  border-radius: 0;
-  background: var(--bg-secondary);
+  border-radius: 20px;
+  background: #F2F0EB;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
+  color: #8C9A84;
 }
 
 .username {
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: #2D3A31;
   max-width: 100px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -261,17 +262,17 @@ const handleCommand = (command) => {
 
 .arrow-icon {
   font-size: 12px;
-  color: var(--text-muted);
-  transition: transform var(--transition-fast);
+  color: #8C9A84;
+  transition: transform 0.3s ease;
 }
 .user-area:hover .arrow-icon {
   transform: rotate(180deg);
 }
 
 :deep(.el-dropdown__popper) {
-  border-radius: 0 !important;
-  box-shadow: var(--shadow-xl) !important;
-  border: 1px solid var(--border-light) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 6px -1px rgba(45, 58, 49, 0.05) !important;
+  border: 1px solid #E6E2DA !important;
   padding: 0 !important;
   overflow: hidden;
 }
@@ -281,8 +282,8 @@ const handleCommand = (command) => {
 
 .user-dropdown-panel {
   width: 260px;
-  background: var(--bg-elevated);
-  border-radius: 0;
+  background: #F9F8F4;
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -291,25 +292,25 @@ const handleCommand = (command) => {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-xl);
-  background: var(--bg-secondary);
+  background: #F2F0EB;
 }
 
 .dropdown-avatar {
-  border-radius: 0;
+  border-radius: 20px;
   border: 2px solid white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(45, 58, 49, 0.08);
 }
 
 .dropdown-avatar-placeholder {
   width: 44px;
   height: 44px;
-  border-radius: 0;
+  border-radius: 20px;
   background: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  color: #8C9A84;
+  box-shadow: 0 2px 8px rgba(45, 58, 49, 0.08);
 }
 
 .dropdown-user-info {
@@ -322,7 +323,7 @@ const handleCommand = (command) => {
 .dropdown-nickname {
   font-size: 16px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #2D3A31;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -330,17 +331,17 @@ const handleCommand = (command) => {
 
 .dropdown-role {
   font-size: 12px;
-  color: var(--accent-primary);
+  color: #C27B66;
   font-weight: 500;
-  background: var(--accent-bg);
-  padding: 2px 8px;
-  border-radius: 0;
+  background: rgba(194, 123, 102, 0.08);
+  padding: 4px 10px;
+  border-radius: 9999px;
   align-self: flex-start;
 }
 
 .dropdown-divider {
   height: 1px;
-  background: var(--border-light);
+  background: #E6E2DA;
   margin: 0 var(--space-lg);
 }
 
@@ -348,7 +349,7 @@ const handleCommand = (command) => {
   padding: var(--space-sm) var(--space-md);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .dropdown-item {
@@ -356,52 +357,52 @@ const handleCommand = (command) => {
   align-items: center;
   gap: var(--space-md);
   padding: 12px var(--space-md);
-  border-radius: 0;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.3s ease;
   position: relative;
 }
 .dropdown-item:hover {
-  background: var(--bg-secondary);
+  background: #F2F0EB;
 }
 
 .item-icon {
   width: 36px;
   height: 36px;
-  border-radius: 0;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .profile-icon {
-  background: rgba(194, 65, 12, 0.08);
-  color: var(--accent-primary);
+  background: rgba(140, 154, 132, 0.12);
+  color: #8C9A84;
 }
 .logout-icon {
-  background: rgba(239, 68, 68, 0.08);
-  color: #ef4444;
+  background: rgba(194, 123, 102, 0.12);
+  color: #C27B66;
 }
 
 .item-text {
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: #2D3A31;
   flex: 1;
 }
 
 .item-arrow {
-  color: var(--text-muted);
+  color: #8C9A84;
   font-size: 14px;
-  transition: transform var(--transition-fast);
+  transition: transform 0.3s ease;
 }
 .dropdown-item:hover .item-arrow {
   transform: translateX(3px);
-  color: var(--accent-primary);
+  color: #8C9A84;
 }
 
 .dropdown-item.logout:hover .item-text {
-  color: #ef4444;
+  color: #C27B66;
 }
 
 @media (max-width: 768px) {
