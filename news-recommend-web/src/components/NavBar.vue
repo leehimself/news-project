@@ -17,7 +17,7 @@
         <el-menu-item index="search" @click="$router.push('/search')">搜索</el-menu-item>
         <el-menu-item index="categories" @click="$router.push('/categories')">分类</el-menu-item>
         <el-menu-item index="favorites" @click="$router.push('/favorites')">收藏</el-menu-item>
-        <el-menu-item index="news-upload" @click="$router.push('/admin/news/upload')">上传新闻</el-menu-item>
+        <el-menu-item v-if="authStore.isAdmin" index="news-upload" @click="$router.push('/admin/news/upload')">上传新闻</el-menu-item>
         <el-menu-item v-if="authStore.isAdmin" index="admin" @click="$router.push('/admin')">管理</el-menu-item>
 
         <el-menu-item index="user" class="user-menu-item">

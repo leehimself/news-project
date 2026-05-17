@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS `news` (
     `content` TEXT COMMENT '内容',
     `summary` VARCHAR(500) COMMENT '摘要',
     `cover_image` VARCHAR(255) COMMENT '封面图片',
+    `source_url` VARCHAR(500) COMMENT '原文链接',
     `category_id` BIGINT COMMENT '分类ID',
     `author_id` BIGINT COMMENT '作者ID',
     `view_count` INT DEFAULT 0 COMMENT '浏览量',

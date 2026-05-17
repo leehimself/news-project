@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
-  { path: '/',          name: 'Root',       redirect: '/login' },
+  { path: '/',          name: 'Root',       redirect: '/home' },
   { path: '/home',      name: 'Home',       component: () => import('../views/Home.vue'),       meta: { requiresAuth: true } },
   { path: '/news/:id',  name: 'NewsDetail', component: () => import('../views/NewsDetail.vue'), meta: { requiresAuth: true } },
   { path: '/login',     name: 'LoginPage',  component: () => import('../views/Login.vue') },
@@ -12,7 +12,7 @@ const routes = [
   { path: '/profile',   name: 'Profile',    component: () => import('../views/Profile.vue'),    meta: { requiresAuth: true } },
   { path: '/favorites', name: 'Favorites',  component: () => import('../views/Favorites.vue'),  meta: { requiresAuth: true } },
   { path: '/admin',            name: 'Admin',      component: () => import('../views/Admin.vue'),      meta: { requiresAuth: true, requiresAdmin: true } },
-  { path: '/admin/news/upload', name: 'NewsUpload', component: () => import('../views/admin/NewsUpload.vue'), meta: { requiresAuth: true } },
+  { path: '/admin/news/upload', name: 'NewsUpload', component: () => import('../views/admin/NewsUpload.vue'), meta: { requiresAuth: true, requiresAdmin: true } },
   { path: '/:pathMatch(.*)*', name: 'NotFound', redirect: '/home' }
 ]
 

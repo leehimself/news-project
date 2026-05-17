@@ -131,6 +131,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getNewsComments, addComment, deleteComment, likeComment, unlikeComment } from '../api/comment'
+import { getAvatarUrl } from '../utils/formatters'
+import { useAuthStore } from '../stores/auth'
 
 const props = defineProps({
   newsId: {
@@ -140,10 +142,8 @@ const props = defineProps({
 })
 
 const currentUserId = ref(localStorage.getItem('userId'))
-const currentUserAvatar = computed(() => {
-  const avatar = localStorage.getItem('avatar')
-  return avatar ? `http://localhost:8080${avatar}` : ''
-})
+const authStore = useAuthStore()
+const currentUserAvatar = computed(() => getAvatarUrl(authStore.avatar))
 
 const comments = ref([])
 const total = ref(0)
@@ -275,13 +275,6 @@ const handleSizeChange = (val) => {
 const handleCurrentChange = (val) => {
   currentPage.value = val
   fetchComments()
-}
-
-const getAvatarUrl = (avatar) => {
-  if (avatar) {
-    return `http://localhost:8080${avatar}`
-  }
-  return ''
 }
 
 const formatDate = (date) => {

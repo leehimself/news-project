@@ -163,6 +163,7 @@ import { ElMessage } from 'element-plus'
 import { getUserInfo, updateUserInfo, updatePassword, updateUsername, uploadAvatar } from '../api/user'
 import { getAvatarUrl } from '../utils/formatters'
 import { useAuthStore } from '../stores/auth'
+import { Camera } from '@element-plus/icons-vue'
 
 const userId = ref(localStorage.getItem('userId'))
 const userInfo = ref({})
@@ -340,7 +341,6 @@ const saveUsername = async () => {
     })
     userInfo.value.username = username
     localStorage.setItem('username', username)
-    window.dispatchEvent(new CustomEvent('login-success'))
     editingUsername.value = false
     ElMessage.success('用户名修改成功')
   } catch (e) {
@@ -381,7 +381,6 @@ const saveNickname = async () => {
     })
     userInfo.value.nickname = nickname
     localStorage.setItem('nickname', nickname)
-    window.dispatchEvent(new CustomEvent('login-success'))
     editingNickname.value = false
     ElMessage.success('昵称修改成功')
   } catch (e) {
@@ -406,10 +405,7 @@ const changePassword = async () => {
     resetPasswordForm()
     
     setTimeout(() => {
-      localStorage.removeItem('token')
-      localStorage.removeItem('userId')
-      localStorage.removeItem('username')
-      localStorage.removeItem('nickname')
+      authStore.clearAuth()
       window.location.href = '/login'
     }, 1500)
   } catch (e) {

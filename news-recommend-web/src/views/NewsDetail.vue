@@ -75,7 +75,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getNewsById, likeNews, shareNews, getNewsByCategory } from '../api/news'
 import { addFavorite, removeFavorite, checkFavorite } from '../api/favorite'
 import { recordBehavior } from '../api/behavior'
-import { Star, StarFilled, Share, Link, TopRight } from '@element-plus/icons-vue'
+import { Star, StarFilled, Share, Link, TopRight, User, Calendar, View } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import CommentSection from '../components/CommentSection.vue'
 

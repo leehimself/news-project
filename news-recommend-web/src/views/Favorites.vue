@@ -85,7 +85,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getUserFavorites, removeFavorite } from '../api/favorite'
-import { Delete, Compass } from '@element-plus/icons-vue'
+import { Delete, Compass, User, View, Star } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const router = useRouter()

@@ -95,6 +95,7 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { register } from '../api/user'
 import { ElMessage } from 'element-plus'
+import { TrendCharts } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const formRef = ref(null)
