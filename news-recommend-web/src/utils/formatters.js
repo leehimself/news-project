@@ -39,5 +39,17 @@ export function getAvatarUrl(avatar) {
 
 export function stripHtml(html) {
   if (!html) return ''
-  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  let text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  // Remove lines that look like table data (contain multiple numbers/percentages)
+  const lines = text.split('\n').filter(line => {
+    const numCount = (line.match(/\d+\.?\d*/g) || []).length
+    const pctCount = (line.match(/%/g) || []).length
+    return numCount + pctCount < 3 // Filter out table-like lines
+  })
+  text = lines.join(' ').trim()
+  // Limit to first 150 characters
+  if (text.length > 150) {
+    text = text.substring(0, 150) + '...'
+  }
+  return text
 }

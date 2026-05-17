@@ -1,1 +1,0 @@
-import{r}from"./request-38fe7d11.js";function i(e){return r.post("/favorite",e)}function n(e){return r.delete("/favorite",{params:e})}function s(e){return r.get("/favorite/check",{params:e})}function u(e,t=1,a=10){return r.get(`/favorite/user/${e}`,{params:{page:t,pageSize:a}})}export{i as a,s as c,u as g,n as r};
