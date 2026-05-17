@@ -295,18 +295,12 @@ onMounted(() => {
 
 <style scoped>
 .comment-section {
-  margin-top: 40px;
-  padding: 32px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-xl);
 }
 
 .comment-header {
   margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-light);
 }
 
 .comment-header h3 {
@@ -315,6 +309,9 @@ onMounted(() => {
   font-size: 22px;
   color: var(--text-primary);
   font-weight: 600;
+  display: inline;
+  border-bottom: 2px solid var(--accent-primary);
+  padding-bottom: 4px;
 }
 
 .comment-count {
@@ -324,19 +321,17 @@ onMounted(() => {
   margin-left: 8px;
 }
 
+.comment-section :deep(.el-avatar) {
+  border-radius: 0;
+}
+
 .comment-input-wrapper {
   display: flex;
   gap: 16px;
   margin-bottom: 32px;
   padding: 20px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
-  transition: box-shadow var(--transition-fast);
-}
-
-.comment-input-wrapper:focus-within {
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .input-area {
@@ -344,17 +339,17 @@ onMounted(() => {
 }
 
 .input-area :deep(.el-textarea__inner) {
-  background: var(--bg-elevated);
-  border-color: var(--border-light);
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-medium);
+  border-radius: 0;
   color: var(--text-primary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   resize: vertical;
 }
 
 .input-area :deep(.el-textarea__inner:focus) {
-  border-color: var(--accent-soft);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-bottom-color: var(--accent-primary);
+  box-shadow: none;
 }
 
 .input-area :deep(.el-input__count) {
@@ -370,19 +365,11 @@ onMounted(() => {
 }
 
 .input-actions :deep(.el-button) {
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-weight: 600;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.input-actions :deep(.el-button--primary) {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
   border: none;
-}
-
-.input-actions :deep(.el-button:hover) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  background: var(--text-primary);
+  color: white;
 }
 
 .comment-list {
@@ -392,7 +379,6 @@ onMounted(() => {
 .comment-item {
   padding: 24px 0;
   border-bottom: 1px solid var(--border-light);
-  transition: background var(--transition-fast);
 }
 
 .comment-item:last-child {
@@ -440,13 +426,8 @@ onMounted(() => {
 }
 
 .comment-actions :deep(.el-button) {
-  color: var(--text-muted);
+  color: var(--text-primary);
   font-weight: 500;
-  transition: color var(--transition-fast);
-}
-
-.comment-actions :deep(.el-button:hover) {
-  color: var(--accent-primary);
 }
 
 .like-icon {
@@ -469,7 +450,7 @@ onMounted(() => {
   margin-left: 56px;
   padding: 16px 20px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid var(--border-light);
 }
 
@@ -478,7 +459,6 @@ onMounted(() => {
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-light);
-  transition: background var(--transition-fast);
 }
 
 .reply-item:last-child {
@@ -510,13 +490,8 @@ onMounted(() => {
 }
 
 .reply-actions :deep(.el-button) {
-  color: var(--text-muted);
+  color: var(--text-primary);
   font-weight: 500;
-  transition: color var(--transition-fast);
-}
-
-.reply-actions :deep(.el-button:hover) {
-  color: var(--accent-primary);
 }
 
 .pagination-wrapper {
@@ -539,8 +514,7 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .comment-section {
-    padding: 20px;
-    margin-top: 24px;
+    padding-top: var(--space-lg);
   }
 
   .comment-input-wrapper {

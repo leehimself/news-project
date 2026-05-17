@@ -40,16 +40,33 @@ export function getAvatarUrl(avatar) {
 export function stripHtml(html) {
   if (!html) return ''
   let text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-  // Remove lines that look like table data (contain multiple numbers/percentages)
+  
+  // Split into lines and filter out table-like data
   const lines = text.split('\n').filter(line => {
-    const numCount = (line.match(/\d+\.?\d*/g) || []).length
-    const pctCount = (line.match(/%/g) || []).length
-    return numCount + pctCount < 3 // Filter out table-like lines
+    const trimmed = line.trim()
+    if (!trimmed) return false
+    
+    // Filter lines that look like table rows (contain multiple numbers/percentages)
+    const numbers = trimmed.match(/\d+\.?\d*/g) || []
+    const percentages = trimmed.match(/%/g) || []
+    const totalIndicators = numbers.length + percentages.length
+    
+    // If a line has 3+ numbers/percentages, it's likely table data
+    if (totalIndicators >= 3) return false
+    
+    // Filter lines that are just numbers or dates
+    if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return false
+    if (/^\d+\.?\d*$/.test(trimmed)) return false
+    
+    return true
   })
+  
   text = lines.join(' ').trim()
-  // Limit to first 150 characters
-  if (text.length > 150) {
-    text = text.substring(0, 150) + '...'
+  
+  // Limit to first 120 characters for card display
+  if (text.length > 120) {
+    text = text.substring(0, 120) + '...'
   }
+  
   return text
 }
