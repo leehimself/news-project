@@ -174,6 +174,7 @@ import { useFadeUp, useStagger } from '../composables/useGsapAnimation.js'
 import { useRouter } from 'vue-router'
 import { getHotNews, getNewsList, getItemBasedRecommend } from '../api/news'
 import { getCategoryList } from '../api/category'
+import { triggerRssFetch } from '../api/rss'
 import NewsCard from '../components/NewsCard.vue'
 import DailyBriefing from '../components/DailyBriefing.vue'
 import CategoryQuickEntry from '../components/CategoryQuickEntry.vue'
@@ -282,6 +283,9 @@ onMounted(() => {
   fetchNewsList()
   fetchItemRecommend()
   fetchCategories()
+
+  // 页面刷新时后台触发 RSS 抓取（fire-and-forget，不阻塞）
+  triggerRssFetch().catch(() => {})
 })
 </script>
 

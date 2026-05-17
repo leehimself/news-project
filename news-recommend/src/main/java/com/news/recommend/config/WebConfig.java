@@ -32,7 +32,8 @@ public class WebConfig implements WebMvcConfigurer {
                         "/api/news/hot",
                         "/api/news/search",
                         "/api/category/**",
-                        "/api/recommend/**"
+                        "/api/recommend/**",
+                        "/api/rss/trigger"
                 );
 
         registry.addInterceptor(adminInterceptor)
